@@ -1,2346 +1,2522 @@
-/* أمنية — Omnia study app. Plain ES5+ browser script, no build step, no imports. */
-(function () {
-    'use strict';
-
-    var DATA = {
- "questions": [
+/* أمنية — chapter data (English, as in the book) */
+window.OM = {
+ "book": [
   {
-   "topic": "What body temperature is",
+   "n": 1,
+   "t": "What body temperature is",
+   "lines": [
+    "Body temperature is the balance between the heat produced by the body and the heat lost from it.",
+    "Heat is produced by metabolism and lost through the skin and the lungs.",
+    "The balance is controlled by the hypothalamus, which works as the body's thermostat.",
+    "When production goes up or loss goes down, the temperature rises.",
+    "The reading you take is only useful when it is compared with a baseline."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Core and surface temperature",
+   "lines": [
+    "Core temperature is the temperature of the deep tissues: the brain, the heart and the abdominal organs.",
+    "It stays relatively constant at about 37 C, whatever the room is like.",
+    "Surface temperature is the temperature of the skin, and it changes with the environment.",
+    "Core temperature is the one the nurse measures, reports and acts on."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Why we measure temperature",
+   "lines": [
+    "To get a baseline on admission, before anything changes the patient's condition.",
+    "To follow the change over time and catch a fever early.",
+    "To judge how the patient is responding to treatment, such as an antipyretic.",
+    "Because temperature is one of the vital signs and is recorded with them."
+   ]
+  },
+  {
+   "n": 4,
+   "t": "The normal range",
+   "lines": [
+    "The normal oral temperature for an adult is 36.5 to 37.5 C (97.6 to 99.6 F).",
+    "A rectal reading is about 0.5 C higher and an axillary reading about 0.5 C lower.",
+    "Temperature is lowest in the early morning and highest in the late afternoon.",
+    "Age, exercise, hormones, food and the environment all shift the reading."
+   ]
+  },
+  {
+   "n": 5,
+   "t": "Fever and its levels",
+   "lines": [
+    "Pyrexia (fever) is an oral reading above 37.5 C, up to 41 C.",
+    "Hyperpyrexia is 41 C and above.",
+    "Hypothermia is below 35 C.",
+    "A fever is reported with its level, the site used and the time it was taken."
+   ]
+  },
+  {
+   "n": 6,
+   "t": "Celsius and Fahrenheit",
+   "lines": [
+    "F = C x 9 / 5 + 32",
+    "Example: 38.5 C x 9 = 346.5, divided by 5 = 69.3, plus 32 = 101.3 F.",
+    "C = (F - 32) x 5 / 9",
+    "Record the unit you used. The chart may accept only one unit."
+   ]
+  },
+  {
+   "n": 7,
+   "t": "Heat production",
+   "lines": [
+    "Most body heat comes from metabolism, the breakdown of food in the cells.",
+    "Muscle work and shivering increase heat production.",
+    "The liver and the muscles are the main heat-producing organs.",
+    "Hormones such as thyroxine raise the metabolic rate and the heat produced."
+   ]
+  },
+  {
+   "n": 8,
+   "t": "Radiation",
+   "lines": [
+    "Heat is lost as infrared rays to a cooler surrounding.",
+    "No contact is needed between the body and the object.",
+    "It is the main route of heat loss at rest, about 60 per cent.",
+    "A patient loses heat by radiation to the cool walls of the room."
+   ]
+  },
+  {
+   "n": 9,
+   "t": "Conduction",
+   "lines": [
+    "Heat moves by direct contact from the skin to a cooler object.",
+    "A cool cloth on the forehead loses heat by conduction.",
+    "An ice pack, a cold bath or a cold mattress works the same way.",
+    "Thin patients and babies lose heat by conduction faster."
+   ]
+  },
+  {
+   "n": 10,
+   "t": "Convection",
+   "lines": [
+    "Moving air carries heat away from the area around the body.",
+    "A fan or an open window increases convection.",
+    "The layer of warm air next to the skin is replaced by cooler air.",
+    "Convection works together with radiation."
+   ]
+  },
+  {
+   "n": 11,
+   "t": "Evaporation",
+   "lines": [
+    "Sweat changes from liquid to vapour and takes heat with it.",
+    "It is the only route that keeps working in a hot environment.",
+    "About 25 per cent of heat loss happens this way.",
+    "High humidity slows evaporation, so the sweat drips instead of cooling the body."
+   ]
+  },
+  {
+   "n": 12,
+   "t": "Types of thermometer",
+   "lines": [
+    "Glass thermometer: slow, but accurate and cheap.",
+    "Electronic (digital) thermometer: fast and easy to read.",
+    "Tympanic (ear) thermometer: reads core temperature in about 2 seconds.",
+    "Temporal artery thermometer: scans the forehead and is noninvasive.",
+    "Disposable and chemical dot thermometers are used for single use."
+   ]
+  },
+  {
+   "n": 13,
+   "t": "The electronic thermometer",
+   "lines": [
+    "It reads in 10 seconds or less and shows the number on a screen.",
+    "The blue probe is for oral and axillary sites; the red probe is for rectal use.",
+    "A new probe cover is used for each patient.",
+    "It beeps when the reading is stable.",
+    "Clean the probe with alcohol, then replace the thermometer in its case."
+   ]
+  },
+  {
+   "n": 14,
+   "t": "The glass thermometer",
+   "lines": [
+    "A slender, long bulb is for oral use.",
+    "A short, rounded bulb is for rectal use.",
+    "Read it at eye level, with the mercury line in front of you.",
+    "Shake it down below 35 C before use.",
+    "Hold it in place for the full time: 3 minutes oral, 2 to 3 minutes rectal."
+   ]
+  },
+  {
+   "n": 15,
+   "t": "Care of the glass thermometer",
+   "lines": [
+    "Wash it in cool water, never hot water: heat expands the mercury and can break the glass.",
+    "Clean it with an alcohol wipe, then rinse with cool water.",
+    "Dry it and return it to its case.",
+    "Check for cracks before and after use.",
+    "If it breaks, do not touch the mercury with bare hands."
+   ]
+  },
+  {
+   "n": 16,
+   "t": "The oral site",
+   "lines": [
+    "Place the bulb under the tongue, to one side of the frenulum.",
+    "Ask the patient to keep the mouth closed and not to talk.",
+    "Leave it 3 minutes with a glass thermometer, or until the electronic one beeps.",
+    "The patient waits 15 minutes after hot or cold food, drink, gum or smoking.",
+    "Record the site with the reading."
+   ]
+  },
+  {
+   "n": 17,
+   "t": "The oral site: when not to use it",
+   "lines": [
+    "Children under 5 years, and confused or unconscious patients.",
+    "Patients with a nasogastric (NG) tube, or after mouth or throat surgery.",
+    "Patients who cannot close the mouth, and mouth breathers.",
+    "Patients with a cough, vomiting or convulsions.",
+    "Choose another site and say why in the record."
+   ]
+  },
+  {
+   "n": 18,
+   "t": "The axillary site",
+   "lines": [
+    "Place the bulb in the centre of the axilla and keep the arm against the chest.",
+    "Leave it 5 to 10 minutes with a glass thermometer.",
+    "The reading is about 0.5 C lower, so add 0.5 C.",
+    "It is safe, easy and needs no lubricant.",
+    "Avoid it after breast or axillary surgery on that side."
+   ]
+  },
+  {
+   "n": 19,
+   "t": "The rectal site",
+   "lines": [
+    "It is the most accurate site for core temperature.",
+    "Lubricate the thermometer and insert about 3.5 cm in an adult.",
+    "Hold it in place for 2 to 3 minutes.",
+    "Subtract 0.5 C from the reading.",
+    "Avoid it after rectal or perineal surgery, with diarrhoea, or after a recent myocardial infarction."
+   ]
+  },
+  {
+   "n": 20,
+   "t": "The tympanic site",
+   "lines": [
+    "For an adult, pull the pinna up and back; for a child, pull it down and back.",
+    "The reading takes about 2 seconds.",
+    "It reflects core temperature, close to the hypothalamus.",
+    "Avoid it with ear discharge, ear surgery or ear pain.",
+    "Use a new probe cover every time."
+   ]
+  },
+  {
+   "n": 21,
+   "t": "The temporal artery site",
+   "lines": [
+    "The thermometer is stroked across the forehead and behind the ear.",
+    "It is noninvasive, painless and very fast.",
+    "It needs its own electronic device.",
+    "Do not use it on a sweaty forehead or under a head dressing.",
+    "It is useful for children and for sleeping patients."
+   ]
+  },
+  {
+   "n": 22,
+   "t": "Before measuring",
+   "lines": [
+    "Wash your hands and wear gloves.",
+    "Clean the thermometer with an alcohol wipe.",
+    "Rinse it with cool water and dry it.",
+    "Check that it is not cracked and reads below 35 C.",
+    "Explain the procedure to the patient first."
+   ]
+  },
+  {
+   "n": 23,
+   "t": "After measuring and recording",
+   "lines": [
+    "Clean the thermometer, rinse it with cool water, dry it and return it to its case.",
+    "Record the site used and the reading.",
+    "Record the time, and any treatment given for a fever.",
+    "Report a reading above 38 C or below 35 C.",
+    "The site matters, because every site has its own correction."
+   ]
+  },
+  {
+   "n": 24,
+   "t": "Chapter summary",
+   "lines": [
+    "Temperature is a balance between heat production and heat loss.",
+    "Normal oral range: 36.5 to 37.5 C (97.6 to 99.6 F).",
+    "Four routes of heat loss: radiation, conduction, convection and evaporation.",
+    "Five sites: oral, axillary, rectal, tympanic and temporal.",
+    "Record the site and the reading every time."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "page": 1,
    "prompt": "Body temperature is the balance between:",
-   "whyEn": "Body temperature reflects the balance between the heat the body produces and the heat it loses.",
-   "whyAr": "درجة حرارة الجسم هي التوازن بين الحرارة اللي الجسم ينتجها والحرارة اللي بيفقدها.",
-   "correct": 2,
    "options": [
     "Oxygen taken in and carbon dioxide breathed out",
     "Blood pressure and pulse rate",
     "Heat produced by the body and heat lost from it",
     "Fluid taken in and urine passed"
    ],
-   "topicAr": "حرارة الجسم يعني إيه"
+   "correct": 2,
+   "why": "Body temperature reflects the balance between the heat the body produces and the heat it loses."
   },
   {
-   "topic": "Core and surface temperature",
+   "id": "q2",
+   "page": 2,
    "prompt": "Which statement about core temperature is correct?",
-   "whyEn": "Core temperature is the temperature of the deep tissues and it stays relatively constant. Surface temperature is the skin, and it rises and falls with the environment.",
-   "whyAr": "حرارة الجسم الداخلية (core) هي حرارة الأنسجة العميقة وبتبقى ثابتة نسبيًا، أما حرارة الجلد (surface) فبتتغير مع الجو.",
-   "correct": 1,
    "options": [
     "It is the temperature of the skin, so it changes with the room",
     "It is the temperature of the deep tissues and it stays relatively constant",
     "It changes with the weather more than surface temperature does",
     "It is always exactly the same as surface temperature"
    ],
-   "topicAr": "الداخلية والجلد"
+   "correct": 1,
+   "why": "Core temperature is the temperature of the deep tissues and it stays relatively constant. Surface temperature is the skin, and it rises and falls with the environment."
   },
   {
-   "topic": "Why we measure temperature",
+   "id": "q3",
+   "page": 3,
    "prompt": "Why does the nurse take a temperature on admission and then at regular intervals?",
-   "whyEn": "Measuring temperature gives a baseline, shows changes over time, and shows how the patient is responding to treatment.",
-   "whyAr": "قياس الحرارة بيديك خط أساس (baseline)، وبيوريك التغيّر مع الوقت، واستجابة المريض للعلاج.",
-   "correct": 3,
    "options": [
     "To decide what the patient should eat",
     "To measure how much urine the patient passes",
     "To check whether the patient can hear",
     "To get a baseline and to follow changes over time"
    ],
-   "topicAr": "ليه بنقيس الحرارة"
+   "correct": 3,
+   "why": "Measuring temperature gives a baseline, shows changes over time, and shows how the patient is responding to treatment."
   },
   {
-   "topic": "Normal range",
+   "id": "q4",
+   "page": 4,
    "prompt": "The normal oral temperature range for an adult is:",
-   "whyEn": "The normal oral range is 36.5 to 37.5 C, which is 97.6 to 99.6 F.",
-   "whyAr": "المدى الطبيعي للفم من 36.5 لـ 37.5 مئوية، يعني من 97.6 لـ 99.6 فهرنهايت.",
-   "correct": 2,
    "options": [
     "34.0 to 35.0 C",
     "35.0 to 36.0 C",
     "36.5 to 37.5 C (97.6 to 99.6 F)",
     "37.6 to 38.5 C"
    ],
-   "topicAr": "المدى الطبيعي"
+   "correct": 2,
+   "why": "The normal oral range is 36.5 to 37.5 C, which is 97.6 to 99.6 F."
   },
   {
-   "topic": "Fever and its levels",
+   "id": "q5",
+   "page": 5,
    "prompt": "Which of these oral readings is hyperpyrexia?",
-   "whyEn": "Above the normal range and up to 41 C is pyrexia (fever). From 41 C and above is hyperpyrexia. Below 35 C is hypothermia.",
-   "whyAr": "أي قراءة فوق الطبيعي لحد 41 مئوية اسمها حُمّى (pyrexia)، ومن 41 وطالع اسمها hyperpyrexia، وأقل من 35 اسمها انخفاض حرارة الجسم (hypothermia).",
-   "correct": 3,
    "options": [
     "37.9 C",
     "38.6 C",
     "39.5 C",
     "41.4 C"
    ],
-   "topicAr": "الحمى ومستوياتها"
+   "correct": 3,
+   "why": "Above the normal range and up to 41 C is pyrexia (fever). From 41 C and above is hyperpyrexia. Below 35 C is hypothermia."
   },
   {
-   "topic": "Heat production",
+   "id": "q6",
+   "page": 7,
    "prompt": "Most of the body heat is produced by:",
-   "whyEn": "Heat is produced mainly by metabolism, the breakdown of food in the cells. Muscle work and shivering add more heat.",
-   "whyAr": "الحرارة بتتولد أساسًا من الأيض (metabolism) وتكسير الغذاء في الخلايا، والمجهود العضلي والرعشة بيزوّدوها.",
-   "correct": 2,
    "options": [
     "Sweating",
     "Radiation from the skin",
     "The breakdown of food in the cells (metabolism)",
     "Air moving over the skin"
    ],
-   "topicAr": "إنتاج الحرارة"
+   "correct": 2,
+   "why": "Heat is produced mainly by metabolism, the breakdown of food in the cells. Muscle work and shivering add more heat."
   },
   {
-   "topic": "Routes of heat loss",
+   "id": "q7",
+   "page": 8,
    "prompt": "Heat lost from the body as infrared rays to a cooler surrounding is called:",
-   "whyEn": "Radiation is heat lost as infrared rays to a cooler environment. Convection is heat carried away by moving air.",
-   "whyAr": "الإشعاع (radiation) هو فقد الحرارة على شكل أشعة تحت حمراء للوسط الأبرد، والحمل (convection) هو الهواء المتحرك اللي بيشيل الحرارة.",
-   "correct": 3,
    "options": [
     "Conduction",
     "Convection",
     "Evaporation",
     "Radiation"
    ],
-   "topicAr": "فقد الحرارة"
+   "correct": 3,
+   "why": "Radiation is heat lost as infrared rays to a cooler environment. Convection is heat carried away by moving air."
   },
   {
-   "topic": "Routes of heat loss",
+   "id": "q8",
+   "page": 9,
    "prompt": "The nurse places a cool cloth on the patient’s forehead and heat moves from the skin into the cloth. Which route of heat loss is this?",
-   "whyEn": "Conduction is heat transfer through direct contact between the skin and a cooler object.",
-   "whyAr": "التوصيل (conduction) هو انتقال الحرارة بالملامسة المباشرة بين الجلد وجسم أبرد منه.",
-   "correct": 1,
    "options": [
     "Radiation",
     "Conduction",
     "Convection",
     "Evaporation"
    ],
-   "topicAr": "فقد الحرارة"
+   "correct": 1,
+   "why": "Conduction is heat transfer through direct contact between the skin and a cooler object."
   },
   {
-   "topic": "Routes of heat loss",
+   "id": "q9",
+   "page": 11,
    "prompt": "A sweating patient loses most of his heat through:",
-   "whyEn": "Evaporation is heat lost when water in sweat turns into vapour. It keeps working even when the air is as warm as the skin.",
-   "whyAr": "التبخر (evaporation) هو فقد الحرارة لما ماء العرق يتحول لبخار، وهو المسار اللي بيفضل شغال حتى لو الجو حر زي الجلد.",
-   "correct": 0,
    "options": [
     "Evaporation",
     "Radiation",
     "Conduction",
     "Convection"
    ],
-   "topicAr": "فقد الحرارة"
+   "correct": 0,
+   "why": "Evaporation is heat lost when water in sweat turns into vapour. It keeps working even when the air is as warm as the skin."
   },
   {
-   "topic": "Celsius and Fahrenheit",
+   "id": "q10",
+   "page": 6,
    "prompt": "Convert 38.5 C to Fahrenheit (F = C × 9/5 + 32).",
-   "whyEn": "38.5 × 9/5 = 69.3, and 69.3 + 32 = 101.3 F.",
-   "whyAr": "38.5 × 9 ÷ 5 = 69.3، وزوّد 32 يطلع 101.3 فهرنهايت.",
-   "correct": 2,
    "options": [
     "99.5 F",
     "100.1 F",
     "101.3 F",
     "103.1 F"
    ],
-   "topicAr": "تحويل المئوي لفهرنهايت"
+   "correct": 2,
+   "why": "38.5 × 9/5 = 69.3, and 69.3 + 32 = 101.3 F."
   },
   {
-   "topic": "Thermometer types",
+   "id": "q11",
+   "page": 13,
    "prompt": "Which statement about the electronic (digital) thermometer is correct?",
-   "whyEn": "Electronic thermometers are fast, 10 seconds or less, and accurate. The blue probe is for oral use and the red probe for rectal use.",
-   "whyAr": "الترمومتر الإلكتروني سريع (10 ثواني أو أقل) ودقيق، والبروب الأزرق للفم والأحمر للشرج.",
-   "correct": 3,
    "options": [
     "It takes 3 minutes and must be shaken down before use",
     "It reads only in Fahrenheit",
     "It must stay in place for 5 minutes under the arm",
     "It reads in 10 seconds or less, and the blue probe is for oral use while the red is for rectal"
    ],
-   "topicAr": "أنواع الترمومتر"
+   "correct": 3,
+   "why": "Electronic thermometers are fast, 10 seconds or less, and accurate. The blue probe is for oral use and the red probe for rectal use."
   },
   {
-   "topic": "Glass thermometer",
+   "id": "q12",
+   "page": 14,
    "prompt": "A glass thermometer with a slender, long bulb is designed for which site?",
-   "whyEn": "The slender, long bulb is for oral use. The short, rounded bulb is for rectal use.",
-   "whyAr": "الرأس الرفيع الطويل للفم، والرأس القصير المدوّر للشرج.",
-   "correct": 1,
    "options": [
     "Rectal",
     "Oral",
     "Axillary",
     "Tympanic"
    ],
-   "topicAr": "الترمومتر الزجاجي"
+   "correct": 1,
+   "why": "The slender, long bulb is for oral use. The short, rounded bulb is for rectal use."
   },
   {
-   "topic": "Glass thermometer",
+   "id": "q13",
+   "page": 15,
    "prompt": "Why is a glass thermometer washed in cool water and not hot water?",
-   "whyEn": "Heat expands the mercury, so hot water can break the thermometer. Shake it down below 35 C before use and read it at eye level.",
-   "whyAr": "السخن بيوسّع الزئبق فممكن يكسر الترمومتر، وبتنفضّه لأقل من 35 قبل الاستخدام وتقراه في مستوى العين.",
-   "correct": 0,
    "options": [
     "Hot water expands the mercury and can break the thermometer",
     "Hot water makes the mercury stick to the glass",
     "Cool water disinfects better than hot water",
     "Hot water makes the reading come out too low"
    ],
-   "topicAr": "الترمومتر الزجاجي"
+   "correct": 0,
+   "why": "Heat expands the mercury, so hot water can break the thermometer. Shake it down below 35 C before use and read it at eye level."
   },
   {
-   "topic": "Oral site",
+   "id": "q14",
+   "page": 16,
    "prompt": "How long should a patient wait after hot or cold food, drink, gum or smoking before an oral temperature?",
-   "whyEn": "Wait 15 minutes, because hot or cold in the mouth changes the reading.",
-   "whyAr": "لازم يستنى 15 دقيقة، لأن السخن أو البارد في الفم بيغيّر القراءة.",
-   "correct": 2,
    "options": [
     "No wait is needed",
     "5 minutes",
     "15 minutes",
     "30 minutes"
    ],
-   "topicAr": "قياس الفم"
+   "correct": 2,
+   "why": "Wait 15 minutes, because hot or cold in the mouth changes the reading."
   },
   {
-   "topic": "Oral site",
+   "id": "q15",
+   "page": 17,
    "prompt": "Which patient should not have an oral temperature taken?",
-   "whyEn": "Oral is avoided in children under 5, unconscious or confused patients, mouth inflammation or surgery, mouth breathers, persistent cough, seizure disorders, hemiplegia, an NG tube, and very old or weak patients.",
-   "whyAr": "الفم ممنوع مع الأطفال أقل من 5 سنين، وفاقد الوعي، والتهاب أو جراحة في الفم، والتنفس من الفم، والكحة المستمرة، والتشنجات، والفالج، وأنبوب المعدة، والعجوز الضعيف.",
-   "correct": 3,
    "options": [
     "A patient who had a bath an hour ago",
     "A patient taking antibiotics",
     "A patient with a mild headache",
     "A patient with a nasogastric (NG) tube"
    ],
-   "topicAr": "قياس الفم"
+   "correct": 3,
+   "why": "Oral is avoided in children under 5, unconscious or confused patients, mouth inflammation or surgery, mouth breathers, persistent cough, seizure disorders, hemiplegia, an NG tube, and very old or weak patients."
   },
   {
-   "topic": "Axillary site",
+   "id": "q16",
+   "page": 18,
    "prompt": "An axillary reading should be:",
-   "whyEn": "The axilla reads lower, so 0.5 C is added. It is safe and noninvasive but slow, 5 to 10 minutes, and it is avoided after axillary surgery or with skin disease.",
-   "whyAr": "قراءة الإبط أقل، فبنزوّد عليها نص درجة، وهي آمنة بس بطيئة (5 لـ 10 دقايق) وبنمنعها بعد جراحة الإبط أو مع أمراض الجلد.",
-   "correct": 1,
    "options": [
     "0.5 C subtracted from the reading",
     "0.5 C added to the reading",
     "taken exactly as it is",
     "doubled"
    ],
-   "topicAr": "قياس الإبط"
+   "correct": 1,
+   "why": "The axilla reads lower, so 0.5 C is added. It is safe and noninvasive but slow, 5 to 10 minutes, and it is avoided after axillary surgery or with skin disease."
   },
   {
-   "topic": "Rectal site",
+   "id": "q17",
+   "page": 19,
    "prompt": "Which patient should not have a rectal temperature taken?",
-   "whyEn": "The rectum is the most reliable site, but it is avoided with rectal or perineal surgery, rectal disease or diarrhoea, fecal impaction, and cardiac disease or a recent MI. Insert about 3.5 cm for 2 to 3 minutes and subtract 0.5 C.",
-   "whyAr": "الشرج أدق موقع بس ممنوع مع جراحة الشرج أو العجان، وأمراض الشرج، والإسهال، والانسداد البرازي، وأمراض القلب أو جلطة حديثة، وبنحط حوالي 3.5 سم لمدة 2 لـ 3 دقايق وبنطرح نص درجة.",
-   "correct": 2,
    "options": [
     "A patient with a fractured wrist",
     "A patient with mild dehydration",
     "A patient who had a myocardial infarction a week ago",
     "A patient with a rash on the arm"
    ],
-   "topicAr": "قياس الشرج"
+   "correct": 2,
+   "why": "The rectum is the most reliable site, but it is avoided with rectal or perineal surgery, rectal disease or diarrhoea, fecal impaction, and cardiac disease or a recent MI. Insert about 3.5 cm for 2 to 3 minutes and subtract 0.5 C."
   },
   {
-   "topic": "Tympanic site",
+   "id": "q18",
+   "page": 20,
    "prompt": "For an adult, the pinna is pulled in which direction for a tympanic temperature?",
-   "whyEn": "For an adult pull the pinna up and back; for a child pull it down and back. The tympanic reading takes about 2 seconds and reflects core temperature.",
-   "whyAr": "للكبير بتشد الأذن لفوق وورا، وللطفل لتحت وورا، والقراءة بتاخد حوالي ثانيتين وبتعبّر عن حرارة الجسم الداخلية.",
-   "correct": 0,
    "options": [
     "Up and back",
     "Down and back",
     "Straight out",
     "Forward and down"
    ],
-   "topicAr": "قياس الأذن"
+   "correct": 0,
+   "why": "For an adult pull the pinna up and back; for a child pull it down and back. The tympanic reading takes about 2 seconds and reflects core temperature."
   },
   {
-   "topic": "Temporal artery site",
+   "id": "q19",
+   "page": 21,
    "prompt": "Which statement about the temporal artery thermometer is correct?",
-   "whyEn": "The temporal artery thermometer is safe, noninvasive and very fast, but it needs its own electronic device.",
-   "whyAr": "ترمومتر الشريان الصدغي آمن وغير مؤلم وسريع جدًا، بس محتاج جهازه الإلكتروني الخاص.",
-   "correct": 3,
    "options": [
     "It needs 3 minutes and must be lubricated",
     "It cannot be used on children",
     "It is the most reliable site for core temperature",
     "It is noninvasive, very fast, and needs its own electronic device"
    ],
-   "topicAr": "الشريان الصدغي"
+   "correct": 3,
+   "why": "The temporal artery thermometer is safe, noninvasive and very fast, but it needs its own electronic device."
   },
   {
-   "topic": "Procedure and documentation",
+   "id": "q20",
+   "page": 23,
    "prompt": "After taking a temperature, what should the nurse record?",
-   "whyEn": "Record the site you used and the reading. Before that: hand hygiene, gloves, clean the thermometer with an alcohol swab, rinse it in cool water, dry it and return it to its case.",
-   "whyAr": "بتسجّل الموقع والقراءة، وقبلها بتهتم بنظافة إيديك والقفازة، وبتنضّف الترمومتر بالكحول وتشطفه بماء بارد وتنشفه وتحطه في علبته.",
-   "correct": 1,
    "options": [
     "The brand of the thermometer",
     "The site used and the reading",
     "The patient’s room number",
     "Only the time of day"
    ],
-   "topicAr": "الخطوات والتسجيل"
+   "correct": 1,
+   "why": "Record the site you used and the reading. Before that: hand hygiene, gloves, clean the thermometer with an alcohol swab, rinse it in cool water, dry it and return it to its case."
   }
  ],
- "mindmap": {
-  "id": "body-temp",
-  "title": "حرارة الجسم",
-  "en": "Body Temperature",
+ "map": {
+  "title": "Body Temperature",
+  "sub": "Chapter map",
   "branches": [
    {
-    "id": "def",
-    "label": "يعني إيه حرارة الجسم؟",
-    "text": "حرارة الجسم هي التوازن بين إنتاج الحرارة وفقدها. اللي بنقيسه في المريض هو الحرارة الداخلية (core)، والجلد بيتغير مع الجو.",
+    "id": "what",
+    "label": "What it is",
+    "page": 1,
     "children": [
      {
-      "id": "def-balance",
-      "label": "توازن الحرارة",
-      "text": "حرارة الجسم هي التوازن بين الحرارة اللي الجسم ينتجها والحرارة اللي بيفقدها. لو الإنتاج زاد أو الفقد قل، الحرارة تعلى."
+      "id": "what-balance",
+      "label": "Heat balance",
+      "page": 1,
+      "text": "Body temperature is the balance between heat produced and heat lost."
      },
      {
-      "id": "def-core",
-      "label": "الداخلية والجلد",
-      "text": "حرارة الجسم الداخلية (core) هي حرارة الأنسجة العميقة وبتبقى ثابتة نسبيًا، أما حرارة الجلد (surface) فبتتغير مع الجو."
+      "id": "what-core",
+      "label": "Core and surface",
+      "page": 2,
+      "text": "Core is the deep tissue, about 37 C and steady. Surface is the skin, and it follows the room."
      },
      {
-      "id": "def-why",
-      "label": "ليه بنقيسها؟",
-      "text": "القياس بيديك خط أساس (baseline) عند الدخول، وبيوريك التغيّر مع الوقت، واستجابة المريض للعلاج."
+      "id": "what-why",
+      "label": "Why measure",
+      "page": 3,
+      "text": "A baseline on admission, then the change over time and the response to treatment."
      }
     ]
    },
    {
     "id": "range",
-    "label": "المدى الطبيعي والحمى",
-    "text": "المدى الطبيعي للفم من 36.5 لـ 37.5 مئوية، وأي قراءة بره المدى ليها اسم ومستوى، وبتفرق كتير في قرار الممرض.",
+    "label": "Range and fever",
+    "page": 4,
     "children": [
      {
       "id": "range-normal",
-      "label": "المدى الطبيعي",
-      "text": "المدى الطبيعي للفم من 36.5 لـ 37.5 مئوية، يعني من 97.6 لـ 99.6 فهرنهايت."
+      "label": "Normal oral",
+      "page": 4,
+      "text": "36.5 to 37.5 C (97.6 to 99.6 F) for an adult."
      },
      {
-      "id": "range-fever",
-      "label": "الحمى pyrexia",
-      "text": "أي قراءة فوق الطبيعي لحد 41 مئوية اسمها حُمّى (pyrexia)."
+      "id": "range-pyrexia",
+      "label": "Pyrexia",
+      "page": 5,
+      "text": "Above 37.5 C, up to 41 C."
      },
      {
       "id": "range-hyper",
-      "label": "فوق 41 وتحت 35",
-      "text": "من 41 مئوية وطالع اسمها hyperpyrexia، وأقل من 35 اسمها انخفاض حرارة الجسم (hypothermia)."
+      "label": "Hyperpyrexia / hypothermia",
+      "page": 5,
+      "text": "41 C and above is hyperpyrexia. Below 35 C is hypothermia."
      },
      {
       "id": "range-convert",
-      "label": "تحويل مئوي ↔ فهرنهايت",
-      "text": "من مئوي لفهرنهايت: اضرب في 9 واقسم على 5 وزوّد 32. مثال: 38.5 مئوية × 9 ÷ 5 = 69.3، وزوّد 32 تطلع 101.3 فهرنهايت."
+      "label": "C to F",
+      "page": 6,
+      "text": "F = C x 9 / 5 + 32. 38.5 C gives 101.3 F."
      }
     ]
    },
    {
     "id": "heat",
-    "label": "إنتاج الحرارة وفقدها",
-    "text": "الجسم بيكسب حرارة من الأيض، وبيخسرها بأربع طرق: إشعاع، توصيل، حمل، تبخر. كل طريقة ليها مثال في الشغل.",
+    "label": "Heat loss",
+    "page": 7,
     "children": [
      {
       "id": "heat-produce",
-      "label": "إنتاج الحرارة",
-      "text": "الحرارة بتتولد أساسًا من الأيض (metabolism) وتكسير الغذاء في الخلايا، والمجهود العضلي والرعشة بيزوّدوها."
+      "label": "Production",
+      "page": 7,
+      "text": "Metabolism, muscle work and shivering."
      },
      {
       "id": "heat-radiation",
-      "label": "الإشعاع radiation",
-      "text": "فقد الحرارة على شكل أشعة تحت حمراء للوسط الأبرد."
+      "label": "Radiation",
+      "page": 8,
+      "text": "Infrared rays to a cooler surrounding, about 60 per cent at rest."
      },
      {
       "id": "heat-conduction",
-      "label": "التوصيل conduction",
-      "text": "انتقال الحرارة بالملامسة المباشرة بين الجلد وجسم أبرد منه، زي كمادة باردة على الجبهة."
+      "label": "Conduction",
+      "page": 9,
+      "text": "Direct contact with a cooler object, like a cold cloth on the forehead."
      },
      {
       "id": "heat-convection",
-      "label": "الحمل convection",
-      "text": "الهواء المتحرك اللي بيشيل الحرارة من حوالين الجسم."
+      "label": "Convection",
+      "page": 10,
+      "text": "Moving air carries heat away from the body."
      },
      {
       "id": "heat-evap",
-      "label": "التبخر evaporation",
-      "text": "فقد الحرارة لما ماء العرق يتحول لبخار، وهو المسار اللي بيفضل شغال حتى لو الجو حر زي الجلد."
+      "label": "Evaporation",
+      "page": 11,
+      "text": "Sweat turns to vapour and takes heat with it; it works even in heat."
      }
     ]
    },
    {
     "id": "tools",
-    "label": "الترمومترات",
-    "text": "الترمومتر الإلكتروني والزجاجي، وكل واحد ليه استخدامه وقواعد عناية لازم تلتزم بيها.",
+    "label": "Thermometers",
+    "page": 12,
     "children": [
      {
       "id": "tools-elec",
-      "label": "الإلكتروني",
-      "text": "سريع (10 ثواني أو أقل) ودقيق، والبروب الأزرق للفم والأحمر للشرج."
+      "label": "Electronic",
+      "page": 13,
+      "text": "10 seconds or less. Blue probe for oral, red probe for rectal."
      },
      {
       "id": "tools-glass",
-      "label": "الزجاجي",
-      "text": "الرأس الرفيع الطويل للفم، والقصير المدوّر للشرج."
+      "label": "Glass",
+      "page": 14,
+      "text": "Long slender bulb for oral, short rounded bulb for rectal."
      },
      {
       "id": "tools-care",
-      "label": "العناية بالزجاجي",
-      "text": "بتغسله بماء بارد مش سخن، لأن السخن بيوسّع الزئبق فممكن يكسر الترمومتر، وبتنفضّه لأقل من 35 قبل الاستخدام وتقراه في مستوى العين."
+      "label": "Care",
+      "page": 15,
+      "text": "Cool water only. Hot water expands the mercury and breaks the glass."
      }
     ]
    },
    {
     "id": "sites",
-    "label": "أماكن القياس",
-    "text": "خمس أماكن للقياس، وكل مكان ليه مدة وتصحيح وممنوعات. الموقع الغلط بيدي قراءة غلط.",
+    "label": "Sites",
+    "page": 16,
     "children": [
      {
       "id": "sites-oral",
-      "label": "الفم",
-      "text": "الفم (oral): لازم المريض يستنى 15 دقيقة بعد أي حاجة سخنة أو باردة أو علكة أو سيجارة. ممنوع مع الأطفال أقل من 5 سنين، وفاقد الوعي أو المشوّش، والتهاب أو جراحة في الفم، والتنفس من الفم، والكحة المستمرة، والتشنجات، والفالج، وأنبوب المعدة، والعجوز الضعيف."
+      "label": "Oral",
+      "page": 16,
+      "text": "Wait 15 minutes after food, drink or smoking. Not under 5 years, NG tube or mouth surgery."
      },
      {
       "id": "sites-ax",
-      "label": "الإبط",
-      "text": "الإبط (axillary): القراءة أقل، فبنزوّد نص درجة (0.5). آمن بس بطيء (5 لـ 10 دقايق)، وبنمنعه بعد جراحة الإبط أو مع أمراض الجلد."
+      "label": "Axillary",
+      "page": 18,
+      "text": "5 to 10 minutes, and add 0.5 C to the reading."
      },
      {
       "id": "sites-rec",
-      "label": "الشرج",
-      "text": "الشرج (rectal): أدق موقع. بنحط حوالي 3.5 سم لمدة 2 لـ 3 دقايق وبنطرح نص درجة. ممنوع مع جراحة الشرج أو العجان، وأمراض الشرج، والإسهال، والانسداد البرازي، وأمراض القلب أو جلطة حديثة."
+      "label": "Rectal",
+      "page": 19,
+      "text": "Most accurate. 3.5 cm, 2 to 3 minutes, subtract 0.5 C."
      },
      {
       "id": "sites-tym",
-      "label": "الأذن",
-      "text": "الأذن (tympanic): الكبير بتشد أذنه لفوق وورا، والطفل لتحت وورا. القراءة بتاخد حوالي ثانيتين وبتعبّر عن حرارة الجسم الداخلية."
+      "label": "Tympanic",
+      "page": 20,
+      "text": "Pinna up and back in an adult, down and back in a child. About 2 seconds."
      },
      {
       "id": "sites-temp",
-      "label": "الشريان الصدغي",
-      "text": "الشريان الصدغي (temporal): آمن وغير مؤلم وسريع جدًا، بس محتاج جهازه الإلكتروني الخاص."
+      "label": "Temporal",
+      "page": 21,
+      "text": "Forehead scan, noninvasive and fast, needs its own device."
      }
     ]
    },
    {
     "id": "proc",
-    "label": "الخطوات والتسجيل",
-    "text": "قبل القياس وبعده: نظافة، تجهيز الترمومتر، وتسجيل الموقع والقراءة.",
+    "label": "Recording",
+    "page": 23,
     "children": [
      {
-      "id": "proc-steps",
-      "label": "قبل القياس",
-      "text": "نظافة إيديك والقفازة، ونضّف الترمومتر بمسحة كحول، واشطفه بماء بارد، ونشّفه، وارجّعه علبته بعد القياس."
+      "id": "proc-before",
+      "label": "Before",
+      "page": 22,
+      "text": "Hands, gloves, alcohol wipe, cool rinse, check it reads below 35 C."
      },
      {
-      "id": "proc-record",
-      "label": "بعد القياس",
-      "text": "بتسجّل الموقع اللي قست منه والقراءة. الموقع مهم لأن كل موقع ليه تصحيح."
+      "id": "proc-after",
+      "label": "After",
+      "page": 23,
+      "text": "Clean, dry, back in the case. Record the site and the reading."
      }
     ]
    }
   ]
  }
 };
+/* أمنية — state, storage and the plan engine */
+window.OMS = (function () {
+  'use strict';
 
-    /* ---------------------------------------------------------------- utils */
+  var KEY = 'omnia.v3';
+  var DATA = window.OM;
 
-    var AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  /* ---------- catalogue ---------- */
+  var BOOKS = [
+    { id: 'bt', subject: 'Adult Nursing', title: 'Body Temperature', sub: 'Vital signs · Chapter 4', pages: 24 }
+  ];
 
-    function ar(value) {
-        return String(value).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
-    }
-
-    function esc(text) {
-        return String(text == null ? '' : text)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    function uid(prefix) {
-        return (prefix || 'id') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    }
-
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
-
-    function clockText(seconds) {
-        // Ceil so the ring counts 15:00, 14:59, ... 00:01 and only shows 00:00 when the interval is really over.
-        var s = Math.max(0, Math.ceil(seconds - 1e-6));
-        return pad(Math.floor(s / 60)) + ':' + pad(s % 60);
-    }
-
-    function dayKey(ts) {
-        var d = new Date(ts);
-        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-    }
-
-    var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-    var AR_DAYS = ['الأحد', 'الاتنين', 'التلاتا', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
-    var AR_DAYS_SHORT = ['أحد', 'اتنين', 'تلاتا', 'أربع', 'خميس', 'جمعة', 'سبت'];
-
-    function dateText(ts) {
-        var d = new Date(ts);
-        return ar(d.getDate()) + ' ' + AR_MONTHS[d.getMonth()];
-    }
-
-    function timeText(ts) {
-        var d = new Date(ts);
-        var h = d.getHours(), m = d.getMinutes();
-        var suffix = h < 12 ? 'ص' : 'م';
-        var h12 = h % 12 === 0 ? 12 : h % 12;
-        return ar(h12) + ':' + ar(pad(m)) + ' ' + suffix;
-    }
-
-    function greeting(now) {
-        var h = new Date(now).getHours();
-        if (h < 5) return 'سهران لسه؟';
-        if (h < 12) return 'صباح الخير';
-        if (h < 17) return 'نهارك سعيد';
-        if (h < 22) return 'مساء الخير';
-        return 'سهران لسه؟';
-    }
-
-    function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
-
-    /* -------------------------------------------------------------- storage */
-
-    var storage = (function () {
-        var ok = false, mem = {};
-        try {
-            var probe = '__omnia_probe__';
-            window.localStorage.setItem(probe, '1');
-            window.localStorage.removeItem(probe);
-            ok = true;
-        } catch (err) { ok = false; }
-        return {
-            persistent: ok,
-            get: function (key, fallback) {
-                try {
-                    var raw = ok ? window.localStorage.getItem(key) : mem[key];
-                    if (raw == null) return fallback;
-                    return JSON.parse(raw);
-                } catch (err) { return fallback; }
-            },
-            set: function (key, value) {
-                try {
-                    var raw = JSON.stringify(value);
-                    if (ok) window.localStorage.setItem(key, raw); else mem[key] = raw;
-                } catch (err) { /* ignore */ }
-            }
-        };
-    })();
-
-    var KEY = 'omnia.v2.state';
-
-    var state = {
-        view: 'home',
-        startedAt: Date.now(),
-        timer: {
-            preset: 25,
-            focusLen: 25,
-            breakLen: 5,
-            mode: 'focus',
-            endsAt: null,
-            remaining: 25 * 60,
-            running: false,
-            taskId: null,
-            finishedAt: null
-        },
-        sessions: [],
-        tasks: [],
-        attempts: [],
-        map: { open: {}, zoom: 1, tx: 0, ty: 0 },
-        ai: { key: '', model: '', status: '', note: '' },
-        cards: { index: 0, flipped: false },
-        quiz: null,
-        generated: null,
-        pending: null
+  /* ---------- defaults ---------- */
+  function defaults() {
+    return {
+      wizard: {
+        step: 1,
+        title: '',
+        book: 'bt',
+        from: 1,
+        to: 24,
+        unlearned: false,
+        pace: 5,
+        hours: 2,
+        start: '18:00',
+        len: 25,
+        style: 'breaks',
+        brk: 10,
+        format: 'week',
+        finalReview: false
+      },
+      plan: null,
+      marks: {},
+      answers: {},
+      learned: {},
+      scores: [],
+      ai: { key: '', log: [] },
+      ui: { wall: 'default', wallSrc: '', page: null },
+      timer: null
     };
+  }
 
-    /* ------------------------------------------------------------- wallpaper */
+  var state = defaults();
 
-    var WALL_KEY = 'omnia.v2.wall';
-    var wall = { on: false, src: '', tone: null };
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
-    function loadWall() {
-        var saved = storage.get(WALL_KEY, null);
-        if (!saved || !saved.mode || saved.mode === 'default') wall = { mode: 'default', src: '', tone: null };
-        else if (saved.mode === 'custom' && saved.src) wall = { mode: 'custom', src: saved.src, tone: saved.tone || null };
-        else wall = { mode: 'off', src: '', tone: null };
-        return wall;
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return state;
+      var saved = JSON.parse(raw);
+      var base = defaults();
+      state = Object.assign(base, saved);
+      state.wizard = Object.assign(base.wizard, saved.wizard || {});
+      state.ai = Object.assign(base.ai, saved.ai || {});
+      state.ui = Object.assign(base.ui, saved.ui || {});
+      return state;
+    } catch (e) { return state; }
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function reset() {
+    state = defaults();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    save();
+  }
+
+  /* ---------- arabic formatting ---------- */
+  var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; });
+  }
+  var DAYS = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+  var DAY_ORD = ['الأول', 'التاني', 'التالت', 'الرابع', 'الخامس', 'السادس', 'السابع', 'التامن', 'التاسع', 'العاشر'];
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtClock(min) {
+    min = ((min % 1440) + 1440) % 1440;
+    var h = Math.floor(min / 60), m = min % 60;
+    var suffix = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return ar(h12) + ':' + ar(pad(m)) + ' ' + suffix;
+  }
+
+  function fmtClockLatn(min) {
+    min = ((min % 1440) + 1440) % 1440;
+    var h = Math.floor(min / 60), m = min % 60;
+    var suffix = h < 12 ? 'AM' : 'PM';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ':' + pad(m) + ' ' + suffix;
+  }
+
+  function fmtDur(min) {
+    if (min < 60) return ar(min) + ' دقيقة';
+    var h = Math.floor(min / 60), m = min % 60;
+    var out = ar(h) + ' ساعة';
+    if (h === 2) out = ar(2) + ' ساعتين';
+    if (m) out += ' و' + ar(m) + ' دقيقة';
+    return out;
+  }
+
+  function parseHM(v) {
+    var p = String(v || '18:00').split(':');
+    return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+  }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function addDaysISO(iso, n) {
+    var p = iso.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function dateFromISO(iso) {
+    var p = iso.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+
+  function fmtDateShort(iso) {
+    var d = dateFromISO(iso);
+    return DAYS[d.getDay()] + ' ' + ar(d.getDate()) + '/' + ar(d.getMonth() + 1);
+  }
+
+  function relDay(iso) {
+    if (iso === todayISO()) return 'النهاردة';
+    if (iso === addDaysISO(todayISO(), 1)) return 'بكرة';
+    if (iso === addDaysISO(todayISO(), 2)) return 'بعد بكرة';
+    return fmtDateShort(iso);
+  }
+
+  /* ---------- pages ---------- */
+  function book(id) {
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i];
+    return BOOKS[0];
+  }
+
+  function pageData(n) {
+    for (var i = 0; i < DATA.book.length; i++) if (DATA.book[i].n === n) return DATA.book[i];
+    return null;
+  }
+
+  function range(a, b) {
+    var out = [];
+    for (var i = a; i <= b; i++) out.push(i);
+    return out;
+  }
+
+  function isLearned(n) { return !!state.learned[n]; }
+
+  function selectedPages(w) {
+    var from = Math.max(1, Math.min(w.from, w.to));
+    var to = Math.min(24, Math.max(w.from, w.to));
+    var list = range(from, to);
+    if (w.unlearned) list = list.filter(function (p) { return !isLearned(p); });
+    return list;
+  }
+
+  /* ---------- plan engine ---------- */
+  function buildPlan(w) {
+    var pages = selectedPages(w);
+    if (!pages.length) return null;
+    var perSession = Math.max(1, Math.round((w.pace * w.len) / 60));
+    var gap = w.style === 'breaks' ? w.brk : 0;
+    var block = w.len + gap;
+    var perDay = w.format === 'day' ? 999 : Math.max(1, Math.floor((w.hours * 60) / block));
+    var startMin = parseHM(w.start);
+    var sessions = [];
+    var idx = 0;
+    var day = 0;
+    var k = 0;
+
+    for (var i = 0; i < pages.length; i += perSession) {
+      var slice = pages.slice(i, i + perSession);
+      if (k >= perDay) { day++; k = 0; }
+      var s = startMin + k * block;
+      sessions.push({
+        i: sessions.length + 1,
+        day: day,
+        from: slice[0],
+        to: slice[slice.length - 1],
+        pages: slice.length,
+        start: s,
+        end: s + w.len,
+        brkFrom: s + w.len,
+        brkTo: s + w.len + gap,
+        gap: gap,
+        len: w.len,
+        review: false,
+        done: false
+      });
+      k++;
     }
 
-    function saveWall() {
-        var payload = { mode: wall.mode };
-        if (wall.mode === 'custom') { payload.src = wall.src; payload.tone = wall.tone; }
-        try {
-            window.localStorage.setItem(WALL_KEY, JSON.stringify(payload));
-            return true;
-        } catch (err) {
-            return false;
-        }
+    if (w.finalReview) {
+      var last = sessions[sessions.length - 1];
+      var s2 = last.start + block;
+      if (k >= perDay) { day++; k = 0; s2 = startMin; }
+      sessions.push({
+        i: sessions.length + 1,
+        day: day,
+        from: pages[0],
+        to: pages[pages.length - 1],
+        pages: pages.length,
+        start: s2,
+        end: s2 + w.len,
+        brkFrom: s2 + w.len,
+        brkTo: s2 + w.len + gap,
+        gap: gap,
+        len: w.len,
+        review: true,
+        done: false
+      });
     }
 
-    function applyWall() {
-        if (!root) return;
-        root.classList.remove('om-app--wall', 'om-app--wall-default', 'om-app--wall-custom');
-        root.style.removeProperty('--wall');
-        ['--accent', '--accent-2', '--accent-3', '--accent-soft', '--accent-ink'].forEach(function (k) { root.style.removeProperty(k); });
-        if (wall.mode === 'default') {
-            root.classList.add('om-app--wall', 'om-app--wall-default');
-        } else if (wall.mode === 'custom' && wall.src) {
-            root.classList.add('om-app--wall', 'om-app--wall-custom');
-            root.style.setProperty('--wall', 'url(' + wall.src + ')');
-            if (wall.tone) {
-                root.style.setProperty('--accent', wall.tone.accent);
-                root.style.setProperty('--accent-2', wall.tone.accent2);
-                root.style.setProperty('--accent-soft', wall.tone.accentSoft);
-                root.style.setProperty('--accent-3', wall.tone.accent3);
-                root.style.setProperty('--accent-ink', wall.tone.accentInk);
-            }
-        }
-    }
+    var base = todayISO();
+    var days = [];
+    sessions.forEach(function (x) {
+      x.date = addDaysISO(base, x.day);
+      if (days.indexOf(x.date) < 0) days.push(x.date);
+    });
 
-    function hslToRgb(h, s, l) {
-        var S = s / 100, L = l / 100;
-        var c = (1 - Math.abs(2 * L - 1)) * S;
-        var hp = ((h % 360) + 360) % 360 / 60;
-        var x = c * (1 - Math.abs(hp % 2 - 1));
-        var m = L - c / 2;
-        var r = 0, g = 0, b = 0;
-        if (hp < 1) { r = c; g = x; }
-        else if (hp < 2) { r = x; g = c; }
-        else if (hp < 3) { g = c; b = x; }
-        else if (hp < 4) { g = x; b = c; }
-        else if (hp < 5) { r = x; b = c; }
-        else { r = c; b = x; }
-        return [r + m, g + m, b + m];
-    }
-
-    function relLum(rgb) {
-        var ch = rgb.map(function (v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
-        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
-    }
-
-    function creamContrast(h, s, l) {
-        var a = relLum(hslToRgb(h, s, l));
-        var b = relLum([1, 0.9922, 0.9725]);
-        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    }
-
-    function buildTone(hue, sat) {
-        var s = clamp(Math.round(sat), 34, 58);
-        var l = 30;
-        while (l > 14 && creamContrast(hue, s, l) < 4.6) l -= 2;
-        return {
-            hue: hue,
-            accent: 'hsl(' + hue + ' ' + s + '% ' + l + '%)',
-            accent2: 'hsl(' + hue + ' ' + (s + 4) + '% ' + Math.max(12, l - 5) + '%)',
-            accent3: 'hsl(' + hue + ' ' + Math.max(30, s - 4) + '% ' + Math.min(40, l + 6) + '%)',
-            accentInk: 'hsl(' + hue + ' ' + (s + 6) + '% ' + Math.max(10, l - 7) + '%)',
-            accentSoft: 'hsl(' + hue + ' ' + Math.round(s * 0.55) + '% 92%)'
-        };
-    }
-
-    function hueOf(r, g, b, mx, mn, d) {
-        if (!d) return 0;
-        var h;
-        if (mx === r) h = ((g - b) / d) % 6;
-        else if (mx === g) h = (b - r) / d + 2;
-        else h = (r - g) / d + 4;
-        return ((h * 60) + 360) % 360;
-    }
-
-    /* The accent comes from the photo itself: the dominant hue among its saturated pixels,
-       pushed to a deep calm tone, then darkened until cream text on it clears 4.6:1. */
-    function toneFromImage(img) {
-        try {
-            var n = 56;
-            var canvas = document.createElement('canvas');
-            canvas.width = n;
-            canvas.height = n;
-            var ctx = canvas.getContext('2d');
-            if (!ctx) return null;
-            ctx.drawImage(img, 0, 0, n, n);
-            var data = ctx.getImageData(0, 0, n, n).data;
-            var bins = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-            var sumS = 0, count = 0;
-            for (var i = 0; i < data.length; i += 4) {
-                var r = data[i] / 255, g = data[i + 1] / 255, b = data[i + 2] / 255;
-                var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
-                var l = (mx + mn) / 2;
-                var s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
-                if (l < 0.08 || l > 0.94 || s < 0.14) continue;
-                bins[Math.floor(hueOf(r, g, b, mx, mn, d) / 30) % 12] += s * s * (1 - Math.abs(l - 0.5) * 0.7);
-                sumS += s;
-                count++;
-            }
-            if (count < 20) return null;
-            var best = 0;
-            for (var k = 1; k < 12; k++) if (bins[k] > bins[best]) best = k;
-            var total = bins.reduce(function (a, b) { return a + b; }, 0);
-            if (total <= 0 || bins[best] / total < 0.15) return null;
-            return buildTone(best * 30 + 15, (sumS / count) * 100);
-        } catch (err) {
-            return null;
-        }
-    }
-
-    function ensureWallTone() {
-        if (wall.mode !== 'custom' || !wall.src || wall.tone) return;
-        var img = new Image();
-        img.onload = function () {
-            var tone = toneFromImage(img);
-            if (!tone) return;
-            wall.tone = tone;
-            saveWall();
-            applyWall();
-            render();
-        };
-        img.src = wall.src;
-    }
-
-    function readWallFile(file) {
-        return new Promise(function (resolve, reject) {
-            var reader = new FileReader();
-            reader.onerror = function () { reject(new Error('مقدرتش أقرا الصورة.')); };
-            reader.onload = function () {
-                var img = new Image();
-                img.onerror = function () { reject(new Error('الصورة مش واضحة.')); };
-                img.onload = function () {
-                    var steps = [[1280, 0.82], [1280, 0.62], [960, 0.6], [760, 0.55]];
-                    var best = '';
-                    for (var i = 0; i < steps.length; i++) {
-                        var max = steps[i][0];
-                        var scale = Math.min(1, max / Math.max(img.width, img.height));
-                        var canvas = document.createElement('canvas');
-                        canvas.width = Math.max(1, Math.round(img.width * scale));
-                        canvas.height = Math.max(1, Math.round(img.height * scale));
-                        var ctx = canvas.getContext('2d');
-                        if (!ctx) { reject(new Error('المتصفح مش سامح بالخلفية.')); return; }
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        best = canvas.toDataURL('image/jpeg', steps[i][1]);
-                        if (best.length < 2200000) break;
-                    }
-                    resolve({ src: best, img: img });
-                };
-                img.src = reader.result;
-            };
-            reader.readAsDataURL(file);
-        });
-    }
-
-    function setWallFromFile(file) {
-        if (!file) return;
-        if (file.type && file.type.indexOf('image/') !== 0) { toast('اختار صورة من معرض الصور.'); return; }
-        readWallFile(file).then(function (out) {
-            wall = { mode: 'custom', src: out.src, tone: toneFromImage(out.img) };
-            var saved = saveWall();
-            applyWall();
-            render();
-            toast(saved ? 'الخلفية اتظبطت.' : 'الخلفية اشتغلت، بس مش هتتحفظ بعد ما تقفل الصفحة.');
-        }).catch(function (err) {
-            toast(err && err.message ? err.message : 'مقدرتش أستخدم الصورة دي.');
-        });
-    }
-
-    function clearWall() {
-        wall = { mode: 'off', src: '', tone: null };
-        saveWall();
-        applyWall();
-        render();
-        toast('شيلنا الخلفية. تقدر ترجّعها من هنا في أي وقت.');
-    }
-
-    function useDefaultWall() {
-        wall = { mode: 'default', src: '', tone: null };
-        saveWall();
-        applyWall();
-        render();
-        toast('رجّعنا خلفية أمنية.');
-    }
-
-    function save() {
-        storage.set(KEY, {
-            timer: state.timer,
-            sessions: state.sessions,
-            tasks: state.tasks,
-            attempts: state.attempts,
-            map: { open: state.map.open },
-            ai: state.ai,
-            cards: state.cards
-        });
-    }
-
-    function restore() {
-        var saved = storage.get(KEY, null);
-        if (!saved) return;
-        if (saved.timer) state.timer = saved.timer;
-        if (saved.sessions) state.sessions = saved.sessions;
-        if (saved.tasks) state.tasks = saved.tasks;
-        if (saved.attempts) state.attempts = saved.attempts;
-        if (saved.map && saved.map.open) state.map.open = saved.map.open;
-        if (saved.ai) state.ai = saved.ai;
-        if (saved.cards) state.cards = saved.cards;
-    }
-
-    /* ------------------------------------------------------- derived values */
-
-    function minutesToday() {
-        var today = dayKey(Date.now());
-        return state.sessions.reduce(function (sum, s) {
-            return sum + (dayKey(s.at) === today ? s.minutes : 0);
-        }, 0);
-    }
-
-    function minutesWeek() {
-        var from = Date.now() - 6 * 24 * 3600 * 1000;
-        var start = new Date(from); start.setHours(0, 0, 0, 0);
-        return state.sessions.reduce(function (sum, s) {
-            return sum + (s.at >= start.getTime() ? s.minutes : 0);
-        }, 0);
-    }
-
-    function streakDays() {
-        var days = {};
-        state.sessions.forEach(function (s) { days[dayKey(s.at)] = true; });
-        var streak = 0;
-        var cursor = new Date(); cursor.setHours(12, 0, 0, 0);
-        if (!days[dayKey(cursor.getTime())]) cursor = new Date(cursor.getTime() - 24 * 3600 * 1000);
-        while (days[dayKey(cursor.getTime())]) {
-            streak += 1;
-            cursor = new Date(cursor.getTime() - 24 * 3600 * 1000);
-        }
-        return streak;
-    }
-
-    function weekMinutes() {
-        var out = [];
-        for (var i = 6; i >= 0; i--) {
-            var d = new Date(); d.setHours(0, 0, 0, 0);
-            d = new Date(d.getTime() - i * 24 * 3600 * 1000);
-            var key = dayKey(d.getTime());
-            var total = state.sessions.reduce(function (sum, s) {
-                return sum + (dayKey(s.at) === key ? s.minutes : 0);
-            }, 0);
-            out.push({ key: key, label: AR_DAYS_SHORT[d.getDay()], minutes: total, today: i === 0 });
-        }
-        return out;
-    }
-
-    function nextTask() {
-        if (state.timer.taskId) {
-            var assigned = state.tasks.filter(function (t) { return t.id === state.timer.taskId && !t.done; })[0];
-            if (assigned) return assigned;
-        }
-        return state.tasks.filter(function (t) { return !t.done; })[0] || null;
-    }
-
-    function bestScore() {
-        if (!state.attempts.length) return null;
-        return state.attempts.reduce(function (best, a) {
-            var pct = Math.round((a.score / a.total) * 100);
-            return best == null || pct > best ? pct : best;
-        }, null);
-    }
-
-    function weakTopics() {
-        var counts = {};
-        state.attempts.forEach(function (a) {
-            (a.wrong || []).forEach(function (topic) {
-                counts[topic] = (counts[topic] || 0) + 1;
-            });
-        });
-        return Object.keys(counts).map(function (topic) {
-            return { topic: topic, count: counts[topic] };
-        }).sort(function (a, b) { return b.count - a.count; }).slice(0, 4);
-    }
-
-    function topicAr(topic) {
-        var q = DATA.questions.filter(function (item) { return item.topic === topic; })[0];
-        return q ? q.topicAr : topic;
-    }
-
-    /* ----------------------------------------------------------------- icons */
-
-    var ICONS = {
-        home: '<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-5v6h-4A1.5 1.5 0 0 1 4 19Z"/>',
-        timer: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.6"/><path d="M9.5 3h5"/>',
-        tasks: '<rect x="4" y="4.5" width="16" height="15" rx="3"/><path d="m8.5 11.5 2.2 2.2 4.3-4.4"/>',
-        map: '<circle cx="12" cy="5.5" r="2.4"/><circle cx="5.5" cy="17.5" r="2.4"/><circle cx="18.5" cy="17.5" r="2.4"/><path d="M12 8v3.4M10.3 13.2 6.8 15.7M13.7 13.2l3.5 2.5"/>',
-        book: '<path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H11a2.5 2.5 0 0 1 2.5 2.5V20a2 2 0 0 0-2-2H5Z"/><path d="M19 5.5A1.5 1.5 0 0 0 17.5 4H15a2.5 2.5 0 0 0-1.5.5V20a2 2 0 0 1 2-2H19Z"/>',
-        chart: '<path d="M4 19h16"/><rect x="6" y="12" width="3" height="5" rx="1"/><rect x="11" y="8" width="3" height="9" rx="1"/><rect x="16" y="5" width="3" height="12" rx="1"/>',
-        back: '<path d="M9 5l7 7-7 7"/>',
-        spark: '<path d="M12 3.5l1.7 4.6 4.8 1.7-4.8 1.7L12 16.1l-1.7-4.6L5.5 9.8l4.8-1.7Z"/><path d="M18 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/>',
-        play: '<path d="M8 5.5v13l11-6.5Z"/>',
-        pause: '<rect x="7" y="5.5" width="3.6" height="13" rx="1.2"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1.2"/>',
-        reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 5v4h4"/>',
-        plus: '<path d="M12 5v14M5 12h14"/>',
-        check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
-        up: '<path d="M12 19V6M6 12l6-6 6 6"/>',
-        down: '<path d="M12 5v13M6 12l6 6 6-6"/>',
-        trash: '<path d="M5 7h14M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M7 7l.8 11a2 2 0 0 0 2 1.9h4.4a2 2 0 0 0 2-1.9L17 7"/>',
-        gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2M12 18.5v2M4.6 7.8l1.7 1M17.7 15.2l1.7 1M4.6 16.2l1.7-1M17.7 8.8l1.7-1"/>',
-        camera: '<path d="M4 8.5A2 2 0 0 1 6 6.5h1.8l1.2-2h6l1.2 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.5" r="3.4"/>',
-        close: '<path d="M6 6l12 12M18 6 6 18"/>',
-        cards: '<rect x="3.5" y="7" width="12" height="13" rx="2.5"/><path d="M8 4h9.5A2.5 2.5 0 0 1 20 6.5V16"/>',
-        send: '<path d="M4 12 20 5l-6.5 15-2.3-6.2Z"/>',
-        flame: '<path d="M12 3.5c3.5 4 5.5 6.3 5.5 9.3A5.5 5.5 0 0 1 6.5 12.8c0-1.4.6-2.7 1.7-4 .3 1 .9 1.7 1.8 2 .3-2.6 1-4.6 2-7.3Z"/>'
+    return {
+      id: 'p' + Date.now(),
+      title: (w.title || 'خطة ' + book(w.book).title).trim(),
+      book: w.book,
+      from: pages[0],
+      to: pages[pages.length - 1],
+      covered: pages.length,
+      pace: w.pace,
+      len: w.len,
+      gap: gap,
+      style: w.style,
+      format: w.format,
+      start: w.start,
+      finalReview: w.finalReview,
+      createdAt: todayISO(),
+      days: days,
+      sessions: sessions,
+      finish: days[days.length - 1]
     };
+  }
 
-    function icon(name, cls) {
-        return '<svg class="om-ico ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+  function planStats(plan) {
+    if (!plan) return null;
+    var done = 0, minutes = 0;
+    plan.sessions.forEach(function (s) {
+      if (s.done) done++;
+      minutes += s.len + (s.gap || 0);
+    });
+    return {
+      total: plan.sessions.length,
+      done: done,
+      pct: plan.sessions.length ? Math.round((done / plan.sessions.length) * 100) : 0,
+      minutes: minutes
+    };
+  }
+
+  function nextSession(plan) {
+    if (!plan) return null;
+    for (var i = 0; i < plan.sessions.length; i++) if (!plan.sessions[i].done) return plan.sessions[i];
+    return null;
+  }
+
+  function dayGroups(plan) {
+    var out = [];
+    plan.days.forEach(function (d, i) {
+      out.push({
+        date: d,
+        index: i,
+        sessions: plan.sessions.filter(function (s) { return s.date === d; })
+      });
+    });
+    return out;
+  }
+
+  /* ---------- quiz stats ---------- */
+  function markPage(page, ok) {
+    var m = state.marks[page] || { right: 0, wrong: 0 };
+    if (ok) m.right++; else m.wrong++;
+    state.marks[page] = m;
+  }
+
+  function stats() {
+    var right = 0, wrong = 0, pages = [];
+    Object.keys(state.marks).forEach(function (p) {
+      var m = state.marks[p];
+      right += m.right; wrong += m.wrong;
+      if (m.wrong > 0 && !isLearned(+p)) pages.push(+p);
+    });
+    var answered = right + wrong;
+    var pct = answered ? Math.round((right / answered) * 100) : 0;
+    var trend = 'لسه مبدأتش';
+    if (answered) {
+      if (state.scores.length >= 2) {
+        var a = state.scores[state.scores.length - 1], b = state.scores[state.scores.length - 2];
+        trend = a > b ? 'بيتحسن' : (a < b ? 'محتاج تركيز' : 'ثابت');
+      } else {
+        trend = pct >= 70 ? 'ثابت' : 'بيتحسن';
+      }
+    }
+    pages.sort(function (a, b) {
+      var ma = state.marks[a], mb = state.marks[b];
+      return (mb.wrong - ma.wrong) || (a - b);
+    });
+    return {
+      right: right,
+      wrong: wrong,
+      answered: answered,
+      pct: pct,
+      trend: trend,
+      weakPages: pages,
+      pagesSeen: Object.keys(state.marks).length
+    };
+  }
+
+  function pageStat(n) {
+    var m = state.marks[n] || { right: 0, wrong: 0 };
+    var total = m.right + m.wrong;
+    return {
+      right: m.right,
+      wrong: m.wrong,
+      total: total,
+      pct: total ? Math.round((m.right / total) * 100) : 0
+    };
+  }
+
+  function resetQuiz() {
+    state.marks = {};
+    state.answers = {};
+    state.scores = [];
+    save();
+  }
+
+  function markLearned(n) {
+    state.learned[n] = true;
+    save();
+  }
+
+  function unlearn(n) {
+    delete state.learned[n];
+    save();
+  }
+
+  /* ---------- ai ---------- */
+  function words(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF ]+/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; });
+  }
+
+  function relevantPages(q, limit) {
+    var w = words(q);
+    var scored = DATA.book.map(function (p) {
+      var hay = (p.t + ' ' + p.lines.join(' ')).toLowerCase();
+      var score = 0;
+      w.forEach(function (x) { if (hay.indexOf(x) >= 0) score += 1; });
+      return { p: p, score: score };
+    });
+    scored.sort(function (a, b) { return b.score - a.score; });
+    var top = scored.filter(function (s) { return s.score > 0; }).slice(0, limit || 4).map(function (s) { return s.p; });
+    if (!top.length) top = DATA.book.slice(0, 3);
+    return top;
+  }
+
+  function pageContext(pages) {
+    return pages.map(function (p) {
+      return 'PAGE ' + p.n + ' — ' + p.t + '\n' + p.lines.map(function (l) { return '- ' + l; }).join('\n');
+    }).join('\n\n');
+  }
+
+  var SYS = [
+    'انت مساعد مذاكرة لمحمد، طالب تمريض في مصر.',
+    'اتكلم بالمصري وبساطة، من غير مبالغة.',
+    'استخدم بس المعلومات اللي في صفحات الكتاب المرفقة. لو الحاجة مش موجودة فيها، قول إنها مش في الكتاب اللي معاك.',
+    'ماتألفش أرقام ولا أسماء أمراض مش في النص.',
+    'في آخر الإجابة ضيف سطر لوحده بالشكل ده بالظبط: الصفحة: 7'
+  ].join(' ');
+
+  function askGemini(prompt, pages) {
+    var key = state.ai.key;
+    if (!key) return Promise.reject(new Error('nokey'));
+    var body = {
+      systemInstruction: { parts: [{ text: SYS }] },
+      contents: [{
+        role: 'user',
+        parts: [{ text: 'صفحات الكتاب:\n\n' + pageContext(pages) + '\n\nسؤال محمد: ' + prompt }]
+      }],
+      generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
+    };
+    return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) {
+          var msg = (j && j.error && j.error.message) || ('HTTP ' + r.status);
+          throw new Error(msg);
+        }
+        var cand = (j.candidates && j.candidates[0]) || null;
+        var parts = cand && cand.content && cand.content.parts || [];
+        var text = parts.map(function (p) { return p.text || ''; }).join('').trim();
+        if (!text) throw new Error('empty');
+        return text;
+      });
+    });
+  }
+
+  function splitPage(text) {
+    var m = text.match(/الصفحة\s*[:：]?\s*([0-9\u0660-\u0669]+)/);
+    var page = null;
+    if (m) {
+      page = parseInt(m[1].replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }), 10);
+      text = text.replace(m[0], '').trim();
+    }
+    return { text: text.replace(/\n{3,}/g, '\n\n').trim(), page: page };
+  }
+
+  return {
+    DATA: DATA,
+    BOOKS: BOOKS,
+    get state() { return state; },
+    defaults: defaults,
+    load: load,
+    save: save,
+    reset: reset,
+    clone: clone,
+    book: book,
+    pageData: pageData,
+    range: range,
+    isLearned: isLearned,
+    selectedPages: selectedPages,
+    buildPlan: buildPlan,
+    planStats: planStats,
+    nextSession: nextSession,
+    dayGroups: dayGroups,
+    stats: stats,
+    pageStat: pageStat,
+    markPage: markPage,
+    markLearned: markLearned,
+    unlearn: unlearn,
+    resetQuiz: resetQuiz,
+    relevantPages: relevantPages,
+    askGemini: askGemini,
+    splitPage: splitPage,
+    ar: ar,
+    fmtClock: fmtClock,
+    fmtClockLatn: fmtClockLatn,
+    fmtDur: fmtDur,
+    parseHM: parseHM,
+    todayISO: todayISO,
+    addDaysISO: addDaysISO,
+    relDay: relDay,
+    fmtDateShort: fmtDateShort,
+    DAYS: DAYS,
+    DAY_ORD: DAY_ORD,
+    pad: pad
+  };
+})();
+/* أمنية — views part 1: shell, home, wizard, plan */
+window.OMUI = (function () {
+  'use strict';
+  var S = window.OMS;
+  var OM = S.DATA;
+  var nav = { page: 'home', params: {}, sheet: null };
+
+  /* ---------------- icons ---------------- */
+  var P = {
+    back: '<path d="M9 5l7 7-7 7"/>',
+    gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.2 14.6a1.6 1.6 0 0 0 .32 1.77l.06.06a1.9 1.9 0 1 1-2.7 2.7l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47v.18a1.9 1.9 0 1 1-3.8 0v-.1a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a1.9 1.9 0 1 1-2.7-2.7l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H3.4a1.9 1.9 0 1 1 0-3.8h.1a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06a1.9 1.9 0 1 1 2.7-2.7l.06.06a1.6 1.6 0 0 0 1.77.32h.08A1.6 1.6 0 0 0 10.16 3.4v-.1a1.9 1.9 0 1 1 3.8 0v.1a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.9 1.9 0 1 1 2.7 2.7l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.47.97h.18a1.9 1.9 0 1 1 0 3.8h-.1a1.6 1.6 0 0 0-1.47.97z"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+    gauge: '<path d="M12 14l4-4"/><circle cx="12" cy="14" r="8"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/>',
+    flag: '<path d="M6 21V4h12l-2.5 4.5L18 13H6"/>',
+    play: '<path d="M8 5.5l10 6.5-10 6.5z"/>',
+    pause: '<path d="M9 5v14M15 5v14"/>',
+    check: '<path d="M4.5 12.5l5 5 10-11"/>',
+    trash: '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/>',
+    edit: '<path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 1.5M9 3h6"/>',
+    chart: '<path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/>',
+    map: '<circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M10 10.3L6 7M14 10.3L18 7M10 13.7L6 17M14 13.7L18 17"/>',
+    key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v4M20 12v3"/>',
+    image: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    send: '<path d="M12 20V5M6 11l6-6 6 6"/>',
+    bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6V17h5.4v-1.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3z"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+    page: '<path d="M7 3.5h7l5 5V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V9h5"/>',
+    alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/>',
+    refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',
+    chev: '<path d="M15 6l-6 6 6 6"/>',
+    target2: '<path d="M4 12l6 6L20 6"/>',
+    moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>'
+  };
+  function ic(name, cls) {
+    var d = P[name] || P.spark;
+    return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  }
+  function icf(name, cls) {
+    var d = P[name] || P.spark;
+    return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">' + d + '</svg>';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* numbers and ranges must read left to right inside arabic text */
+  function ltr(x) { return '<span class="om-ltr">' + x + '</span>'; }
+  function pgs(a, b) { return ltr(S.ar(a) + '–' + S.ar(b)); }
+  function clockA(m) { return ltr(esc(S.fmtClock(m))); }
+  function daysWord(n) { return n === 1 ? 'يوم' : (n === 2 ? 'يومين' : S.ar(n) + ' أيام'); }
+  function finishLabel(iso) {
+    var rel = S.relDay(iso);
+    return (rel === 'النهاردة' || rel === 'بكرة' || rel === 'بعد بكرة') ? rel : S.fmtDateShort(iso);
+  }
+
+  /* ---------------- shared pieces ---------------- */
+  function topbar(title, sub, opts) {
+    opts = opts || {};
+    var right = opts.noBack ? '' :
+      '<button class="om-back" data-a="back" aria-label="رجوع">' + ic('back') + '</button>';
+    var left = opts.action || '';
+    return '<div class="om-top">' + right +
+      '<div class="om-titles"><h1 class="om-h1">' + esc(title) + '</h1>' +
+      (sub ? '<p class="om-sub">' + (opts.htmlSub ? sub : esc(sub)) + '</p>' : '') + '</div>' + left + '</div>';
+  }
+
+  function progress(pct, label) {
+    return '<div class="om-prog"><div class="om-prog-row"><span>' + esc(label) + '</span>' +
+      '<span class="om-prog-pct">' + S.ar(Math.round(pct)) + '٪</span></div>' +
+      '<div class="om-track"><div class="om-fill' + (pct > 0 ? ' om-fill--knob' : '') + '" style="width:' + pct + '%"></div></div></div>';
+  }
+
+  function stepHead(n, title, sub, done) {
+    var badge = done ? '<div class="om-badge om-badge--done">' + ic('check') + '</div>'
+      : '<div class="om-badge">' + S.ar(n) + '</div>';
+    return '<div class="om-step">' + badge +
+      '<div class="om-step-t"><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p></div></div>';
+  }
+
+  function ring(pct, size, w, color, inner) {
+    size = size || 104; w = w || 7;
+    var r = (size - w) / 2;
+    var c = 2 * Math.PI * r;
+    var off = c * (1 - Math.max(0, Math.min(100, pct)) / 100);
+    return '<div class="om-ringwrap" style="width:' + size + 'px;height:' + size + 'px">' +
+      '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="' + w + '"/>' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + (color || 'var(--gold)') + '" stroke-width="' + w + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
+      '</svg>' + (inner ? '<div class="om-ring-c">' + inner + '</div>' : '') + '</div>';
+  }
+
+  function toggleRow(on, act, title, sub) {
+    return '<button class="om-row" data-a="' + act + '" style="width:100%;text-align:right">' +
+      '<span class="om-row-t"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>' +
+      '<span class="om-sw' + (on ? ' om-sw--on' : '') + '"></span></button>';
+  }
+
+  /* ---------------- home ---------------- */
+  function vHome() {
+    var plan = S.state.plan;
+    var st = S.stats();
+    var hasKey = !!S.state.ai.key;
+    var h = '';
+
+    h += '<div class="om-hero">';
+    h += '<div class="om-brand"><div class="om-brand-l"><span class="om-mark">' + ic('moon') + '</span><b>أمنية</b></div>' +
+      '<button class="om-iconbtn" data-a="go" data-to="settings" aria-label="الإعدادات">' + ic('gear') + '</button></div>';
+    h += '<div class="om-greet"><h1>إزيك يا محمد</h1><p>' +
+      (plan ? 'خطتك جاهزة، باقي ' + S.ar(S.planStats(plan).total - S.planStats(plan).done) + ' جلسة.' : 'نبدأ منين النهاردة؟') +
+      '</p></div></div>';
+
+    h += '<div class="om-homebody">';
+
+    if (plan) {
+      var ps = S.planStats(plan);
+      var nx = S.nextSession(plan);
+      h += '<div class="om-plan-card">';
+      h += '<div class="om-pc-top"><div><div class="om-pc-k">خطتك الحالية</div>' +
+        '<h2 class="om-pc-t">' + esc(plan.title) + '</h2>' +
+        '<p class="om-pc-m">' + S.ar(plan.covered) + ' صفحة • ' + S.ar(plan.sessions.length) + ' جلسة • تخلص ' + esc(finishLabel(plan.finish)) + '</p></div>' +
+        '<span class="om-chip">' + S.ar(ps.pct) + '٪</span></div>';
+      h += '<div class="om-pc-mid"><div class="om-track"><div class="om-fill" style="width:' + ps.pct + '%"></div></div>' +
+        '<span class="om-pc-n">' + ltr(S.ar(ps.done) + ' / ' + S.ar(ps.total)) + '</span></div>';
+      if (nx) {
+        h += '<div class="om-pc-next"><span class="om-pc-next-i">' + ic('timer') + '</span>' +
+          '<div class="om-pc-next-t"><b>' + (nx.review ? 'مراجعة نهائية' : 'جلسة ' + S.ar(nx.i)) + ' • صفحات ' + pgs(nx.from, nx.to) + '</b>' +
+          '<span>' + esc(S.relDay(nx.date)) + ' • ' + clockA(nx.start) + ' • ' + S.fmtDur(nx.len) + '</span></div></div>';
+        h += '<div class="om-pc-btns"><button class="om-btn om-btn--sm" data-a="start-session" data-v="' + nx.i + '">' + ic('play') + 'ابدأ الجلسة</button>' +
+          '<button class="om-btn om-btn--sm om-btn--ghost" data-a="go" data-to="plan">الخطة</button></div>';
+      } else {
+        h += '<div class="om-pc-next"><span class="om-pc-next-i">' + ic('check') + '</span>' +
+          '<div class="om-pc-next-t"><b>خلصت الخطة كلها</b><span>اعمل خطة جديدة أو راجع نقاط الضعف</span></div></div>';
+      }
+      h += '</div>';
+    } else {
+      h += '<div class="om-card" style="padding:18px">' +
+        '<div class="om-pick-i" style="width:42px;height:42px;margin-bottom:12px">' + ic('calendar') + '</div>' +
+        '<h2 class="om-pc-t" style="margin:0">لسه مفيش خطة</h2>' +
+        '<p class="om-hint" style="margin-top:4px">اختار صفحات الفصل، وحدد وقتك، وأمنية تقسمهم لك جلسات بميعاد.</p>' +
+        '<div class="om-pc-btns"><button class="om-btn om-btn--sm" data-a="new-plan">' + ic('spark') + 'اعمل خطة</button></div></div>';
     }
 
-    /* ----------------------------------------------------------------- shell */
+    h += '<div class="om-grid2">';
+    h += '<button class="om-tile" data-a="go" data-to="weak"><span class="om-tile-i">' + ic('chart') + '</span>' +
+      '<b>نقاط الضعف</b><span>' + (st.answered ? S.ar(st.pct) + '٪ · ' + esc(st.trend) : 'لسه محتاجة كويز') + '</span></button>';
+    h += '<button class="om-tile" data-a="go" data-to="map"><span class="om-tile-i">' + ic('map') + '</span>' +
+      '<b>خريطة الفصل</b><span>Body Temperature</span></button>';
+    h += '<button class="om-tile om-tile--wide" data-a="go" data-to="explain"><span class="om-tile-i">' + ic('bulb') + '</span>' +
+      '<span class="om-tile-t"><b>اسأل عن أي صفحة</b><span>يشرح من كتابك ويقولك الصفحة</span></span>' +
+      '<span class="om-pick-c">' + ic('chev') + '</span></button>';
+    h += '</div>';
 
-    var NAV = [
-        { id: 'home', label: 'الرئيسية', icon: 'home' },
-        { id: 'timer', label: 'المؤقت', icon: 'timer' },
-        { id: 'tasks', label: 'المهام', icon: 'tasks' },
-        { id: 'map', label: 'الخريطة', icon: 'map' },
-        { id: 'study', label: 'مذاكرة', icon: 'book' }
+    if (!hasKey) {
+      h += '<div class="om-note">' + ic('key') + '<span>المساعد الذكي محتاج مفتاح Gemini مجاني. حطه من الإعدادات وهو بيشتغل على جهازك بس.</span></div>';
+    }
+    h += '<div class="om-gap-l"></div></div>';
+    return h;
+  }
+
+  /* ---------------- wizard ---------------- */
+  var STEPS = ['بيانات الخطة', 'الصفحات', 'الإيقاع', 'الوقت', 'المراجعة'];
+
+  function wizardPct(w) { return Math.round((w.step / 5) * 100); }
+
+  function vWizard() {
+    var w = S.state.wizard;
+    var h = '';
+    h += '<div class="om-scroll"><div class="om-inner">';
+    h += topbar('خطة مخصصة', 'ظبط خطة مذاكرة على مقاسك');
+    h += progress(wizardPct(w), 'تقدّم إعداد الخطة');
+    h += '<div class="om-wrap" style="padding-top:2px">';
+
+    if (w.step === 1) h += step1(w);
+    else if (w.step === 2) h += step2(w);
+    else if (w.step === 3) h += step3(w);
+    else if (w.step === 4) h += step4(w);
+    else h += step5(w);
+
+    h += '</div><div class="om-gap-l"></div></div></div>';
+
+    h += '<div class="om-bar">';
+    if (w.step > 1) h += '<button class="om-btn om-btn--ghost om-btn--flat" data-a="wiz-back">رجوع</button>';
+    if (w.step < 5) {
+      h += '<button class="om-btn" data-a="wiz-next"' + (w.step === 1 && !w.title.trim() ? ' disabled' : '') + '>التالي' + ic('chev') + '</button>';
+    } else {
+      h += '<button class="om-btn" data-a="gen-plan">' + ic('spark') + 'اعمل الخطة</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function step1(w) {
+    var b = S.book(w.book);
+    var h = stepHead(1, 'اختار المادة والكتاب', 'اسم الخطة، والمادة اللي هتذاكرها');
+    h += '<div class="om-card"><div class="om-field"><label>اسم الخطة</label>' +
+      '<input type="text" data-bind="title" value="' + esc(w.title) + '" placeholder="مثال: مراجعة الحرارة قبل الامتحان" maxlength="60"></div>' +
+      '<div style="margin-top:10px"><button class="om-pick om-pick--on" data-a="pick-book">' +
+      '<span class="om-pick-i">' + ic('book') + '</span>' +
+      '<span class="om-pick-t"><b>المادة والكتاب</b><span>' + esc(b.subject) + ' · ' + esc(b.title) + '</span></span>' +
+      '<span class="om-pick-c">' + ic('chev') + '</span></button></div>' +
+      '<p class="om-hint om-hint--tight">' + S.ar(b.pages) + ' صفحة في الفصل، كلها من كتابك.</p></div>';
+    return h;
+  }
+
+  function step2(w) {
+    var pages = S.selectedPages(w);
+    var learnedCount = S.range(1, 24).filter(function (p) { return S.isLearned(p); }).length;
+    var h = stepHead(2, 'اختار الصفحات', 'من صفحة كام لصفحة كام');
+    h += '<div class="om-card">';
+    h += '<div class="om-two">' +
+      '<div class="om-field om-field--num"><label>من صفحة</label><input type="number" inputmode="numeric" min="1" max="24" data-bind="from" value="' + w.from + '"></div>' +
+      '<div class="om-field om-field--num"><label>لصفحة</label><input type="number" inputmode="numeric" min="1" max="24" data-bind="to" value="' + w.to + '"></div></div>';
+    h += '<div style="margin-top:12px">' + toggleRow(w.unlearned, 'toggle:unlearned', 'الصفحات غير المشروحة بس', 'هيخلّي عندك ' + S.ar(pages.length) + ' صفحة') + '</div>';
+    h += '<p class="om-hint om-hint--tight">' + (learnedCount ? 'علّمت ' + S.ar(learnedCount) + ' صفحة إنها مفهومة من قبل.' : 'لسه معلّمتش أي صفحة إنها مفهومة.') + '</p>';
+    h += '</div>';
+    h += '<div class="om-card"><div class="om-card-t">المختار</div>' +
+      '<p class="om-hint">' + S.ar(pages.length) + ' صفحة' + (pages.length ? ' • من صفحة ' + S.ar(pages[0]) + ' لصفحة ' + S.ar(pages[pages.length - 1]) : '') + '</p>' +
+      '<p class="om-hint" style="margin-top:6px">' + esc(pages.slice(0, 14).map(function (p) { return S.ar(p); }).join('، ')) + (pages.length > 14 ? ' …' : '') + '</p></div>';
+    return h;
+  }
+
+  function step3(w) {
+    var b = S.book(w.book);
+    var h = stepHead(3, 'حدد الإيقاع', 'بتذاكر كام صفحة في الساعة، وكام ساعة في اليوم');
+    var paces = [
+      { v: 3, t: 'هادئ', s: '٣ صفحات/ساعة' },
+      { v: 5, t: 'متوازن', s: '٥ صفحات/ساعة' },
+      { v: 8, t: 'سريع', s: '٨ صفحات/ساعة' }
     ];
+    h += '<div class="om-card"><div class="om-card-t">سرعة المذاكرة</div><div class="om-opts">';
+    paces.forEach(function (p) {
+      h += '<button class="om-opt' + (w.pace === p.v ? ' om-opt--on' : '') + '" data-a="set-pace" data-v="' + p.v + '">' +
+        (p.v === 5 ? '<span class="om-opt-tag">مقترح</span>' : '') +
+        '<b>' + p.t + '</b><span>' + p.s + '</span></button>';
+    });
+    h += '</div><p class="om-hint om-hint--tight">السرعة بتحدد عدد الصفحات في الجلسة، مش عدد الجلسات.</p></div>';
 
-    var root = null;
-    var shell = null;
+    h += '<div class="om-card"><div class="om-card-t">ساعات المذاكرة في اليوم</div>' +
+      '<div class="om-stepr">' +
+      '<button class="om-stepr-b" data-a="hours-inc"' + (w.hours >= 8 ? ' disabled' : '') + '>' + ic('plus') + '</button>' +
+      '<div class="om-stepr-v"><b>' + S.ar(w.hours) + '</b><span>ساعة في اليوم</span></div>' +
+      '<button class="om-stepr-b" data-a="hours-dec"' + (w.hours <= 1 ? ' disabled' : '') + '>' + ic('minus') + '</button>' +
+      '</div>' +
+      '<p class="om-hint om-hint--tight">عندك ' + S.ar(S.selectedPages(w).length) + ' صفحة في الخطة، وبالسرعة دي هتخلص في ' +
+      daysWord(Math.max(1, Math.ceil(S.selectedPages(w).length / Math.max(1, Math.round(w.pace * w.hours))))) + ' تقريبًا.</p></div>';
+    return h;
+  }
 
-    function shellHTML() {
-        var nav = NAV.map(function (item) {
-            return '<button type="button" class="om-navitem" data-act="nav" data-view="' + item.id + '" data-nav="' + item.id + '">' +
-                icon(item.icon, 'om-navico') + '<span>' + item.label + '</span></button>';
-        }).join('');
-        return '<div class="om-scroll"><main class="om-main" id="om-main"></main></div>' +
-            '<nav class="om-nav" aria-label="أقسام أمنية">' + nav + '</nav>' +
-            '<div class="om-sheets" id="om-sheets"></div>' +
-            '<div class="om-toasts" id="om-toasts" aria-live="polite"></div>';
+  function step4(w) {
+    var h = stepHead(4, 'وقتك', 'امتى بتبدأ، وطول الجلسة، والراحة');
+    var lens = [25, 50, 90];
+    h += '<div class="om-card"><div class="om-card-t">ميعاد بداية المذاكرة</div>' +
+      '<div class="om-field"><label>تبدأ الساعة</label><input type="time" data-bind="start" value="' + esc(w.start) + '"></div>' +
+      '<p class="om-hint om-hint--tight">يعني ' + clockA(S.parseHM(w.start)) + '، والجلسات هتتوزع من الميعاد ده كل يوم.</p></div>';
+
+    h += '<div class="om-card"><div class="om-card-t">طول الجلسة</div><div class="om-opts">';
+    lens.forEach(function (l) {
+      h += '<button class="om-opt' + (w.len === l ? ' om-opt--on' : '') + '" data-a="set-len" data-v="' + l + '">' +
+        '<b>' + S.ar(l) + '</b><span>دقيقة تركيز</span></button>';
+    });
+    h += '</div></div>';
+
+    h += '<div class="om-card"><div class="om-card-t">أسلوب المذاكرة</div>' +
+      '<div class="om-seg">' +
+      '<button class="om-seg-b' + (w.style === 'continuous' ? ' om-seg-b--on' : '') + '" data-a="set-style" data-v="continuous">متواصل</button>' +
+      '<button class="om-seg-b' + (w.style === 'breaks' ? ' om-seg-b--on' : '') + '" data-a="set-style" data-v="breaks">بفواصل</button>' +
+      '</div><p class="om-hint om-hint--tight">' + (w.style === 'breaks' ? 'بعد كل جلسة راحة قصيرة، والراحة داخلة في حساب وقتك.' : 'جلسات ورا بعض من غير راحة.') + '</p></div>';
+
+    h += '<div class="om-card" style="' + (w.style === 'continuous' ? 'opacity:.45' : '') + '">' +
+      '<div class="om-card-t">طول الراحة</div><div class="om-opts">';
+    [5, 10, 15].forEach(function (b) {
+      h += '<button class="om-opt' + (w.brk === b ? ' om-opt--on' : '') + '" data-a="set-brk" data-v="' + b + '"' +
+        (w.style === 'continuous' ? ' disabled' : '') + '><b>' + S.ar(b) + '</b><span>دقيقة راحة</span></button>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+
+  function step5(w) {
+    var plan = S.buildPlan(w);
+    var h = stepHead(5, 'راجع قبل ما نعمل الخطة', 'اتأكد إن كل حاجة زي ما تحب');
+    h += '<div class="om-card"><div class="om-card-t">شكل الخطة</div>' +
+      '<div class="om-seg">' +
+      '<button class="om-seg-b' + (w.format === 'day' ? ' om-seg-b--on' : '') + '" data-a="set-format" data-v="day">خطة يوم</button>' +
+      '<button class="om-seg-b' + (w.format === 'week' ? ' om-seg-b--on' : '') + '" data-a="set-format" data-v="week">خطة أسبوع</button>' +
+      '</div>' +
+      '<div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)">' +
+      toggleRow(w.finalReview, 'toggle:finalReview', 'ضيف مراجعة نهائية', 'جلسة أخيرة بتراجع كل الصفحات') +
+      '</div></div>';
+
+    h += '<div class="om-sum" style="margin-top:12px">' +
+      '<div class="om-sum-h">' + ic('spark') + 'جاهز للمعاينة</div>' +
+      '<div class="om-sum-g">' +
+      '<div><div class="om-sum-v">' + S.ar(plan ? plan.covered : 0) + '</div><div class="om-sum-l">صفحة مغطّاة</div></div>' +
+      '<div><div class="om-sum-v">' + S.ar(plan ? plan.sessions.length : 0) + '</div><div class="om-sum-l">عدد الجلسات</div></div>' +
+      '</div>' +
+      '<div class="om-sum-f">' + ic('flag') + 'تخلص ' + esc(plan ? finishLabel(plan.finish) : '—') + '</div>' +
+      '<div class="om-sum-f" style="border:0;padding-top:6px;margin-top:4px;color:rgba(255,255,255,.55);font-weight:500">' +
+      ic('clock') + esc(plan ? S.fmtDur(plan.sessions.reduce(function (a, s) { return a + s.len + s.gap; }, 0)) + ' إجمالي' : '') + '</div>' +
+      '</div>';
+    return h;
+  }
+
+  /* ---------------- plan ---------------- */
+  function vPlan() {
+    var plan = S.state.plan;
+    if (!plan) {
+      return '<div class="om-scroll"><div class="om-inner">' + topbar('الخطة', 'مفيش خطة لسه') +
+        '<div class="om-wrap"><div class="om-empty"><div class="om-empty-i">' + ic('calendar') + '</div>' +
+        '<b>اعمل خطة الأول</b><span>هتظهر هنا جلساتك بميعادها.</span></div>' +
+        '<div class="om-gap"></div><button class="om-btn" data-a="new-plan">اعمل خطة</button></div></div></div>';
     }
+    var ps = S.planStats(plan);
+    var groups = S.dayGroups(plan);
+    var nx = S.nextSession(plan);
+    var h = '';
 
-    function setNavActive(view) {
-        var base = ['home', 'timer', 'tasks', 'map', 'study'].indexOf(view) >= 0 ? view : (view === 'quiz' || view === 'cards' || view === 'progress' ? 'study' : 'home');
-        Array.prototype.forEach.call(shell.querySelectorAll('[data-nav]'), function (btn) {
-            btn.classList.toggle('is-active', btn.dataset.nav === base);
-            if (btn.dataset.nav === base) btn.setAttribute('aria-current', 'page');
-            else btn.removeAttribute('aria-current');
-        });
-    }
+    h += '<div class="om-phead">';
+    h += '<div class="om-top" style="padding:0"><button class="om-back" data-a="back" aria-label="رجوع">' + ic('back') + '</button>' +
+      '<div class="om-titles"><h1 class="om-h1">' + esc(plan.title) + '</h1>' +
+      '<p class="om-sub">' + S.ar(plan.covered) + ' صفحة • خلصت ' + ltr(S.ar(ps.done) + ' / ' + S.ar(ps.total)) + ' جلسة</p></div></div>';
+    h += '<div class="om-phead-bar"></div></div>';
 
-    function render() {
-        var main = shell.querySelector('#om-main');
-        var html = '';
-        switch (state.view) {
-            case 'home': html = viewHome(); break;
-            case 'timer': html = viewTimer(); break;
-            case 'tasks': html = viewTasks(); break;
-            case 'map': html = viewMap(); break;
-            case 'study': html = viewStudy(); break;
-            case 'quiz': html = viewQuiz(); break;
-            case 'cards': html = viewCards(); break;
-            case 'progress': html = viewProgress(); break;
-            case 'settings': html = viewSettings(); break;
-            default: html = viewHome();
+    h += '<div class="om-scroll" style="flex:1 1 auto"><div class="om-inner">';
+    h += '<div class="om-sec-l">' + (plan.format === 'day' ? 'خطة النهاردة' : 'الأسبوع ده') + '</div>';
+
+    groups.forEach(function (g, gi) {
+      h += '<div class="om-day">';
+      h += '<div class="om-day-h"><b>اليوم ' + (S.DAY_ORD[gi] || S.ar(gi + 1)) + '</b>' +
+        '<span class="om-chip' + (gi === 0 ? '' : ' om-chip--muted') + '">' + esc(S.relDay(g.date)) + '</span></div>';
+      g.sessions.forEach(function (s) {
+        h += '<button class="om-sess' + (s.done ? ' om-sess--done' : '') + (nx && nx.i === s.i ? ' om-sess--next' : '') + '" data-a="start-session" data-v="' + s.i + '">';
+        h += '<span class="om-sess-time"><b>' + ltr(esc(S.fmtClockLatn(s.start))) + '</b><span>' + S.ar(s.len) + ' دقيقة</span></span>';
+        h += '<span class="om-sess-mid"><b>' + (s.review ? 'مراجعة نهائية' : 'جلسة ' + S.ar(s.i) + ' • صفحات ' + pgs(s.from, s.to)) + '</b>' +
+          '<span>' + (s.review ? 'كل الصفحات' : 'من ' + S.ar(s.from) + ' لـ ' + S.ar(s.to)) + '</span></span>';
+        h += '<span class="om-sess-go' + (s.done ? ' om-sess-go--done' : '') + '">' + (s.done ? ic('check') : icf('play')) + '</span>';
+        h += '</button>';
+        if (s.gap > 0 && s !== g.sessions[g.sessions.length - 1]) {
+          h += '<div style="text-align:center"><span class="om-brk">' + ic('timer') + 'راحة <b>' + S.ar(s.gap) + ' دقايق</b> • ' +
+            ltr(esc(S.fmtClockLatn(s.brkFrom) + ' – ' + S.fmtClockLatn(s.brkTo))) + '</span></div>';
         }
-        main.innerHTML = html;
-        setNavActive(state.view);
-        var scroll = shell.querySelector('.om-scroll');
-        if (state.view !== 'map') scroll.scrollTop = 0;
-        if (state.view === 'map') mountMap();
-        if (state.view === 'timer') paintTimer();
-        if (state.view === 'quiz') paintQuizFeedback();
+      });
+      h += '</div>';
+    });
+
+    h += '<div class="om-gap"></div></div></div>';
+    h += '<div class="om-bar">' +
+      '<button class="om-btn om-btn--danger" data-a="plan-delete">' + ic('trash') + 'مسح الخطة</button>' +
+      '<button class="om-btn om-btn--ghost" data-a="plan-edit">' + ic('edit') + 'تعديل</button></div>';
+    return h;
+  }
+
+  return {
+    nav: nav,
+    home: vHome, wizard: vWizard, plan: vPlan,
+    topbar: topbar, progress: progress, stepHead: stepHead, ring: ring,
+    toggleRow: toggleRow, ic: ic, icf: icf, esc: esc, STEPS: STEPS,
+    ltr: ltr, pgs: pgs, clockA: clockA, daysWord: daysWord, finishLabel: finishLabel
+  };
+})();
+/* أمنية — views part 2: timer, explain, weak points, quiz, map, settings, sheets */
+(function () {
+  'use strict';
+  var S = window.OMS;
+  var OM = S.DATA;
+  var U = window.OMUI;
+  var ic = U.ic, icf = U.icf, esc = U.esc, topbar = U.topbar, ring = U.ring;
+
+  var quiz = null;
+
+  /* ---------------- timer ---------------- */
+  function vTimer() {
+    var t = S.state.timer;
+    var plan = S.state.plan;
+    if (!t || !plan) return U.home();
+    var s = null;
+    for (var i = 0; i < plan.sessions.length; i++) if (plan.sessions[i].i === t.sidx) s = plan.sessions[i];
+    if (!s) return U.home();
+
+    var isBreak = t.mode === 'break';
+    var remain = t.paused ? t.remain : Math.max(0, Math.round((t.endAt - Date.now()) / 1000));
+    var total = t.len * 60;
+    var pct = Math.max(0, Math.min(100, ((total - remain) / total) * 100));
+
+    var h = '<div class="om-scroll"><div class="om-inner">';
+    h += topbar(isBreak ? 'وقت راحة' : 'جلسة تركيز', plan.title);
+    h += '<div class="om-timer">';
+    h += '<div class="om-timer-k">' + (isBreak ? 'راحة' : 'جلسة ' + S.ar(s.i)) + '</div>';
+    h += '<div class="om-timer-t">' + (s.review ? 'مراجعة نهائية • كل الصفحات' : 'صفحات ' + U.pgs(s.from, s.to)) + '</div>';
+    h += '<div class="om-timer-s">' + (isBreak ? 'قوم اتمدد شوية، الجلسة اللي بعدها مستنياك' : 'من ' + U.ltr(esc(S.fmtClockLatn(s.start))) + ' لـ ' + U.ltr(esc(S.fmtClockLatn(s.end)))) + '</div>';
+
+    h += '<div class="om-timer-ring">' + ring(pct, 258, 12, isBreak ? 'var(--green)' : 'var(--gold)') +
+      '<div class="om-timer-c"><div class="om-timer-num" id="om-clock">' + clock(remain) + '</div>' +
+      '<div class="om-timer-lbl">' + (t.paused ? 'متوقف مؤقتًا' : (isBreak ? 'باقي من الراحة' : 'باقي في الجلسة')) + '</div></div></div>';
+
+    h += '</div>';
+
+    var totalS = plan.sessions.length;
+    var pageList = S.range(s.from, s.to).map(function (n) {
+      var pd = S.pageData(n);
+      return '<div class="om-kv"><b>صفحة ' + S.ar(n) + '</b><span style="direction:ltr;text-align:left">' + esc(pd ? pd.t : '') + '</span></div>';
+    }).join('');
+    h += '<div class="om-timer-extra">' +
+      '<div class="om-card"><span class="om-pc-next-i">' + ic('layers') + '</span>' +
+      '<div class="om-pc-next-t"><b>جلسة ' + S.ar(s.i) + ' من ' + S.ar(totalS) + '</b><span>' +
+      (s.gap ? 'بعدها راحة ' + S.ar(s.gap) + ' دقايق' : 'آخر جلسة في اليوم') + '</span></div></div>' +
+      '<div class="om-card" style="display:block;margin-top:10px"><div class="om-card-t">الصفحات في الجلسة</div>' + pageList + '</div>' +
+      '</div>';
+
+    h += '</div></div>';
+    h += '<div class="om-bar">';
+    if (!isBreak) {
+      h += '<button class="om-btn om-btn--ghost om-btn--flat" data-a="timer-pause">' + ic(t.paused ? 'play' : 'pause') + (t.paused ? 'كمّل' : 'وقف') + '</button>';
+      h += '<button class="om-btn" data-a="timer-done">' + ic('check') + 'خلصت الجلسة</button>';
+    } else {
+      h += '<button class="om-btn om-btn--ghost om-btn--flat" data-a="timer-skip">تخطي</button>';
+      h += '<button class="om-btn" data-a="timer-next">' + ic('play') + 'الجلسة اللي بعدها</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function clock(sec) {
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return S.ar(S.pad(m)) + ':' + S.ar(S.pad(s));
+  }
+
+  /* ---------------- explain (ai) ---------------- */
+  var aiTab = 'suggestions';
+  var aiPage = null;
+
+  function aiLog() { return S.state.ai.log || []; }
+
+  function vExplain() {
+    var st = S.state;
+    var pages = S.selectedPages(st.wizard);
+    var h = '';
+    h += topbar('اسأل عن صفحة', 'بيجاوب من كتابك ويقولك الصفحة', {
+      action: '<button class="om-iconbtn" data-a="go" data-to="settings" aria-label="الإعدادات">' + ic('gear') + '</button>'
+    });
+
+    h += '<div class="om-tabs">' +
+      tabBtn('suggestions', 'اقتراحات') +
+      tabBtn('page', 'اشرح الصفحة دي') +
+      tabBtn('summary', 'لخص اللي اتعلمته') + '</div>';
+
+    h += '<div class="om-scroll" style="flex:1 1 auto"><div class="om-inner"><div class="om-chat">';
+
+    h += '<div class="om-msg om-msg--ai" style="max-width:100%;margin-left:0">الإجابات من كتابك — وبيقولك رقم الصفحة اللي الكلام فيها. مش هيفتي من برّه الكتاب.' +
+      '<div class="om-msg-p">' + ic('book') + 'Body Temperature • ' + S.ar(OM.book.length) + ' صفحة</div></div>';
+
+    if (!st.ai.key) {
+      h += '<div class="om-note" style="margin-bottom:12px">' + ic('key') +
+        '<span>محتاج مفتاح Gemini مجاني عشان المساعد يشتغل. تقدر تجيبه من Google AI Studio وتحطه في الإعدادات، وهو بيتخزن على جهازك بس.</span></div>' +
+        '<button class="om-btn om-btn--sm" data-a="go" data-to="settings" style="margin-bottom:14px">' + ic('gear') + 'افتح الإعدادات</button>';
     }
 
-    function go(view, opts) {
-        state.view = view;
-        if (opts && opts.keepScroll === false) { /* noop */ }
-        render();
+    if (aiTab === 'suggestions') {
+      var sugg = ['يعني إيه حرارة الجسم؟', 'إزاي أحوّل من مئوي لفهرنهايت؟', 'إمتى ممنوع أقيس من الفم؟', 'ليه بنزوّد نص درجة في الإبط؟'];
+      h += '<div class="om-sugg">';
+      sugg.forEach(function (s) {
+        h += '<button class="om-sugg-b" data-a="ai-sugg" data-v="' + esc(s) + '">' + esc(s) + '</button>';
+      });
+      h += '</div>';
+    } else if (aiTab === 'page') {
+      var pn = aiPage || (S.nextSession(st.plan) ? S.nextSession(st.plan).from : 1);
+      var pd = S.pageData(pn);
+      h += '<button class="om-pick om-pick--on" data-a="pick-page" style="margin-bottom:12px">' +
+        '<span class="om-pick-i">' + ic('page') + '</span>' +
+        '<span class="om-pick-t"><b>صفحة ' + S.ar(pn) + '</b><span>' + esc(pd ? pd.t : '') + '</span></span>' +
+        '<span class="om-pick-c">' + ic('chev') + '</span></button>';
+      h += '<button class="om-btn om-btn--sm" data-a="ai-explain-page" data-v="' + pn + '" style="margin-bottom:14px">' + ic('bulb') + 'اشرحلي الصفحة دي</button>';
+    } else {
+      var weak = S.stats();
+      h += '<div class="om-card" style="margin-bottom:12px"><div class="om-card-t">ملخص من مذاكرتك</div>' +
+        '<p class="om-hint">' + (weak.answered ? 'جاوبت ' + S.ar(weak.answered) + ' سؤال، صح ' + S.ar(weak.right) + ' وغلط ' + S.ar(weak.wrong) + '.' : 'لسه مجاوبتش أسئلة. الملخص هيعتمد على الصفحات بس.') + '</p></div>';
+      h += '<button class="om-btn om-btn--sm" data-a="ai-summary" style="margin-bottom:14px">' + ic('spark') + 'لخص اللي اتعلمته</button>';
     }
 
-    function toast(message) {
-        var host = shell.querySelector('#om-toasts');
-        var el = document.createElement('div');
-        el.className = 'om-toast';
-        el.textContent = message;
-        host.appendChild(el);
-        setTimeout(function () { el.classList.add('is-in'); }, 20);
-        setTimeout(function () {
-            el.classList.remove('is-in');
-            setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
-        }, 4200);
+    var log = aiLog();
+    log.forEach(function (m) {
+      if (m.role === 'me') {
+        h += '<div class="om-msg om-msg--me">' + esc(m.text) + '</div>';
+      } else if (m.role === 'err') {
+        h += '<div class="om-msg om-msg--ai om-msg--err">' + esc(m.text) + '</div>';
+      } else {
+        h += '<div class="om-msg om-msg--ai">' + esc(m.text) +
+          (m.page ? '<div class="om-msg-p">' + ic('page') + 'صفحة ' + S.ar(m.page) + '</div>' : '') + '</div>';
+      }
+    });
+    if (S.state.ai.busy) {
+      h += '<div class="om-msg om-msg--ai"><span class="om-typing"><i></i><i></i><i></i></span></div>';
     }
 
-    /* ---------------------------------------------------------------- sheets */
+    h += '</div><div class="om-gap-l"></div></div></div>';
 
-    function openSheet(title, bodyHTML, opts) {
-        opts = opts || {};
-        var host = shell.querySelector('#om-sheets');
-        var wrap = document.createElement('div');
-        wrap.className = 'om-sheetwrap';
-        wrap.innerHTML = '<div class="om-sheetback" data-act="sheet-close"></div>' +
-            '<section class="om-sheet' + (opts.tall ? ' om-sheet--tall' : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
-            '<header class="om-sheethead"><h2>' + esc(title) + '</h2>' +
-            '<button type="button" class="om-iconbtn" data-act="sheet-close" aria-label="اقفل">' + icon('close') + '</button></header>' +
-            '<div class="om-sheetbody" id="om-sheetbody">' + bodyHTML + '</div></section>';
-        host.appendChild(wrap);
-        requestAnimationFrame(function () { wrap.classList.add('is-open'); });
-        return wrap;
+    h += '<div class="om-prompt"><div class="om-prompt-f">' +
+      '<textarea id="om-ai-input" rows="1" placeholder="اسأل عن حاجة في الفصل…"></textarea>' +
+      '<button class="om-send" data-a="ai-send" aria-label="ابعت">' + ic('send') + '</button>' +
+      '</div></div>';
+    return h;
+  }
+
+  function tabBtn(id, label) {
+    return '<button class="om-tab' + (aiTab === id ? ' om-tab--on' : '') + '" data-a="ai-tab" data-v="' + id + '">' + esc(label) + '</button>';
+  }
+
+  /* ---------------- weak points ---------------- */
+  var weakTab = 'priorities';
+
+  function vWeak() {
+    var st = S.stats();
+    var plan = S.state.plan;
+    var h = topbar('نقاط الضعف', plan ? plan.title : 'من إجابات الكويز');
+    h += '<div class="om-scroll" style="flex:1 1 auto"><div class="om-inner"><div class="om-wrap" style="padding-top:2px">';
+
+    h += '<div class="om-card om-statcard">' +
+      ring(st.pct, 116, 9, null, '<b>' + U.ltr(S.ar(st.pct) + '٪') + '</b><span>الحالة</span><em>' + esc(st.trend) + '</em>') +
+      '<div class="om-leg">' +
+      legRow('صح', st.right) + legRow('غلط', st.wrong) + legRow('أسئلة', st.answered) + legRow('صفحات محتاجة مراجعة', st.weakPages.length) +
+      '</div></div>';
+
+    if (!st.answered) {
+      h += '<div class="om-empty" style="margin-top:10px"><div class="om-empty-i">' + ic('target') + '</div>' +
+        '<b>ابدأ كويز ٢٠ سؤال</b><span>على فصل حرارة الجسم، وهنطلع لك الصفحات اللي محتاجة مراجعة.</span></div>' +
+        '<div class="om-gap"></div><button class="om-btn" data-a="quiz-all">' + ic('play') + 'ابدأ الكويز</button>';
+      h += '<div class="om-gap-l"></div></div></div></div>';
+      return h;
     }
 
-    function closeSheet() {
-        var host = shell.querySelector('#om-sheets');
-        var wrap = host.lastElementChild;
-        if (!wrap) return;
-        wrap.classList.remove('is-open');
-        setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 260);
+    h += '<div class="om-tabs" style="padding:14px 0 4px">' +
+      '<button class="om-tab' + (weakTab === 'priorities' ? ' om-tab--on' : '') + '" data-a="weak-tab" data-v="priorities">الأولويات (' + S.ar(st.weakPages.length) + ')</button>' +
+      '<button class="om-tab' + (weakTab === 'pages' ? ' om-tab--on' : '') + '" data-a="weak-tab" data-v="pages">الصفحات</button></div>';
+
+    if (weakTab === 'priorities') {
+      var list = st.weakPages.slice(0, 6);
+      if (!list.length) {
+        h += '<div class="om-empty" style="margin-top:10px"><div class="om-empty-i">' + ic('check') + '</div>' +
+          '<b>مفيش صفحات ضعيفة</b><span>كل الصفحات اللي جاوبت عليها صح.</span></div>';
+      }
+      list.forEach(function (n, i) {
+        var ps = S.pageStat(n), pd = S.pageData(n);
+        h += '<button class="om-sess" style="grid-template-columns:34px 1fr auto;margin-top:8px" data-a="quiz-page" data-v="' + n + '">' +
+          '<span class="om-badge" style="width:26px;height:26px;font-size:12px">' + S.ar(i + 1) + '</span>' +
+          '<span class="om-sess-mid"><b style="direction:ltr;text-align:left">' + esc(pd ? pd.t : 'Page ' + n) + '</b>' +
+          '<span style="color:var(--muted)">صفحة ' + S.ar(n) + ' • غلط ' + S.ar(ps.wrong) + ' من ' + S.ar(ps.total) + '</span></span>' +
+          '<span class="om-sess-go">' + ic('chev') + '</span></button>';
+      });
+      h += '<div class="om-gap"></div><button class="om-btn om-btn--ghost om-btn--sm" data-a="quiz-all">كويز كامل تاني</button>';
+    } else {
+      Object.keys(S.state.marks).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var ps = S.pageStat(n), pd = S.pageData(n), learned = S.isLearned(n);
+        h += '<div class="om-pcard">';
+        h += '<div class="om-pcard-h"><b>صفحة ' + S.ar(n) + ' • <span style="direction:ltr;display:inline-block">' + esc(pd ? pd.t : '') + '</span></b>' +
+          '<button class="om-link" data-a="page-mistakes" data-v="' + n + '">شوف الأخطاء</button></div>';
+        h += '<div class="om-pcard-s"><i class="ok">' + S.ar(ps.right) + ' صح</i> • <i class="no">' + S.ar(ps.wrong) + ' غلط</i> • ' + U.ltr(S.ar(ps.pct) + '٪') + '</div>';
+        h += '<div class="om-pcard-b">' +
+          '<button class="om-mini" data-a="quiz-page" data-v="' + n + '">' + ic('target') + 'اعمل كويز مراجعة</button>' +
+          '<button class="om-mini om-mini--green' + (learned ? ' on' : '') + '" data-a="learn-page" data-v="' + n + '">' + ic('check') + (learned ? 'مفهومة' : 'فهمتها') + '</button>' +
+          '</div></div>';
+      });
+      h += '<div class="om-gap"></div>';
     }
 
-    function sheetBody() {
-        return shell.querySelector('#om-sheetbody');
+    h += '</div></div></div>';
+    return h;
+  }
+
+  function legRow(label, v) {
+    return '<div class="om-leg-r"><span>' + esc(label) + '</span><b>' + S.ar(v) + '</b></div>';
+  }
+
+  /* ---------------- quiz ---------------- */
+  function startQuiz(opts) {
+    var list;
+    if (opts.mode === 'page') {
+      list = OM.quiz.filter(function (q) { return q.page === opts.page; });
+      if (!list.length) list = OM.quiz.slice(0, 5);
+    } else {
+      list = OM.quiz.slice();
+    }
+    quiz = { list: list, i: 0, chosen: null, checked: false, right: 0, wrong: 0, mode: opts.mode, page: opts.page || null, done: false };
+    U.nav.page = 'quiz';
+    U.nav.params = {};
+  }
+
+  function vQuiz() {
+    if (!quiz) { startQuiz({ mode: 'all' }); }
+    var q = quiz;
+    var h = '';
+    if (q.done) {
+      var total = q.right + q.wrong;
+      var pct = total ? Math.round((q.right / total) * 100) : 0;
+      h += '<div class="om-scroll"><div class="om-inner">' + topbar('نتيجة الكويز', q.mode === 'page' ? 'صفحة ' + S.ar(q.page) : 'فصل حرارة الجسم');
+      h += '<div class="om-score"><div class="om-score-n">' + U.ltr(S.ar(q.right) + '<span> / ' + S.ar(total) + '</span>') + '</div>' +
+        '<div class="om-score-t">' + U.ltr(S.ar(pct) + '٪') + ' صح • ' + esc(pct >= 80 ? 'ممتاز' : pct >= 50 ? 'كويس، كمّل' : 'محتاج مراجعة') + '</div></div>';
+      h += '<div class="om-wrap" style="margin-top:16px"><div class="om-card">' +
+        '<div class="om-leg-r"><span>إجابات صح</span><b style="color:var(--green)">' + S.ar(q.right) + '</b></div>' +
+        '<div class="om-leg-r"><span>إجابات غلط</span><b style="color:var(--red)">' + S.ar(q.wrong) + '</b></div>' +
+        '<div class="om-leg-r"><span>صفحات محتاجة مراجعة</span><b>' + S.ar(S.stats().weakPages.length) + '</b></div>' +
+        '</div><div class="om-gap"></div>' +
+        '<button class="om-btn" data-a="quiz-review">' + ic('chart') + 'شوف نقاط الضعف</button>' +
+        '<div class="om-gap"></div><button class="om-btn om-btn--ghost" data-a="quiz-again">كويز تاني</button>' +
+        '</div></div></div>';
+      return h;
     }
 
-    /* ------------------------------------------------------------- home view */
-
-    function statChip(label, value, sub) {
-        return '<div class="om-stat"><span class="om-stat-v">' + value + '</span><span class="om-stat-l">' + esc(label) + '</span>' + (sub ? '<span class="om-stat-s">' + esc(sub) + '</span>' : '') + '</div>';
+    var cur = q.list[q.i];
+    h += '<div class="om-scroll"><div class="om-inner">';
+    h += topbar(q.mode === 'page' ? 'كويز صفحة ' + S.ar(q.page) : 'كويز الفصل',
+      'سؤال ' + U.ltr(S.ar(q.i + 1) + ' / ' + S.ar(q.list.length)), {
+      htmlSub: true,
+      noBack: true,
+      action: '<button class="om-iconbtn" data-a="quiz-exit" aria-label="خروج">' + ic('close') + '</button>'
+    });
+    h += '<div class="om-q">';
+    h += '<div class="om-track" style="margin-bottom:14px"><div class="om-fill" style="width:' + Math.round((q.i / q.list.length) * 100) + '%"></div></div>';
+    h += '<div class="om-q-card"><span class="om-q-tag">' + U.ltr('Page ' + cur.page) + '</span>' +
+      '<div class="om-q-text">' + esc(cur.prompt) + '</div><div class="om-q-opts">';
+    cur.options.forEach(function (o, idx) {
+      var cls = 'om-q-opt';
+      if (q.checked) {
+        if (idx === cur.correct) cls += ' om-q-opt--ok';
+        else if (idx === q.chosen) cls += ' om-q-opt--no';
+      } else if (idx === q.chosen) cls += ' om-q-opt--on';
+      h += '<button class="' + cls + '" data-a="quiz-opt" data-v="' + idx + '"><b>' + 'ABCD'[idx] + '</b><span>' + esc(o) + '</span></button>';
+    });
+    h += '</div>';
+    if (q.checked) {
+      h += '<div class="om-why"><b>' + (q.chosen === cur.correct ? 'صح' : 'الغلط هنا') + '</b>' + esc(cur.why) + '</div>';
     }
+    h += '</div></div></div></div>';
 
-    function viewHome() {
-        var now = Date.now();
-        var focus = minutesToday();
-        var streak = streakDays();
-        var task = nextTask();
-        var open = state.tasks.filter(function (t) { return !t.done; });
-        var best = bestScore();
-        var tasksHTML = open.length
-            ? open.slice(0, 4).map(function (t) { return taskRow(t, 'home'); }).join('')
-            : '<p class="om-empty">مفيش مهام لسه. اكتب أول حاجة عايز تخلصها النهاردة، وأمنية تعدّ معاك.</p>' +
-              '<p class="om-chipshint">أو دوس على واحدة من الفصل، وهتتضاف كمهمة:</p>' +
-              '<div class="om-chips">' +
-              ['أراجع أماكن القياس', 'أحل كويز الحرارة', 'بطاقات ١٠ دقايق'].map(function (t) {
-                  return '<button type="button" class="om-chip" data-act="task-quick" data-title="' + esc(t) + '">' + icon('plus', 'om-chipico') + esc(t) + '</button>';
-              }).join('') + '</div>';
-
-        return '' +
-            '<header class="om-top">' +
-                '<div class="om-brand"><span class="om-brandmark">' + icon('book') + '</span><div><p class="om-brandname">أمنية</p><p class="om-brandsub">مذاكرة التمريض، صفحة صفحة</p></div></div>' +
-                '<button type="button" class="om-iconbtn" data-act="go" data-view="settings" aria-label="الذكاء والإعدادات">' + icon('spark') + '</button>' +
-            '</header>' +
-            '<section class="om-hello">' +
-                '<p class="om-hello-hi">' + greeting(now) + ' يا محمد</p>' +
-                '<h1 class="om-hello-h">' + (focus > 0 ? 'النهاردة ذاكرت ' + ar(focus) + ' دقيقة' : 'جاهز نبدأ النهاردة؟') + '</h1>' +
-            '</section>' +
-            '<section class="om-focus">' +
-                '<div class="om-focus-top">' +
-                    '<span class="om-eyebrow">جلسة النهاردة</span>' +
-                    '<span class="om-streak">' + icon('flame', 'om-flame') + 'ستريك ' + ar(streak) + ' يوم</span>' +
-                '</div>' +
-                '<p class="om-focus-task">' + (task ? esc(task.title) : 'اختار مهمة من تحت، أو ابدأ من غير مهمة') + '</p>' +
-                '<div class="om-focus-meta"><span>' + ar(state.timer.focusLen) + ' دقيقة تركيز</span><span class="om-dot"></span><span>بريك ' + ar(state.timer.breakLen) + ' دقايق</span></div>' +
-                '<button type="button" class="om-primary" data-act="timer-start">' + icon('play', 'om-primary-ico') + 'ابدأ جلسة ' + ar(state.timer.focusLen) + ' دقيقة</button>' +
-            '</section>' +
-            '<section class="om-stats">' +
-                statChip('النهاردة', ar(focus) + ' د', focus ? 'كمل كده' : 'لسه مفيش') +
-                statChip('الأسبوع', ar(minutesWeek()) + ' د', 'آخر ٧ أيام') +
-                statChip('أحسن نتيجة', best == null ? '—' : ar(best) + '٪', best == null ? 'لسه مفيش كويز' : 'كويز الحرارة') +
-            '</section>' +
-            '<section class="om-block">' +
-                '<div class="om-blockhead"><h2>مهام النهاردة</h2><button type="button" class="om-textbtn" data-act="nav" data-view="tasks">كل المهام</button></div>' +
-                tasksHTML +
-            '</section>' +
-            '<section class="om-block">' +
-                '<div class="om-blockhead"><h2>المذاكرة</h2><button type="button" class="om-textbtn" data-act="go" data-view="progress">تقدمي</button></div>' +
-                '<button type="button" class="om-subject" data-act="nav" data-view="study">' +
-                    '<span class="om-subject-ico">' + icon('book') + '</span>' +
-                    '<span class="om-subject-body"><span class="om-subject-title">حرارة الجسم</span><span class="om-subject-en">Body Temperature</span></span>' +
-                    '<span class="om-subject-meta">' + ar(DATA.questions.length) + ' سؤال<br><small>كويز وبطاقات وخريطة</small></span>' +
-                '</button>' +
-                '<div class="om-soon"><span>نظافة اليدين</span><small>قريبًا</small></div>' +
-                '<div class="om-soon"><span>الوقاية الشخصية PPE</span><small>قريبًا</small></div>' +
-            '</section>' +
-            '<button type="button" class="om-askbar" data-act="ai-ask">' +
-                icon('spark', 'om-askbar-ico') + '<span>اسأل أمنية عن أي حاجة في الفصل</span>' + icon('send', 'om-askbar-send') +
-            '</button>' +
-            (storage.persistent ? '' : '<p class="om-note om-note--warn">النسخة دي شغالة جوه المعاينة، فمفيش حفظ للبيانات هنا. لما تفتحها من اللينك المباشر هتلاقي كل حاجة محفوظة على جهازك.</p>');
+    h += '<div class="om-bar">';
+    if (!q.checked) {
+      h += '<button class="om-btn" data-a="quiz-check"' + (q.chosen == null ? ' disabled' : '') + '>' + ic('check') + 'اتأكد</button>';
+    } else {
+      h += '<button class="om-btn" data-a="quiz-next">' + (q.i + 1 >= q.list.length ? 'خلص الكويز' : 'السؤال اللي بعده') + ic('chev') + '</button>';
     }
+    h += '</div>';
+    return h;
+  }
 
-    function taskRow(task, where) {
-        var assigned = state.timer.taskId === task.id && !task.done;
-        return '<div class="om-task' + (task.done ? ' is-done' : '') + (assigned ? ' is-assigned' : '') + '" data-task="' + task.id + '">' +
-            '<button type="button" class="om-check' + (task.done ? ' is-on' : '') + '" data-act="task-toggle" data-id="' + task.id + '" aria-label="' + (task.done ? 'شيل علامة الإنجاز' : 'خلصت') + '">' + (task.done ? icon('check') : '') + '</button>' +
-            '<span class="om-task-title">' + esc(task.title) + '</span>' +
-            (where === 'tasks' ? '<span class="om-task-tools">' +
-                '<button type="button" class="om-iconbtn om-iconbtn--sm' + (assigned ? ' is-on' : '') + '" data-act="task-assign" data-id="' + task.id + '" aria-label="' + (assigned ? 'شيلها من الجلسة الجاية' : 'خليها مهمة الجلسة الجاية') + '">' + icon('timer') + '</button>' +
-                '<button type="button" class="om-iconbtn om-iconbtn--sm" data-act="task-up" data-id="' + task.id + '" aria-label="طلع لفوق">' + icon('up') + '</button>' +
-                '<button type="button" class="om-iconbtn om-iconbtn--sm" data-act="task-down" data-id="' + task.id + '" aria-label="نزّل لتحت">' + icon('down') + '</button>' +
-                '<button type="button" class="om-iconbtn om-iconbtn--sm" data-act="task-del" data-id="' + task.id + '" aria-label="امسح المهمة">' + icon('trash') + '</button>' +
-            '</span>' : (assigned ? '<span class="om-badge">الجلسة الجاية</span>' : '')) +
-        '</div>';
-    }
+  /* ---------------- mind map ---------------- */
+  function vMap() {
+    var m = OM.map;
+    var cx = 170, cy = 166, R = 110;
+    var branches = m.branches;
+    var h = topbar('خريطة الفصل', 'Body Temperature • اضغط على أي فرع', {
+      action: '<button class="om-iconbtn" data-a="go" data-to="weak" aria-label="نقاط الضعف">' + ic('chart') + '</button>'
+    });
+    h += '<div class="om-scroll"><div class="om-inner"><div class="om-mapwrap">';
+    h += '<svg class="om-map" viewBox="0 0 340 340" role="img" aria-label="Chapter map">';
+    var pts = branches.map(function (b, i) {
+      var ang = (-90 + i * (360 / branches.length)) * Math.PI / 180;
+      return { x: cx + Math.cos(ang) * R, y: cy + Math.sin(ang) * R, b: b };
+    });
+    pts.forEach(function (p) {
+      h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '" stroke="rgba(245,179,51,.3)" stroke-width="1.3"/>';
+    });
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="46" fill="rgba(245,179,51,.12)" stroke="rgba(245,179,51,.6)" stroke-width="1.4"/>';
+    h += '<text x="' + cx + '" y="' + (cy - 5) + '" text-anchor="middle" fill="#F7F6F3" font-size="11.5" font-weight="700">Body</text>';
+    h += '<text x="' + cx + '" y="' + (cy + 9) + '" text-anchor="middle" fill="#F7F6F3" font-size="11.5" font-weight="700">Temperature</text>';
+    h += '<text x="' + cx + '" y="' + (cy + 24) + '" text-anchor="middle" fill="rgba(245,179,51,.85)" font-size="8">chapter map</text>';
 
-    /* ------------------------------------------------------------ timer view */
+    pts.forEach(function (p) {
+      var words = p.b.label.split(' ');
+      var lines = [], cur = '';
+      words.forEach(function (w) {
+        if ((cur + ' ' + w).trim().length > 12 && cur) { lines.push(cur); cur = w; } else { cur = (cur + ' ' + w).trim(); }
+      });
+      if (cur) lines.push(cur);
+      var bw = 96, bh = 40;
+      h += '<g class="om-map-n" data-a="map-node" data-v="' + p.b.id + '">';
+      h += '<rect x="' + (p.x - bw / 2).toFixed(1) + '" y="' + (p.y - bh / 2).toFixed(1) + '" width="' + bw + '" height="' + bh + '" rx="13" fill="#1B1D22" stroke="rgba(255,255,255,.13)"/>';
+      lines.slice(0, 2).forEach(function (l, li) {
+        var yBase = p.y - (lines.length > 1 ? 4 : -4) + li * 12;
+        h += '<text x="' + p.x.toFixed(1) + '" y="' + yBase.toFixed(1) + '" text-anchor="middle" fill="#EDEDEA" font-size="9.5" font-weight="600">' + esc(l) + '</text>';
+      });
+      h += '</g>';
+    });
+    h += '</svg>';
+    h += '<p class="om-hint om-center" style="margin:6px 0 14px">كل فرع فيه بنود الكتاب، ومن أي بند تفتح صفحته.</p>';
+    h += '<div class="om-gap"></div>';
+    branches.forEach(function (b) {
+      h += '<button class="om-map-branch" data-a="map-node" data-v="' + b.id + '">' +
+        '<b>' + esc(b.label) + '</b>' +
+        '<span>' + S.ar(b.children.length) + ' بنود • صفحة ' + S.ar(b.page) + '</span>' +
+        ic('chev') + '</button>';
+    });
+    h += '<div class="om-gap-l"></div>';
+    h += '</div></div></div>';
+    return h;
+  }
 
-    var RING_R = 104;
-    var RING_C = 2 * Math.PI * RING_R;
+  /* ---------------- settings ---------------- */
+  function vSettings() {
+    var st = S.state;
+    var h = topbar('الإعدادات', 'كل حاجة بتتخزن على جهازك');
+    h += '<div class="om-scroll"><div class="om-inner"><div class="om-set">';
 
-    function timerRemaining() {
-        var t = state.timer;
-        if (t.running && t.endsAt) return Math.max(0, (t.endsAt - Date.now()) / 1000);
-        return Math.max(0, t.remaining);
-    }
+    h += '<div class="om-set-sec"><div class="om-set-h">المساعد الذكي</div><div class="om-card">' +
+      '<div class="om-field"><label>مفتاح Gemini</label><input type="password" data-bind="aikey" value="' + esc(st.ai.key) + '" placeholder="AIza…" dir="ltr" style="text-align:left;direction:ltr"></div>' +
+      '<p class="om-hint om-hint--tight">' + (st.ai.key ? 'المفتاح محفوظ على جهازك، ومش بيتبعت لأي حد غير Google.' : 'من غير مفتاح، شاشة الشرح بتقولك إزاي تجيبه بس.') + '</p>' +
+      '<div class="om-pc-btns"><button class="om-btn om-btn--sm" data-a="save-key">احفظ المفتاح</button>' +
+      (st.ai.key ? '<button class="om-btn om-btn--sm om-btn--ghost om-btn--flat" data-a="clear-key">امسحه</button>' : '') +
+      '</div></div></div>';
 
-    function timerTotal() {
-        return (state.timer.mode === 'focus' ? state.timer.focusLen : state.timer.breakLen) * 60;
-    }
+    h += '<div class="om-set-sec"><div class="om-set-h">الخلفية</div><div class="om-card">' +
+      '<div class="om-wallprev' + (st.ui.wall === 'off' ? ' om-wallprev--off' : '') + '">' +
+      (st.ui.wall === 'off' ? '' : '<img src="' + esc(wallURL()) + '" alt="">') +
+      '<span class="om-wallprev-tag">' + (st.ui.wall === 'off' ? 'من غير خلفية' : st.ui.wall === 'custom' ? 'صورتك' : 'الصورة الافتراضية') + '</span></div>' +
+      '<div class="om-pc-btns">' +
+      '<button class="om-btn om-btn--sm' + (st.ui.wall === 'default' ? '' : ' om-btn--ghost') + '" data-a="wall-default">الافتراضية</button>' +
+      '<button class="om-btn om-btn--sm om-btn--ghost" data-a="wall-pick">صورة من جهازي</button>' +
+      '</div>' +
+      '<div class="om-pc-btns"><button class="om-btn om-btn--sm om-btn--ghost" data-a="wall-off">شيل الخلفية</button></div>' +
+      '<input type="file" accept="image/*" id="om-wallfile" class="om-hidden">' +
+      '<p class="om-hint om-hint--tight">الخلفية بتظهر مخففة ورا هوم والشاشة الخطة، عشان الكلام يفضل مقروء.</p></div></div>';
 
-    function viewTimer() {
-        var t = state.timer;
-        var remaining = timerRemaining();
-        var task = nextTask();
-        var sessions = state.sessions.slice(-6).reverse();
-        var logHTML = sessions.length ? sessions.map(function (s) {
-            return '<li class="om-logrow"><span class="om-logdot"></span><span class="om-logtitle">' + esc(s.task || 'جلسة تركيز') + '</span><span class="om-logmeta">' + ar(s.minutes) + ' د · ' + timeText(s.at) + '</span></li>';
-        }).join('') : '<li class="om-empty">أول جلسة لسه. دوس ابدأ وهتلاقيها هنا.</li>';
+    h += '<div class="om-set-sec"><div class="om-set-h">البيانات</div><div class="om-card">' +
+      '<div class="om-kv"><b>الخطة</b><span>' + (st.plan ? esc(st.plan.title) : 'مفيش') + '</span></div>' +
+      '<div class="om-kv"><b>إجابات الكويز</b><span>' + S.ar(S.stats().answered) + ' سؤال</span></div>' +
+      '<div class="om-kv"><b>صفحات مفهومة</b><span>' + S.ar(Object.keys(st.learned).length) + '</span></div>' +
+      '<div class="om-pc-btns"><button class="om-btn om-btn--sm om-btn--ghost" data-a="reset-quiz">امسح إجابات الكويز</button></div>' +
+      '</div></div>';
 
-        var presets = [
-            { focus: 25, break: 5, big: '٢٥ دقيقة', small: 'بريك ٥' },
-            { focus: 50, break: 10, big: '٥٠ دقيقة', small: 'بريك ١٠' }
-        ];
+    h += '<div class="om-set-sec"><div class="om-set-h">عن التطبيق</div><div class="om-card">' +
+      '<div class="om-kv"><b>أمنية</b><span>نسخة ٣</span></div>' +
+      '<div class="om-kv"><b>الفصل</b><span>Body Temperature • ' + S.ar(OM.book.length) + ' صفحة • ' + S.ar(OM.quiz.length) + ' سؤال</span></div>' +
+      '<div class="om-kv"><b>الشغل أوفلاين</b><span>شغال</span></div></div></div>';
 
-        return '' +
-            '<header class="om-pagehead"><h1>المؤقت</h1><p>' + (t.mode === 'focus' ? 'وقت التركيز. سيب الموبايل بعيد وابدأ.' : 'وقت البريك. قوم من مكانك شوية.') + '</p></header>' +
-            '<div class="om-presets" role="group" aria-label="اختيار مدة الجلسة">' +
-                presets.map(function (p) {
-                    var on = t.focusLen === p.focus && t.breakLen === p.break;
-                    return '<button type="button" class="om-preset' + (on ? ' is-on' : '') + '" data-act="timer-preset" data-focus="' + p.focus + '" data-break="' + p.break + '"><span class="om-preset-b">' + p.big + '</span><span class="om-preset-s">' + p.small + '</span></button>';
-                }).join('') +
-                '<button type="button" class="om-preset" data-act="timer-custom">مخصص</button>' +
-            '</div>' +
-            '<div class="om-ringwrap' + (t.mode === 'break' ? ' is-break' : '') + '">' +
-                '<svg class="om-ring" viewBox="0 0 240 240" aria-hidden="true">' +
-                    '<circle class="om-ring-track" cx="120" cy="120" r="' + RING_R + '"/>' +
-                    '<circle class="om-ring-fill" id="om-ring-fill" cx="120" cy="120" r="' + RING_R + '" stroke-dasharray="' + RING_C.toFixed(2) + '" stroke-dashoffset="' + (RING_C * (1 - clamp(remaining / timerTotal(), 0, 1))).toFixed(2) + '"/>' +
-                '</svg>' +
-                '<div class="om-ringmid">' +
-                    '<span class="om-mode" id="om-mode">' + (t.mode === 'focus' ? 'تركيز' : 'بريك') + '</span>' +
-                    '<span class="om-time" id="om-time">' + ar(clockText(remaining)) + '</span>' +
-                    '<span class="om-ringtask" id="om-ringtask">' + (t.mode === 'focus' && task ? esc(task.title) : (t.mode === 'break' ? 'خد نفس عميق' : 'من غير مهمة')) + '</span>' +
-                '</div>' +
-            '</div>' +
-            '<div class="om-timerbtns">' +
-                '<button type="button" class="om-primary om-primary--wide" id="om-timerbtn" data-act="timer-toggle">' +
-                    (t.running ? icon('pause', 'om-primary-ico') + 'وقف مؤقت' : icon('play', 'om-primary-ico') + (remaining < timerTotal() && remaining > 0 ? 'كمّل' : 'ابدأ')) +
-                '</button>' +
-                '<button type="button" class="om-ghostbtn" data-act="timer-reset" aria-label="ابدأ من الأول">' + icon('reset') + '</button>' +
-                '<button type="button" class="om-ghostbtn" data-act="timer-skip" aria-label="عدّي المرحلة دي">' + icon('down') + '</button>' +
-            '</div>' +
-            (t.mode === 'break'
-                ? '<p class="om-breakhint">' + icon('spark', 'om-breakhint-ico') + 'قوم اتمدد، اشرب مية، وبص بعيد عن الشاشة ٢٠ ثانية.</p>'
-                : '') +
-            '<section class="om-stats om-stats--tight">' +
-                statChip('النهاردة', ar(minutesToday()) + ' د', 'تركيز') +
-                statChip('الأسبوع', ar(minutesWeek()) + ' د', 'آخر ٧ أيام') +
-                statChip('جلسات', ar(state.sessions.length), 'من الأول') +
-            '</section>' +
-            '<section class="om-block">' +
-                '<div class="om-blockhead"><h2>آخر الجلسات</h2></div>' +
-                '<ul class="om-log">' + logHTML + '</ul>' +
-            '</section>';
-    }
+    h += '<div class="om-gap-l"></div></div></div></div>';
+    return h;
+  }
 
-    function paintTimer() {
-        var fill = shell.querySelector('#om-ring-fill');
-        var time = shell.querySelector('#om-time');
-        if (!fill || !time) return;
-        var remaining = timerRemaining();
-        var ratio = clamp(remaining / timerTotal(), 0, 1);
-        fill.setAttribute('stroke-dashoffset', (RING_C * (1 - ratio)).toFixed(2));
-        time.textContent = ar(clockText(remaining));
-        var btn = shell.querySelector('#om-timerbtn');
-        if (btn) {
-            var label = state.timer.running ? 'وقف مؤقت' : (remaining < timerTotal() && remaining > 0 ? 'كمّل' : 'ابدأ');
-            btn.innerHTML = (state.timer.running ? icon('pause', 'om-primary-ico') : icon('play', 'om-primary-ico')) + label;
-        }
-        var mode = shell.querySelector('#om-mode');
-        if (mode) mode.textContent = state.timer.mode === 'focus' ? 'تركيز' : 'بريك';
-    }
+  function wallURL() {
+    if (S.state.ui.wall === 'custom' && S.state.ui.wallSrc) return S.state.ui.wallSrc;
+    if (window.__OMNIA_WALL_URL) return window.__OMNIA_WALL_URL;
+    var base = (window.__OMNIA_ASSETS || './assets/');
+    return base + 'wall-default.jpg';
+  }
 
-    function beep() {
-        try {
-            var Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            var ctx = new Ctx();
-            [0, 0.18, 0.36].forEach(function (offset, i) {
-                var osc = ctx.createOscillator();
-                var gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.value = i === 2 ? 784 : 659;
-                gain.gain.setValueAtTime(0.0001, ctx.currentTime + offset);
-                gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + offset + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + offset + 0.16);
-                osc.connect(gain); gain.connect(ctx.destination);
-                osc.start(ctx.currentTime + offset);
-                osc.stop(ctx.currentTime + offset + 0.2);
-            });
-            setTimeout(function () { try { ctx.close(); } catch (e) {} }, 1200);
-        } catch (err) { /* sound is a bonus */ }
-    }
-
-    function buzz() {
-        try { if (navigator.vibrate) navigator.vibrate([90, 70, 90]); } catch (err) { /* ignore */ }
-    }
-
-    function startTimer() {
-        var t = state.timer;
-        if (t.running) return;
-        var remaining = timerRemaining();
-        if (!remaining || remaining <= 0) remaining = timerTotal();
-        t.endsAt = Date.now() + remaining * 1000;
-        t.remaining = remaining;
-        t.running = true;
-        t.finishedAt = null;
-        save();
-        if (state.view === 'timer') render(); else go('timer');
-    }
-
-    function pauseTimer() {
-        var t = state.timer;
-        if (!t.running) return;
-        t.remaining = timerRemaining();
-        t.running = false;
-        t.endsAt = null;
-        save();
-        paintTimer();
-    }
-
-    function resetTimer() {
-        var t = state.timer;
-        t.running = false;
-        t.endsAt = null;
-        t.remaining = timerTotal();
-        save();
-        paintTimer();
-        if (state.view === 'timer') render();
-    }
-
-    function setPreset(focus, breakLen) {
-        var t = state.timer;
-        t.focusLen = focus;
-        t.breakLen = breakLen;
-        t.preset = focus;
-        if (!t.running) {
-            t.mode = 'focus';
-            t.remaining = focus * 60;
-        }
-        save();
-        render();
-    }
-
-    function finishInterval(forced) {
-        var t = state.timer;
-        t.running = false;
-        t.endsAt = null;
-        if (t.mode === 'focus') {
-            var minutes = t.focusLen;
-            var task = nextTask();
-            state.sessions.push({
-                id: uid('s'),
-                at: Date.now(),
-                minutes: minutes,
-                task: task ? task.title : ''
-            });
-            t.mode = 'break';
-            t.remaining = t.breakLen * 60;
-            save();
-            if (!forced) { beep(); buzz(); }
-            toast('خلصت ' + ar(minutes) + ' دقيقة تركيز. خد بريك ' + ar(t.breakLen) + ' دقايق.');
-            if (state.view === 'timer') render();
-        } else {
-            t.mode = 'focus';
-            t.remaining = t.focusLen * 60;
-            save();
-            if (!forced) { beep(); buzz(); }
-            toast('البريك خلص. نرجع نذاكر؟');
-            if (state.view === 'timer') render();
-        }
-    }
-
-    function tick() {
-        var t = state.timer;
-        if (t.running && t.endsAt && Date.now() >= t.endsAt) {
-            finishInterval(false);
-            return;
-        }
-        if (state.view === 'timer' && t.running) paintTimer();
-        if (state.view === 'timer' && !t.running) paintTimer();
-    }
-
-    /* ------------------------------------------------------------ tasks view */
-
-    function viewTasks() {
-        var open = state.tasks.filter(function (t) { return !t.done; });
-        var done = state.tasks.filter(function (t) { return t.done; });
-        return '' +
-            '<header class="om-pagehead"><h1>المهام</h1><p>' + (open.length ? ar(open.length) + ' حاجة مستنياك' : 'كل حاجة خلصت. نضيف حاجة جديدة؟') + '</p></header>' +
-            '<div class="om-addrow">' +
-                '<input id="om-taskinput" class="om-input" type="text" placeholder="إيه اللي عايز تخلصه؟" autocomplete="off" enterkeyhint="done">' +
-                '<button type="button" class="om-addbtn" data-act="task-add" aria-label="ضيف المهمة">' + icon('plus') + '</button>' +
-            '</div>' +
-            (open.length ? '<ul class="om-tasklist">' + open.map(function (t) { return '<li>' + taskRow(t, 'tasks') + '</li>'; }).join('') + '</ul>'
-                : '<p class="om-empty">مفيش مهام. اكتب فوق أول حاجة، ولو مش عارف تبدأ منين ابدأ بأصعب حاجة في الفصل.</p>') +
-            (done.length ? '<section class="om-block"><div class="om-blockhead"><h2>خلصت</h2><span class="om-count">' + ar(done.length) + '</span></div>' +
-                '<ul class="om-tasklist om-tasklist--done">' + done.map(function (t) { return '<li>' + taskRow(t, 'done') + '</li>'; }).join('') + '</ul></section>' : '') +
-            '<p class="om-note">دوس على أيقونة المؤقت جنب أي مهمة عشان تبقى هي مهمة الجلسة الجاية.</p>';
-    }
-
-    function addTask(title) {
-        var text = String(title || '').trim();
-        if (!text) return;
-        state.tasks.unshift({ id: uid('t'), title: text, done: false, createdAt: Date.now() });
-        if (!state.timer.taskId) state.timer.taskId = state.tasks[0].id;
-        save();
-        render();
-        toast('ضفت: ' + text);
-    }
-
-    function moveTask(id, dir) {
-        var i = state.tasks.findIndex(function (t) { return t.id === id; });
-        if (i < 0) return;
-        var j = i + dir;
-        if (j < 0 || j >= state.tasks.length) return;
-        var tmp = state.tasks[i];
-        state.tasks[i] = state.tasks[j];
-        state.tasks[j] = tmp;
-        save();
-        render();
-    }
-
-    /* ------------------------------------------------------------ study views */
-
-    function viewStudy() {
-        var best = bestScore();
-        var attempts = state.attempts.length;
-        return '' +
-            '<header class="om-pagehead"><h1>مذاكرة</h1><p>فصل حرارة الجسم، بالكويز والبطاقات والخريطة.</p></header>' +
-            '<section class="om-subjectcard">' +
-                '<span class="om-subject-ico om-subject-ico--lg">' + icon('book') + '</span>' +
-                '<div><h2>حرارة الجسم</h2><p>Body Temperature · ' + ar(DATA.questions.length) + ' سؤال</p></div>' +
-            '</section>' +
-            '<div class="om-tiles">' +
-                '<button type="button" class="om-tile" data-act="quiz-start">' + icon('tasks', 'om-tile-ico') +
-                    '<span class="om-tile-t">كويز</span><span class="om-tile-s">' + ar(DATA.questions.length) + ' سؤال، تصحيح فوري</span></button>' +
-                '<button type="button" class="om-tile" data-act="cards-open">' + icon('cards', 'om-tile-ico') +
-                    '<span class="om-tile-t">بطاقات</span><span class="om-tile-s">' + ar(DATA.questions.length) + ' بطاقة تقلبها</span></button>' +
-                '<button type="button" class="om-tile" data-act="nav" data-view="map">' + icon('map', 'om-tile-ico') +
-                    '<span class="om-tile-t">الخريطة</span><span class="om-tile-s">الفصل كله في خريطة واحدة</span></button>' +
-                '<button type="button" class="om-tile" data-act="ai-gen">' + icon('camera', 'om-tile-ico') +
-                    '<span class="om-tile-t">صوّر صفحة</span><span class="om-tile-s">أسئلة من صفحة في الملزمة</span></button>' +
-            '</div>' +
-            '<section class="om-stats om-stats--tight">' +
-                statChip('محاولات', ar(attempts), 'كويز') +
-                statChip('أحسن نتيجة', best == null ? '—' : ar(best) + '٪', best == null ? 'لسه' : 'من ١٠٠') +
-                statChip('ستريك', ar(streakDays()) + ' يوم', 'متواصل') +
-            '</section>' +
-            '<button type="button" class="om-askbar" data-act="go" data-view="progress">' +
-                icon('chart', 'om-askbar-ico') + '<span>شوف تقدمي كامل</span>' + icon('back', 'om-askbar-send') +
-            '</button>';
-    }
-
-    function startQuiz() {
-        state.quiz = { index: 0, answers: [], revealed: false, score: 0, finished: false, wrong: [], order: DATA.questions.map(function (q, i) { return i; }) };
-        go('quiz');
-    }
-
-    function currentQuestion() {
-        var q = state.quiz;
-        return DATA.questions[q.order[q.index]];
-    }
-
-    function viewQuiz() {
-        var q = state.quiz;
-        if (!q) { startQuiz(); return ''; }
-        if (q.finished) return quizResultHTML();
-        var question = currentQuestion();
-        var answered = q.answers[q.index];
-        var pct = Math.round((q.index / DATA.questions.length) * 100);
-        var options = question.options.map(function (opt, i) {
-            var cls = 'om-opt';
-            if (answered != null) {
-                cls += ' is-locked';
-                if (i === question.correct) cls += ' is-right';
-                else if (i === answered) cls += ' is-wrong';
-            }
-            return '<button type="button" class="' + cls + '" data-act="quiz-answer" data-i="' + i + '"' + (answered != null ? ' disabled' : '') + '>' +
-                '<span class="om-opt-key">' + 'ABCD'[i] + '</span><span class="om-opt-text">' + esc(opt) + '</span></button>';
-        }).join('');
-
-        var feedback = '';
-        if (answered != null) {
-            var right = answered === question.correct;
-            feedback = '<div class="om-feedback ' + (right ? 'is-right' : 'is-wrong') + '" id="om-quizfb">' +
-                '<p class="om-feedback-h">' + (right ? 'صح عليك' : 'مش صح. الإجابة الصح ' + 'ABCD'[question.correct]) + '</p>' +
-                '<p class="om-feedback-en" dir="ltr">' + esc(question.whyEn) + '</p>' +
-                '<p class="om-feedback-ar">' + esc(question.whyAr) + '</p>' +
-                '<button type="button" class="om-primary" data-act="quiz-next">' + (q.index + 1 >= DATA.questions.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>' +
-            '</div>';
-        }
-
-        return '' +
-            '<header class="om-quizhead">' +
-                '<button type="button" class="om-iconbtn" data-act="go" data-view="study" aria-label="ارجع للمذاكرة">' + icon('back') + '</button>' +
-                '<span class="om-quizcount">سؤال ' + ar(q.index + 1) + ' من ' + ar(DATA.questions.length) + '</span>' +
-                '<span class="om-quizscore">' + ar(q.score) + ' صح</span>' +
-            '</header>' +
-            '<div class="om-progress"><span style="width:' + pct + '%"></span></div>' +
-            '<section class="om-qcard">' +
-                '<p class="om-qtopic">' + esc(question.topicAr) + '</p>' +
-                '<h1 class="om-qprompt" dir="ltr">' + esc(question.prompt) + '</h1>' +
-                '<div class="om-options" dir="ltr">' + options + '</div>' +
-                feedback +
-            '</section>';
-    }
-
-    function answerQuiz(i) {
-        var q = state.quiz;
-        if (!q || q.finished || q.answers[q.index] != null) return;
-        var question = currentQuestion();
-        q.answers[q.index] = i;
-        if (i === question.correct) q.score += 1;
-        else if (q.wrong.indexOf(question.topic) < 0) q.wrong.push(question.topic);
-        render();
-    }
-
-    function nextQuiz() {
-        var q = state.quiz;
-        if (q.index + 1 >= DATA.questions.length) {
-            q.finished = true;
-            state.attempts.push({
-                id: uid('a'),
-                at: Date.now(),
-                score: q.score,
-                total: DATA.questions.length,
-                wrong: q.wrong.slice()
-            });
-            save();
-            render();
-            return;
-        }
-        q.index += 1;
-        render();
-    }
-
-    function quizResultHTML() {
-        var q = state.quiz;
-        var pct = Math.round((q.score / DATA.questions.length) * 100);
-        var topics = q.wrong.length
-            ? '<ul class="om-topics">' + q.wrong.map(function (t) { return '<li>' + esc(topicAr(t)) + '</li>'; }).join('') + '</ul>'
-            : '<p class="om-good">مفيش حاجة غلط. جرب الكويز تاني بعد يومين عشان تثبّت.</p>';
-        return '' +
-            '<header class="om-quizhead"><button type="button" class="om-iconbtn" data-act="go" data-view="study" aria-label="ارجع للمذاكرة">' + icon('back') + '</button><span class="om-quizcount">نتيجة الكويز</span><span></span></header>' +
-            '<section class="om-result">' +
-                '<p class="om-result-num">' + ar(q.score) + '<span>/' + ar(DATA.questions.length) + '</span></p>' +
-                '<p class="om-result-pct">' + ar(pct) + '٪</p>' +
-                '<p class="om-result-line">' + (pct >= 80 ? 'ده مستوى ممتاز. الفصل ده بقى في جيبك.' : pct >= 50 ? 'كويس. في نقط محتاجة تثبيت، شوفها تحت.' : 'محتاج مراجعة. ابدأ بالخريطة وبعدها ارجع للكويز.') + '</p>' +
-                '<div class="om-result-block"><h3>راجع النقط دي</h3>' + topics + '</div>' +
-                '<div class="om-resultbtns">' +
-                    '<button type="button" class="om-primary" data-act="quiz-start">حل تاني</button>' +
-                    '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="nav" data-view="map">افتح الخريطة</button>' +
-                '</div>' +
-            '</section>';
-    }
-
-    function viewCards() {
-        var index = state.cards.index % DATA.questions.length;
-        var question = DATA.questions[index];
-        var flipped = !!state.cards.flipped;
-        return '' +
-            '<header class="om-quizhead">' +
-                '<button type="button" class="om-iconbtn" data-act="go" data-view="study" aria-label="ارجع للمذاكرة">' + icon('back') + '</button>' +
-                '<span class="om-quizcount">بطاقة ' + ar(index + 1) + ' من ' + ar(DATA.questions.length) + '</span><span></span>' +
-            '</header>' +
-            '<button type="button" class="om-card' + (flipped ? ' is-flipped' : '') + '" data-act="cards-flip" aria-label="' + (flipped ? 'ارجع للسؤال' : 'اقلب للجواب') + '">' +
-                '<span class="om-cardface">' +
-                    (flipped
-                        ? '<span class="om-cardtag">الجواب</span>' +
-                          '<span class="om-cardtext" dir="ltr">' + esc(question.options[question.correct]) + '</span>' +
-                          '<span class="om-cardwhy">' + esc(question.whyAr) + '</span>'
-                        : '<span class="om-cardtag">' + esc(question.topicAr) + '</span>' +
-                          '<span class="om-cardtext" dir="ltr">' + esc(question.prompt) + '</span>' +
-                          '<span class="om-cardhint">دوس على البطاقة تقلبها</span>') +
-                '</span>' +
-            '</button>' +
-            '<div class="om-cardnav">' +
-                '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="cards-prev">اللي قبله</button>' +
-                '<button type="button" class="om-primary om-cardnav-main" data-act="cards-next">اللي بعده</button>' +
-            '</div>' +
-            '<p class="om-note">البطاقات من نفس أسئلة الفصل، والجواب هو الإجابة الصح.</p>';
-    }
-
-    /* ----------------------------------------------------------- mind map view */
-
-    var MAP = { size: 1400, root: { x: 700, y: 700 }, branchR: 235, childR: 245, spread: 108, scale: 0.78 };
-    var mapR = MAP.branchR;
-    var mapCtx = null;
-
-    function nodeById(id) {
-        if (id === 'root') return { id: 'root', label: DATA.mindmap.title, en: DATA.mindmap.en, kind: 'root', text: 'الفصل كله على خريطة واحدة: دوس على أي فرع تشوف تفاصيله، وكل نقطة تقدر تسأل أمنية تشرحها بمثال من المستشفى.' };
-        var found = null;
-        DATA.mindmap.branches.forEach(function (b) {
-            if (b.id === id) found = { id: b.id, label: b.label, kind: 'branch', text: b.text, children: b.children };
-            b.children.forEach(function (c) {
-                if (c.id === id) found = { id: c.id, label: c.label, kind: 'child', text: c.text };
-            });
+  /* ---------------- sheets ---------------- */
+  function vSheet() {
+    var sh = U.nav.sheet;
+    if (!sh) return '';
+    var inner = '';
+    if (sh.type === 'book') {
+      inner = '<h3>اختار المادة والكتاب</h3><p>الفصل اللي عندك دلوقتي في أمنية.</p>';
+      S.BOOKS.forEach(function (b) {
+        inner += '<button class="om-sheet-row' + (S.state.wizard.book === b.id ? ' om-sheet-row--on' : '') + '" data-a="set-book" data-v="' + b.id + '">' +
+          '<b>' + esc(b.subject) + '<br><span style="font-weight:500">' + esc(b.title) + '</span></b>' +
+          '<span>' + S.ar(b.pages) + ' صفحة</span>' + (S.state.wizard.book === b.id ? ic('check') : '') + '</button>';
+      });
+      inner += '<p class="om-hint" style="margin-top:10px">كتب تانية هتتضاف بعدين، الفصل ده كفاية تبدأ بيه.</p>';
+    } else if (sh.type === 'page') {
+      inner = '<h3>اختار الصفحة</h3><p>' + S.ar(OM.book.length) + ' صفحة في الفصل.</p>';
+      OM.book.forEach(function (p) {
+        inner += '<button class="om-sheet-row' + (sh.data && sh.data.sel === p.n ? ' om-sheet-row--on' : '') + '" data-a="set-page" data-v="' + p.n + '">' +
+          '<b>صفحة ' + S.ar(p.n) + ' <span style="font-weight:500;direction:ltr;display:inline-block">' + esc(p.t) + '</span></b>' + ic('chev') + '</button>';
+      });
+    } else if (sh.type === 'node') {
+      var br = null;
+      OM.map.branches.forEach(function (b) { if (b.id === sh.data.id) br = b; });
+      if (br) {
+        inner = '<h3>' + esc(br.label) + '</h3><p>صفحة ' + S.ar(br.page) + ' وما بعدها.</p><div class="om-node-x">';
+        br.children.forEach(function (c) {
+          inner += '<button data-a="node-child" data-v="' + c.id + '"><b>' + esc(c.label) + '</b><span>' + esc(c.text) + '</span>' +
+            '<span style="color:var(--gold);margin-top:4px">صفحة ' + S.ar(c.page) + '</span></button>';
         });
-        return found;
+        inner += '</div>';
+      }
+    } else if (sh.type === 'readpage') {
+      var pg = S.pageData(sh.data.n);
+      if (pg) {
+        inner = '<h3>صفحة ' + S.ar(pg.n) + '</h3><p style="direction:ltr;text-align:left">' + esc(pg.t) + '</p><div class="om-card">' +
+          pg.lines.map(function (l) { return '<p style="direction:ltr;text-align:left;font-size:12.5px;line-height:1.6;margin:0 0 8px;color:#D3D5DA">• ' + esc(l) + '</p>'; }).join('') +
+          '</div>';
+      }
+    } else if (sh.type === 'mistakes') {
+      var n = sh.data.n;
+      var rows = OM.quiz.filter(function (q) { return q.page === n && S.state.answers[q.id] != null; });
+      inner = '<h3>أخطاء صفحة ' + S.ar(n) + '</h3><p>' + (rows.length ? S.ar(rows.length) + ' سؤال جاوبته من الصفحة دي.' : 'لسه مجاوبتش على أسئلة من الصفحة دي.') + '</p>';
+      rows.forEach(function (q) {
+        var mine = S.state.answers[q.id];
+        var ok = mine === q.correct;
+        inner += '<div class="om-card" style="margin-bottom:8px"><div class="om-q-text" style="font-size:13px">' + esc(q.prompt) + '</div>' +
+          '<p class="om-hint" style="margin-top:6px;direction:ltr;text-align:left;color:' + (ok ? 'var(--green)' : 'var(--red)') + '">your answer: ' + esc(q.options[mine]) + '</p>' +
+          (ok ? '' : '<p class="om-hint" style="direction:ltr;text-align:left;color:var(--green)">correct: ' + esc(q.options[q.correct]) + '</p>') +
+          '</div>';
+      });
     }
+    return '<div class="om-sheetwrap" data-a="sheet-close"><div class="om-sheet" data-a="sheet-stop">' +
+      '<div class="om-sheet-g"></div>' + inner + '</div></div>';
+  }
 
-    function mapNodes() {
-        var nodes = [{ id: 'root', label: DATA.mindmap.title, en: DATA.mindmap.en, kind: 'root', x: MAP.root.x, y: MAP.root.y }];
-        var branches = DATA.mindmap.branches;
-        var n = branches.length;
-        branches.forEach(function (b, i) {
-            var a = (-90 + (360 / n) * i) * Math.PI / 180;
-            var bx = MAP.root.x + Math.cos(a) * mapR;
-            var by = MAP.root.y + Math.sin(a) * mapR;
-            nodes.push({ id: b.id, label: b.label, kind: 'branch', x: bx, y: by, parent: 'root' });
-            if (state.map.open[b.id]) {
-                var kids = b.children;
-                var spread = (MAP.spread * Math.PI) / 180;
-                var step = kids.length > 1 ? spread / (kids.length - 1) : 0;
-                kids.forEach(function (c, j) {
-                    var ca = a - spread / 2 + step * j;
-                    nodes.push({
-                        id: c.id, label: c.label, kind: 'child', parent: b.id,
-                        x: bx + Math.cos(ca) * MAP.childR,
-                        y: by + Math.sin(ca) * MAP.childR
-                    });
-                });
-            }
-        });
-        return nodes;
+  U.timer = vTimer;
+  U.explain = vExplain;
+  U.weak = vWeak;
+  U.quizView = vQuiz;
+  U.map = vMap;
+  U.settings = vSettings;
+  U.sheet = vSheet;
+  U.startQuiz = startQuiz;
+  U.quizState = function () { return quiz; };
+  U.setQuiz = function (q) { quiz = q; };
+  U.aiTab = function (v) { if (v !== undefined) aiTab = v; return aiTab; };
+  U.aiPage = function (v) { if (v !== undefined) aiPage = v; return aiPage; };
+  U.wallURL = wallURL;
+  U.weakTab = function (v) { if (v !== undefined) weakTab = v; return weakTab; };
+  U.clock = clock;
+})();
+/* أمنية — app shell, router and events */
+(function () {
+  'use strict';
+  var S = window.OMS;
+  var U = window.OMUI;
+  var OM = S.DATA;
+
+  var app = null;
+  var rootEl = null;
+  var ticker = null;
+  var history = [];
+
+  /* ---------------- wall ---------------- */
+  function applyWall() {
+    if (!app) return;
+    var ui = S.state.ui;
+    if (ui.wall === 'off') {
+      app.classList.remove('om-app--wall');
+      app.style.removeProperty('--wall-img');
+      return;
     }
+    app.classList.add('om-app--wall');
+    var url = ui.wall === 'custom' && ui.wallSrc ? ui.wallSrc : (window.__OMNIA_WALL_URL || ((window.__OMNIA_ASSETS || './assets/') + 'wall-default.webp'));
+    app.style.setProperty('--wall-img', 'url("' + url + '")');
+  }
 
-    function viewMap() {
-        var openCount = Object.keys(state.map.open).filter(function (k) { return state.map.open[k]; }).length;
-        return '' +
-            '<header class="om-pagehead om-maphead">' +
-                '<div class="om-maphead-top"><h1>خريطة الفصل</h1>' +
-                '<button type="button" class="om-ghostbtn om-ghostbtn--text om-fitbtn" data-act="map-fit">' + icon('map', 'om-fitico') + 'الكل</button></div>' +
-                '<p>' + (openCount ? 'دوس على أي نقطة تشرحها، أو اقفل الفرع' : 'دوس على أي فرع يفتح تفاصيله') + '</p>' +
-            '</header>' +
-            '<div class="om-map" id="om-map">' +
-                '<div class="om-mapstage" id="om-mapstage">' +
-                    '<svg class="om-maplines" id="om-maplines" viewBox="0 0 ' + MAP.size + ' ' + MAP.size + '" width="' + MAP.size + '" height="' + MAP.size + '"></svg>' +
-                    '<div class="om-mapnodes" id="om-mapnodes"></div>' +
-                '</div>' +
-            '</div>' +
-            '<p class="om-maphint">اسحب تنقل في الخريطة، وافرد صباعين تكبّر. دوس على أي نقطة تفتح شرحها.</p>';
+  /* ---------------- render ---------------- */
+  function currentView() {
+    var p = U.nav.page;
+    if (p === 'wizard') return U.wizard();
+    if (p === 'plan') return U.plan();
+    if (p === 'timer') return U.timer();
+    if (p === 'explain') return U.explain();
+    if (p === 'weak') return U.weak();
+    if (p === 'quiz') return U.quizView();
+    if (p === 'map') return U.map();
+    if (p === 'settings') return U.settings();
+    return U.home();
+  }
+
+  function render(keepScroll) {
+    if (!app) return;
+    var sc = keepScroll && app.querySelector('.om-scroll');
+    var pos = sc ? sc.scrollTop : 0;
+    var sheet = U.sheet();
+    app.innerHTML = currentView() + sheet;
+    if (pos) {
+      var ns = app.querySelector('.om-scroll');
+      if (ns) ns.scrollTop = pos;
     }
+  }
 
-    function mountMap() {
-        var stage = shell.querySelector('#om-mapstage');
-        var mapEl = shell.querySelector('#om-map');
-        var nodesEl = shell.querySelector('#om-mapnodes');
-        var linesEl = shell.querySelector('#om-maplines');
-        if (!stage || !mapEl) return;
+  function go(page, opts) {
+    opts = opts || {};
+    if (U.nav.page !== page) history.push({ page: U.nav.page, sheet: U.nav.sheet });
+    if (history.length > 20) history.shift();
+    U.nav.page = page;
+    U.nav.sheet = null;
+    render();
+    if (opts.top !== false) {
+      var sc = app.querySelector('.om-scroll');
+      if (sc) sc.scrollTop = 0;
+    }
+  }
 
-        mapR = mapEl.clientWidth < 460 ? 160 : MAP.branchR;
-        var nodes = mapNodes();
-        var nodeHTML = nodes.map(function (n) {
-            var isOpen = n.kind === 'branch' && state.map.open[n.id];
-            return '<button type="button" class="om-node om-node--' + n.kind + (isOpen ? ' is-open' : '') + '" data-act="map-node" data-id="' + n.id + '" ' +
-                'style="left:' + n.x + 'px;top:' + n.y + 'px">' +
-                '<span class="om-node-label">' + esc(n.label) + '</span>' +
-                (n.en ? '<span class="om-node-en" dir="ltr">' + esc(n.en) + '</span>' : '') +
-                (n.kind === 'branch' ? '<span class="om-node-dot">' + (isOpen ? '−' : '+') + '</span>' : '') +
-            '</button>';
-        }).join('');
-        nodesEl.innerHTML = nodeHTML;
+  function navBack() {
+    if (U.nav.sheet) { U.nav.sheet = null; render(true); return; }
+    var prev = history.pop();
+    if (prev) {
+      U.nav.page = prev.page;
+      render();
+      return;
+    }
+    U.nav.page = 'home';
+    render();
+  }
 
-        var lines = nodes.filter(function (n) { return n.parent; }).map(function (n) {
-            var p = nodes.filter(function (m) { return m.id === n.parent; })[0];
-            return '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + n.x + '" y2="' + n.y + '"/>';
-        }).join('');
-        linesEl.innerHTML = lines;
+  /* ---------------- plan helpers ---------------- */
+  function sessionByIndex(i) {
+    var p = S.state.plan;
+    if (!p) return null;
+    for (var k = 0; k < p.sessions.length; k++) if (p.sessions[k].i === i) return p.sessions[k];
+    return null;
+  }
 
-        var vw = mapEl.clientWidth;
-        var vh = mapEl.clientHeight;
-        var m = state.map;
-        if (!m.ready) {
-            m.scale = MAP.scale;
-            m.tx = vw / 2 - MAP.root.x * m.scale;
-            m.ty = vh / 2 - MAP.root.y * m.scale;
-            m.ready = true;
+  function startSession(i) {
+    var s = sessionByIndex(i);
+    if (!s) return;
+    S.state.timer = { sidx: i, mode: 'focus', len: s.len, endAt: Date.now() + s.len * 60000, paused: false, remain: s.len * 60000 };
+    S.save();
+    go('timer');
+  }
+
+  function startBreak(s) {
+    if (!s || !s.gap) return false;
+    S.state.timer = { sidx: s.i, mode: 'break', len: s.gap, endAt: Date.now() + s.gap * 60000, paused: false, remain: s.gap * 60000 };
+    S.save();
+    go('timer');
+    return true;
+  }
+
+  function finishSession(s) {
+    if (!s) return;
+    s.done = true;
+    s.doneAt = new Date().toISOString();
+    S.state.timer = null;
+    S.save();
+  }
+
+  function nextAfter(i) {
+    var p = S.state.plan;
+    if (!p) return null;
+    for (var k = 0; k < p.sessions.length; k++) {
+      if (p.sessions[k].i === i + 1) return p.sessions[k];
+    }
+    return null;
+  }
+
+  /* ---------------- timer tick ---------------- */
+  function tick() {
+    var t = S.state.timer;
+    if (!t || t.paused) return;
+    var remain = Math.round((t.endAt - Date.now()) / 1000);
+    if (U.nav.page === 'timer') {
+      var el = app && app.querySelector('#om-clock');
+      if (el) el.textContent = U.clock(Math.max(0, remain));
+      var circle = app && app.querySelector('.om-timer-ring svg circle:last-child');
+      if (circle) {
+        var total = t.len * 60;
+        var pct = Math.max(0, Math.min(100, ((total - remain) / total) * 100));
+        var c = 2 * Math.PI * ((258 - 12) / 2);
+        circle.setAttribute('stroke-dashoffset', (c * (1 - pct / 100)).toFixed(1));
+      }
+    }
+    if (remain <= 0) endTimer();
+  }
+
+  function endTimer() {
+    var t = S.state.timer;
+    if (!t) return;
+    if (t.mode === 'focus') {
+      var s = sessionByIndex(t.sidx);
+      finishSession(s);
+      if (s && s.gap && nextAfter(s.i)) { startBreak(s); return; }
+      go('plan');
+    } else {
+      S.state.timer = null;
+      S.save();
+      go('plan');
+    }
+  }
+
+  /* ---------------- ai ---------------- */
+  function aiPush(m) {
+    S.state.ai.log = (S.state.ai.log || []).concat([m]).slice(-30);
+    S.save();
+  }
+
+  function aiAsk(text, pages, label) {
+    if (S.state.ai.busy) return;
+    aiPush({ role: 'me', text: label || text });
+    if (!S.state.ai.key) {
+      aiPush({ role: 'err', text: 'محتاج مفتاح Gemini الأول. افتح الإعدادات وحط المفتاح، وبعدها اسألني تاني.' });
+      render();
+      return;
+    }
+    S.state.ai.busy = true;
+    render();
+    S.askGemini(text, pages).then(function (raw) {
+      var out = S.splitPage(raw);
+      S.state.ai.busy = false;
+      aiPush({ role: 'ai', text: out.text, page: out.page });
+      render();
+    }).catch(function (e) {
+      S.state.ai.busy = false;
+      var msg = e && e.message ? e.message : 'حصلت مشكلة';
+      if (msg === 'nokey') msg = 'محتاج مفتاح Gemini الأول.';
+      else if (msg === 'empty') msg = 'مفيش إجابة رجعت. جرب تسأل بطريقة تانية.';
+      else if (/API key|permission|403|400/i.test(msg)) msg = 'المفتاح مش شغال: ' + msg;
+      aiPush({ role: 'err', text: msg });
+      render();
+    });
+  }
+
+  function explainPage(n) {
+    var pg = S.pageData(n);
+    if (!pg) return;
+    aiAsk('اشرحلي الصفحة ' + n + ' ببساطة، ووضح أهم نقطة فيها.',
+      [pg].concat(S.relevantPages(pg.t, 2).filter(function (x) { return x.n !== pg.n; })),
+      'اشرحلي صفحة ' + n + ': ' + pg.t);
+  }
+
+  function summarize() {
+    var st = S.stats();
+    var pages = S.selectedPages(S.state.wizard).map(function (n) { return S.pageData(n); }).filter(Boolean).slice(0, 6);
+    var extra = st.weakPages.map(function (n) { return S.pageData(n); }).filter(Boolean);
+    var list = pages.concat(extra).slice(0, 8);
+    aiAsk('لخص اللي اتعلمته من الصفحات دي، وركز على النقط اللي بغلط فيها كتير.',
+      list.length ? list : OM.book.slice(0, 4),
+      'لخص اللي اتعلمته');
+  }
+
+  /* ---------------- wall file ---------------- */
+  function readWallFile(file) {
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1200;
+        var w = img.width, h = img.height;
+        if (w > max || h > max) {
+          var k = Math.min(max / w, max / h);
+          w = Math.round(w * k); h = Math.round(h * k);
         }
-        applyMapTransform(false);
-
-        // pan + pinch + wheel
-        var pointers = {};
-        var drag = null;
-
-        function localPoint(ev) {
-            var rect = mapEl.getBoundingClientRect();
-            return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
-        }
-
-        function applyScaleAt(newScale, cx, cy) {
-            newScale = clamp(newScale, 0.22, 2.2);
-            var ratio = newScale / m.scale;
-            m.tx = cx - (cx - m.tx) * ratio;
-            m.ty = cy - (cy - m.ty) * ratio;
-            m.scale = newScale;
-            applyMapTransform(false);
-        }
-
-        mapEl.addEventListener('wheel', function (ev) {
-            ev.preventDefault();
-            var p = localPoint(ev);
-            applyScaleAt(m.scale * (ev.deltaY < 0 ? 1.12 : 0.89), p.x, p.y);
-        }, { passive: false });
-
-        mapEl.addEventListener('pointerdown', function (ev) {
-            if (ev.target.closest('[data-act="map-node"]')) return;
-            pointers[ev.pointerId] = localPoint(ev);
-            if (Object.keys(pointers).length === 1) drag = { x: ev.clientX, y: ev.clientY, tx: m.tx, ty: m.ty, moved: 0 };
-        });
-
-        mapEl.addEventListener('pointermove', function (ev) {
-            if (!pointers[ev.pointerId]) return;
-            pointers[ev.pointerId] = localPoint(ev);
-            var ids = Object.keys(pointers);
-            if (ids.length >= 2) {
-                var a = pointers[ids[0]], b = pointers[ids[1]];
-                var dist = Math.hypot(a.x - b.x, a.y - b.y);
-                if (m.pinch && m.pinch.dist) {
-                    var mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-                    applyScaleAt(m.scale * (dist / m.pinch.dist), mid.x, mid.y);
-                }
-                m.pinch = { dist: dist };
-                drag = null;
-                return;
-            }
-            if (drag) {
-                var dx = ev.clientX - drag.x;
-                var dy = ev.clientY - drag.y;
-                drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
-                m.tx = drag.tx + dx;
-                m.ty = drag.ty + dy;
-                applyMapTransform(false);
-            }
-        });
-
-        function endPointer(ev) {
-            delete pointers[ev.pointerId];
-            if (Object.keys(pointers).length < 2) m.pinch = null;
-            if (!Object.keys(pointers).length) drag = null;
-        }
-        mapEl.addEventListener('pointerup', endPointer);
-        mapEl.addEventListener('pointercancel', endPointer);
-        mapEl.addEventListener('pointerleave', endPointer);
-
-        mapCtx = { mapEl: mapEl, stage: stage };
-    }
-
-    function applyMapTransform(animate) {
-        var stage = shell.querySelector('#om-mapstage');
-        if (!stage) return;
-        var m = state.map;
-        stage.style.transition = animate ? 'transform 320ms cubic-bezier(.22,.61,.36,1)' : 'none';
-        stage.style.transform = 'translate(' + m.tx.toFixed(1) + 'px,' + m.ty.toFixed(1) + 'px) scale(' + m.scale.toFixed(3) + ')';
-    }
-
-    function centerMapOn(x, y, scale, animate) {
-        var mapEl = shell.querySelector('#om-map');
-        if (!mapEl) return;
-        var m = state.map;
-        if (scale) m.scale = scale;
-        m.tx = mapEl.clientWidth / 2 - x * m.scale;
-        m.ty = mapEl.clientHeight / 2 - y * m.scale;
-        applyMapTransform(animate !== false);
-    }
-
-    function fitMap() {
-        var nodes = mapNodes();
-        var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-        nodes.forEach(function (n) {
-            minX = Math.min(minX, n.x - 90); maxX = Math.max(maxX, n.x + 90);
-            minY = Math.min(minY, n.y - 40); maxY = Math.max(maxY, n.y + 40);
-        });
-        var mapEl = shell.querySelector('#om-map');
-        if (!mapEl) return;
-        var scale = clamp(Math.min(mapEl.clientWidth / (maxX - minX), mapEl.clientHeight / (maxY - minY)) * 0.94, 0.22, 1.4);
-        var m = state.map;
-        m.scale = scale;
-        m.tx = mapEl.clientWidth / 2 - ((minX + maxX) / 2) * scale;
-        m.ty = mapEl.clientHeight / 2 - ((minY + maxY) / 2) * scale;
-        applyMapTransform(true);
-    }
-
-    function tapMapNode(id) {
-        var node = nodeById(id);
-        if (!node) return;
-        if (node.kind === 'branch') {
-            var isOpen = !!state.map.open[id];
-            state.map.open = {};
-            if (!isOpen) state.map.open[id] = true;
-            save();
-            render();
-            if (!isOpen) {
-                var branchData = DATA.mindmap.branches.filter(function (b) { return b.id === id; })[0];
-                var ids = [id].concat(branchData.children.map(function (c) { return c.id; }));
-                var fan = mapNodes().filter(function (n) { return ids.indexOf(n.id) >= 0; });
-                var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-                fan.forEach(function (n) {
-                    minX = Math.min(minX, n.x - 78); maxX = Math.max(maxX, n.x + 78);
-                    minY = Math.min(minY, n.y - 44); maxY = Math.max(maxY, n.y + 44);
-                });
-                var mapBox = shell.querySelector('#om-map');
-                if (mapBox) {
-                    var fit = clamp(Math.min(mapBox.clientWidth / (maxX - minX), mapBox.clientHeight / (maxY - minY)) * 0.94, 0.3, 0.95);
-                    centerMapOn((minX + maxX) / 2, (minY + maxY) / 2, fit, true);
-                }
-            } else {
-                var self = mapNodes().filter(function (n) { return n.id === id; })[0];
-                if (self) centerMapOn(self.x, self.y, 0.82, true);
-            }
-            openNodeSheet(node);
-        } else {
-            openNodeSheet(node);
-        }
-    }
-
-    function openNodeSheet(node) {
-        var branch = node.kind === 'branch' ? DATA.mindmap.branches.filter(function (b) { return b.id === node.id; })[0] : null;
-        var chips = branch ? '<div class="om-nodechips">' + branch.children.map(function (c) {
-            return '<button type="button" class="om-chip" data-act="map-child" data-id="' + c.id + '">' + esc(c.label) + '</button>';
-        }).join('') + '</div>' : '';
-        openSheet(node.label, '' +
-            '<p class="om-sheettext">' + esc(node.text || '') + '</p>' +
-            chips +
-            '<button type="button" class="om-primary om-primary--wide" data-act="ai-explain" data-id="' + node.id + '">' + icon('spark', 'om-primary-ico') + 'اشرحها لي بمثال من المستشفى</button>' +
-            '<div id="om-aiout" class="om-aiout"></div>');
-    }
-
-    /* --------------------------------------------------------- progress view */
-
-    function viewProgress() {
-        var week = weekMinutes();
-        var max = Math.max.apply(null, week.map(function (d) { return d.minutes; }).concat([25]));
-        var bars = week.map(function (d) {
-            var h = Math.round((d.minutes / max) * 100);
-            return '<div class="om-bar' + (d.today ? ' is-today' : '') + '">' +
-                '<span class="om-bar-v">' + (d.minutes ? ar(d.minutes) : '') + '</span>' +
-                '<span class="om-bar-track"><span class="om-bar-fill" style="height:' + Math.max(d.minutes ? 6 : 2, h) + '%"></span></span>' +
-                '<span class="om-bar-l">' + d.label + '</span></div>';
-        }).join('');
-
-        var attempts = state.attempts.slice(-5).reverse();
-        var attemptsHTML = attempts.length ? '<ul class="om-log">' + attempts.map(function (a) {
-            return '<li class="om-logrow"><span class="om-logdot"></span><span class="om-logtitle">كويز · ' + ar(a.score) + '/' + ar(a.total) + '</span><span class="om-logmeta">' + dateText(a.at) + '</span></li>';
-        }).join('') + '</ul>' : '<p class="om-empty">لسه مفيش كويز. أول ما تحل واحد هتلاقي نتيجته هنا.</p>';
-
-        var weak = weakTopics();
-        var weakHTML = weak.length ? '<ul class="om-topics">' + weak.map(function (w) {
-            return '<li><span>' + esc(topicAr(w.topic)) + '</span><small>' + ar(w.count) + ' غلطة</small></li>';
-        }).join('') + '</ul>' : '<p class="om-empty">مفيش نقطة ضعيفة واضحة لسه. حل كويز الأول.</p>';
-
-        return '' +
-            '<header class="om-quizhead"><button type="button" class="om-iconbtn" data-act="nav" data-view="home" aria-label="ارجع للرئيسية">' + icon('back') + '</button><span class="om-quizcount">تقدمي</span><span></span></header>' +
-            '<section class="om-block">' +
-                '<div class="om-blockhead"><h2>دقايق المذاكرة</h2><span class="om-count">' + ar(minutesWeek()) + ' د / ٧ أيام</span></div>' +
-                '<div class="om-bars">' + bars + '</div>' +
-            '</section>' +
-            '<section class="om-stats om-stats--tight">' +
-                statChip('النهاردة', ar(minutesToday()) + ' د', 'تركيز') +
-                statChip('ستريك', ar(streakDays()) + ' يوم', 'متواصل') +
-                statChip('جلسات', ar(state.sessions.length), 'كل الوقت') +
-            '</section>' +
-            '<section class="om-block"><div class="om-blockhead"><h2>نتايج الكويز</h2></div>' + attemptsHTML + '</section>' +
-            '<section class="om-block"><div class="om-blockhead"><h2>أضعف نقط</h2></div>' + weakHTML +
-                (weak.length ? '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="nav" data-view="map">راجعها على الخريطة</button>' : '') +
-            '</section>' +
-            (storage.persistent ? '<p class="om-note">كل حاجة محفوظة على جهازك لوحده. مفيش حساب ولا سيرفر.</p>'
-                : '<p class="om-note om-note--warn">إنت في المعاينة، فالتقدم مش بيتحفظ. من اللينك المباشر كل حاجة بتتحفظ على جهازك.</p>');
-    }
-
-    /* --------------------------------------------------------- settings view */
-
-    function wallPreviewHTML() {
-        if (wall.mode === 'off') return '<p class="om-note">مفيش خلفية دلوقتي. الخلفية الافتراضية موجودة لو حبيت ترجّعها.</p>';
-        var custom = wall.mode === 'custom' && wall.src;
-        return '<div class="om-wallprev' + (custom ? '" style="background-image:url(' + wall.src + ')' : ' om-wallprev--default') + '">' +
-            '<span class="om-wallprev-tag">' + (custom ? 'صورتك' : 'خلفية أمنية') + '</span></div>';
-    }
-
-    function viewSettings() {
-        var ai = state.ai;
-        var status = ai.key ? (ai.status === 'ok' ? 'المفتاح شغال' : ai.status === 'bad' ? 'المفتاح مش مقبول' : 'المفتاح متسجل، لسه مجربناهوش') : 'مفيش مفتاح';
-        return '' +
-            '<header class="om-quizhead"><button type="button" class="om-iconbtn" data-act="nav" data-view="home" aria-label="ارجع للرئيسية">' + icon('back') + '</button><span class="om-quizcount">الإعدادات</span><span></span></header>' +
-            '<section class="om-block">' +
-                '<h2 class="om-h2">الخلفية</h2>' +
-                '<p class="om-p">خلفية أمنية صورة جوه التطبيق، وألوانه مأخوذة منها. تقدر تحط صورة من عندك، وبتفضل على جهازك ومش بتترفع لأي مكان.</p>' +
-                wallPreviewHTML() +
-                '<div class="om-rowbtns">' +
-                    '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="wall-pick">' + (wall.mode === 'custom' ? 'غيّر الصورة' : 'اختار صورة من جهازك') + '</button>' +
-                    (wall.mode === 'default' ? '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="wall-clear">شيل الخلفية</button>' : '') +
-                    (wall.mode !== 'default' ? '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="wall-default">رجّع خلفية أمنية</button>' : '') +
-                '</div>' +
-                '<input id="om-wallfile" class="om-hidden" type="file" accept="image/*">' +
-                '<p class="om-note">' + (storage.persistent ? 'اختيارك محفوظ على الجهاز ده لوحده.' : 'إنت في المعاينة، فالتغيير هيفضل دلوقتي بس ومش هيتحفظ.') + '</p>' +
-            '</section>' +
-            '<section class="om-block">' +
-                '<h2 class="om-h2">مفتاح Gemini</h2>' +
-                '<p class="om-p">أمنية بتستخدم مفتاحك إنت، ومش بيتبعت لأي حد غير جوجل. بيتحفظ على جهازك بس.</p>' +
-                '<div class="om-addrow">' +
-                    '<input id="om-keyinput" class="om-input om-input--mono" type="password" dir="ltr" placeholder="AIza..." autocomplete="off" value="' + esc(ai.key) + '">' +
-                    '<button type="button" class="om-addbtn" data-act="ai-key-save" aria-label="احفظ المفتاح">' + icon('check') + '</button>' +
-                '</div>' +
-                '<p class="om-status om-status--' + (ai.status || 'idle') + '">' + esc(status) + (ai.note ? ' · ' + esc(ai.note) : '') + '</p>' +
-                '<div class="om-rowbtns">' +
-                    '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="ai-key-test">جرب المفتاح</button>' +
-                    (ai.key ? '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="ai-key-clear">امسح المفتاح</button>' : '') +
-                '</div>' +
-            '</section>' +
-            '<section class="om-block">' +
-                '<h2 class="om-h2">إزاي تجيب مفتاح مجاني</h2>' +
-                '<ol class="om-steps">' +
-                    '<li>افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com/apikey</a> من المتصفح.</li>' +
-                    '<li>ادخل بحساب جوجل، ودوس Create API key.</li>' +
-                    '<li>انسخ المفتاح اللي هيظهر (بيبدأ بـ AIza) والصقه فوق.</li>' +
-                '</ol>' +
-                '<p class="om-note">الخطة المجانية كفاية للمذاكرة. لو خلصت الحصة، استنى شوية أو استخدم مفتاح تاني.</p>' +
-            '</section>' +
-            '<section class="om-block">' +
-                '<h2 class="om-h2">من غير مفتاح</h2>' +
-                '<p class="om-p">الكويز والبطاقات والخريطة والمؤقت والمهام شغالين عادي من غير أي مفتاح. المفتاح بيفتح بس: شرح أي نقطة بمثال من المستشفى، وتوليد أسئلة من صفحة، وصندوق السؤال الحر.</p>' +
-            '</section>' +
-            '<p class="om-note">' + (storage.persistent ? 'المفتاح محفوظ على الجهاز ده لوحده.' : 'إنت في المعاينة، فالمفتاح مش هيتحفظ بعد ما تقفل الصفحة.') + '</p>';
-    }
-
-    /* ------------------------------------------------------------------- AI */
-
-    var AI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
-
-    function noKeyNote() {
-        return '<div class="om-keynote">' +
-            '<p class="om-keynote-h">' + icon('spark', 'om-keynote-ico') + 'الحتة دي محتاجة مفتاح Gemini</p>' +
-            '<p>المفتاح مجاني من جوجل، وبيتحفظ على جهازك لوحده. من غير مفتاح كل حاجة تانية في أمنية شغالة عادي.</p>' +
-            '<button type="button" class="om-primary om-primary--wide" data-act="ai-open-settings">إزاي أجيب مفتاح؟</button>' +
-            '</div>';
-    }
-
-    function aiErrorText(err) {
-        if (!err) return 'حصلت مشكلة مش معروفة.';
-        if (err.code === 'nokey') return 'محتاج مفتاح الأول.';
-        if (err.status === 400) return 'المفتاح غلط أو الطلب مش مقبول. جرب تنسخه تاني.';
-        if (err.status === 403) return 'المفتاح ده مش مسموح له يستخدم الموديل. جرب تعمل مفتاح جديد.';
-        if (err.status === 429) return 'خلصت الحصة المجانية دلوقتي. استنى دقيقة وجرب تاني.';
-        if (err.status === 404) return 'الموديل مش متاح للمفتاح ده. جرب تحفظ المفتاح من الإعدادات تاني.';
-        return err.message || 'معرفتش أوصل لجوجل. اتأكد من النت وجرب تاني.';
-    }
-
-    function aiPickModel(key) {
-        return fetch(AI_BASE + '/models?key=' + encodeURIComponent(key)).then(function (res) {
-            if (!res.ok) {
-                var err = new Error('models ' + res.status);
-                err.status = res.status;
-                throw err;
-            }
-            return res.json();
-        }).then(function (data) {
-            var list = (data.models || []).filter(function (m) {
-                return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0;
-            });
-            var scored = list.map(function (m) {
-                var name = m.name.replace(/^models\//, '');
-                var score = 0;
-                if (/flash/i.test(name)) score += 4;
-                if (/2\.5|3\./.test(name)) score += 2;
-                if (/thinking|lite|exp|preview/i.test(name)) score -= 3;
-                return { name: name, score: score };
-            }).sort(function (a, b) { return b.score - a.score; });
-            return scored.length ? scored[0].name : null;
-        });
-    }
-
-    function aiAsk(parts, opts) {
-        opts = opts || {};
-        var key = state.ai.key;
-        if (!key) return Promise.reject({ code: 'nokey' });
-        var ready = state.ai.model ? Promise.resolve(state.ai.model) : aiPickModel(key).then(function (model) {
-            if (!model) {
-                var err = new Error('مفيش موديل متاح للمفتاح ده.');
-                err.status = 404;
-                throw err;
-            }
-            state.ai.model = model;
-            state.ai.status = 'ok';
-            save();
-            return model;
-        });
-        return ready.then(function (model) {
-            var body = {
-                contents: [{ role: 'user', parts: parts }],
-                generationConfig: { temperature: 0.65, maxOutputTokens: opts.max || 1600 }
-            };
-            if (opts.json) body.generationConfig.responseMimeType = 'application/json';
-            return fetch(AI_BASE + '/models/' + model + ':generateContent?key=' + encodeURIComponent(key), {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(body)
-            }).then(function (res) {
-                if (!res.ok) {
-                    var err = new Error('generate ' + res.status);
-                    err.status = res.status;
-                    state.ai.status = res.status === 400 || res.status === 403 ? 'bad' : state.ai.status;
-                    save();
-                    throw err;
-                }
-                return res.json();
-            });
-        }).then(function (data) {
-            var candidate = (data.candidates || [])[0] || {};
-            var parts = ((candidate.content || {}).parts || []).map(function (p) { return p.text || ''; });
-            var text = parts.join('\n').trim();
-            if (!text) {
-                var err = new Error('جوجل رجّع رد فاضي. جرب تصيغ السؤال بشكل تاني.');
-                throw err;
-            }
-            return text;
-        });
-    }
-
-    function aiWrite(container, html) {
-        if (!container) return;
-        container.innerHTML = html;
-    }
-
-    function aiLoading(container, label) {
-        aiWrite(container, '<p class="om-ailoading"><span class="om-spinner"></span>' + esc(label || 'بفكر…') + '</p>');
-    }
-
-    function aiTextHTML(text) {
-        return '<div class="om-aitext">' + esc(text).replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>').replace(/^/, '<p>') + '</p></div>';
-    }
-
-    function explainNode(id) {
-        var node = nodeById(id);
-        var out = sheetBody() && shell.querySelector('#om-aiout');
-        if (!state.ai.key) { aiWrite(out, noKeyNote()); return; }
-        aiLoading(out, 'بشرحلك النقطة دي…');
-        var prompt = 'إنت مدرّس تمريض مصري. اشرح النقطة دي لطالب سنة أولى تمريض: "' + node.label + '".\n' +
-            'المعنى اللي في الكتاب: ' + (node.text || '') + '\n' +
-            'اكتب ٤ لـ ٦ سطور بالمصري العامي، وبعدهم سطر واحد فيه مثال من شغل المستشفى (مريض، إجراء، رقم). ' +
-            'متضيفش معلومات مش في الكتاب، ولو النقطة ناقصة قول إنها محتاجة مراجعة من الملزمة. من غير مقدمات ولا نقاط كتير.';
-        aiAsk([{ text: prompt }]).then(function (text) {
-            aiWrite(out, aiTextHTML(text));
-        }).catch(function (err) {
-            aiWrite(out, '<p class="om-aierror">' + esc(aiErrorText(err)) + '</p>');
-        });
-    }
-
-    function openAskSheet() {
-        openSheet('اسأل أمنية', '' +
-            '<p class="om-sheettext">أي حاجة في الفصل، أو أي حاجة واقفة معاك في المذاكرة.</p>' +
-            '<div class="om-askrow">' +
-                '<textarea id="om-askinput" class="om-input om-input--area" rows="2" placeholder="مثال: إزاي أفرق بين conduction و convection؟"></textarea>' +
-                '<button type="button" class="om-addbtn" data-act="ai-ask-send" aria-label="ابعت السؤال">' + icon('send') + '</button>' +
-            '</div>' +
-            '<div class="om-aiout" id="om-aiout"></div>' +
-            (state.ai.key ? '' : noKeyNote()));
-    }
-
-    function sendAsk() {
-        var input = shell.querySelector('#om-askinput');
-        var out = shell.querySelector('#om-aiout');
-        if (!input) return;
-        var question = input.value.trim();
-        if (!question) { input.focus(); return; }
-        if (!state.ai.key) { aiWrite(out, noKeyNote()); return; }
-        aiLoading(out, 'بفكر في سؤالك…');
-        var prompt = 'إنت مساعد مذاكرة لطالب سنة أولى تمريض في مصر، والفصل اللي بيذاكره هو حرارة الجسم (Body Temperature).\n' +
-            'السؤال: ' + question + '\n' +
-            'جاوب بالمصري، مختصر ومباشر، وبمثال من المستشفى لو ينفع. لو السؤال مالوش علاقة بالتمريض، رجّعه بلطف للفصل.';
-        aiAsk([{ text: prompt }]).then(function (text) {
-            aiWrite(out, aiTextHTML(text));
-        }).catch(function (err) {
-            aiWrite(out, '<p class="om-aierror">' + esc(aiErrorText(err)) + '</p>');
-        });
-    }
-
-    function openGenerateSheet() {
-        openSheet('أسئلة من صفحة', '' +
-            '<p class="om-sheettext">صوّر صفحة من الملزمة، أو الصق النص، وأمنية تعمل منه أسئلة على نفس الطريقة.</p>' +
-            '<input id="om-photo" type="file" accept="image/*" capture="environment" class="om-hidden">' +
-            '<button type="button" class="om-tile om-tile--wide" data-act="ai-gen-photo">' + icon('camera', 'om-tile-ico') +
-                '<span class="om-tile-t">صوّر الصفحة</span><span class="om-tile-s">بتفتح كاميرا الموبايل</span></button>' +
-            '<div class="om-askrow">' +
-                '<textarea id="om-geninput" class="om-input om-input--area" rows="4" placeholder="أو الصق نص الصفحة هنا…"></textarea>' +
-            '</div>' +
-            '<button type="button" class="om-primary om-primary--wide" data-act="ai-gen-text">' + icon('spark', 'om-primary-ico') + 'اعمل الأسئلة</button>' +
-            '<div class="om-aiout" id="om-aiout"></div>' +
-            (state.ai.key ? '' : noKeyNote()));
-    }
-
-    var GEN_PROMPT = 'اقرأ النص أو الصورة دي من ملزمة تمريض (فصل حرارة الجسم) وطلع منها ٥ أسئلة اختيار من متعدد.\n' +
-        'الشروط: الأسئلة بالإنجليزي زي أسئلة الكتاب، كل سؤال ٤ اختيارات وواحد بس صح، ومفيش سؤال إجابته مش موجودة في النص.\n' +
-        'رجّع JSON فقط بالشكل ده: [{"prompt":"...","options":["...","...","...","..."],"correct":0,"whyAr":"شرح بالمصري"}]';
-
-    function parseGenerated(text) {
-        var start = text.indexOf('[');
-        var end = text.lastIndexOf(']');
-        if (start < 0 || end <= start) return null;
-        var slice = text.slice(start, end + 1);
-        var items;
-        try { items = JSON.parse(slice); } catch (err) { return null; }
-        if (!Array.isArray(items)) return null;
-        return items.filter(function (item) {
-            return item && typeof item.prompt === 'string' && Array.isArray(item.options) && item.options.length >= 2 &&
-                typeof item.correct === 'number' && item.correct >= 0 && item.correct < item.options.length;
-        }).slice(0, 8);
-    }
-
-    function generateFrom(parts, out) {
-        aiLoading(out, 'بقرأ وأعمل الأسئلة…');
-        aiAsk(parts, { json: true, max: 2200 }).then(function (text) {
-            var items = parseGenerated(text);
-            if (!items || !items.length) {
-                aiWrite(out, '<p class="om-aierror">مقدرتش أطلع أسئلة من اللي اتبعت. جرب صورة أوضح أو نص أطول.</p>');
-                return;
-            }
-            state.generated = { items: items, answers: {} };
-            renderGenerated(out);
-        }).catch(function (err) {
-            aiWrite(out, '<p class="om-aierror">' + esc(aiErrorText(err)) + '</p>');
-        });
-    }
-
-    function renderGenerated(out) {
-        var gen = state.generated;
-        if (!gen) return;
-        var html = '<p class="om-genh">' + ar(gen.items.length) + ' أسئلة من الصفحة دي</p>' + gen.items.map(function (item, qi) {
-            var answered = gen.answers[qi];
-            var options = item.options.map(function (opt, oi) {
-                var cls = 'om-opt om-opt--sm';
-                if (answered != null) {
-                    cls += ' is-locked';
-                    if (oi === item.correct) cls += ' is-right';
-                    else if (oi === answered) cls += ' is-wrong';
-                }
-                return '<button type="button" class="' + cls + '" data-act="gen-answer" data-q="' + qi + '" data-i="' + oi + '">' +
-                    '<span class="om-opt-key">' + 'ABCD'[oi] + '</span><span class="om-opt-text">' + esc(opt) + '</span></button>';
-            }).join('');
-            return '<div class="om-genq"><p class="om-genq-p" dir="ltr">' + ar(qi + 1) + '. ' + esc(item.prompt) + '</p>' +
-                '<div class="om-options" dir="ltr">' + options + '</div>' +
-                (answered != null && item.whyAr ? '<p class="om-genwhy">' + esc(item.whyAr) + '</p>' : '') + '</div>';
-        }).join('');
-        aiWrite(out, html);
-    }
-
-    function shrinkImage(file) {
-        return new Promise(function (resolve, reject) {
-            var reader = new FileReader();
-            reader.onerror = function () { reject(new Error('مقدرتش أقرا الصورة.')); };
-            reader.onload = function () {
-                var img = new Image();
-                img.onerror = function () { reject(new Error('الصورة مش واضحة.')); };
-                img.onload = function () {
-                    var max = 1280;
-                    var scale = Math.min(1, max / Math.max(img.width, img.height));
-                    var canvas = document.createElement('canvas');
-                    canvas.width = Math.round(img.width * scale);
-                    canvas.height = Math.round(img.height * scale);
-                    var ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-                    resolve({ data: dataUrl.split(',')[1], mime: 'image/jpeg' });
-                };
-                img.src = reader.result;
-            };
-            reader.readAsDataURL(file);
-        });
-    }
-
-    /* --------------------------------------------------------------- actions */
-
-    function onAction(act, el) {
-        var id = el.dataset.id;
-        var view = el.dataset.view;
-        switch (act) {
-            case 'nav':
-            case 'go':
-                if (view === 'map') { state.map.ready = false; }
-                go(view);
-                break;
-            case 'sheet-close':
-                closeSheet();
-                break;
-            case 'timer-start':
-                if (state.view !== 'timer') { go('timer'); }
-                startTimer();
-                break;
-            case 'timer-toggle':
-                if (state.timer.running) pauseTimer(); else startTimer();
-                break;
-            case 'timer-reset':
-                resetTimer();
-                break;
-            case 'timer-skip':
-                finishInterval(true);
-                break;
-            case 'timer-preset':
-                setPreset(+el.dataset.focus, +el.dataset.break);
-                break;
-            case 'timer-custom':
-                openSheet('مدة مخصصة', '' +
-                    '<p class="om-sheettext">حدد مدة التركيز ومدة البريك.</p>' +
-                    '<label class="om-field"><span>تركيز (دقايق)</span><input id="om-cfocus" class="om-input" type="number" inputmode="numeric" min="5" max="120" value="' + state.timer.focusLen + '"></label>' +
-                    '<label class="om-field"><span>بريك (دقايق)</span><input id="om-cbreak" class="om-input" type="number" inputmode="numeric" min="1" max="60" value="' + state.timer.breakLen + '"></label>' +
-                    '<button type="button" class="om-primary om-primary--wide" data-act="timer-custom-save">تمام</button>');
-                break;
-            case 'timer-custom-save':
-                var f = parseInt((shell.querySelector('#om-cfocus') || {}).value, 10);
-                var b = parseInt((shell.querySelector('#om-cbreak') || {}).value, 10);
-                closeSheet();
-                setPreset(clamp(isNaN(f) ? 25 : f, 5, 120), clamp(isNaN(b) ? 5 : b, 1, 60));
-                break;
-            case 'task-add':
-                var input = shell.querySelector('#om-taskinput');
-                if (input) { addTask(input.value); input.value = ''; }
-                break;
-            case 'task-quick':
-                addTask(el.dataset.title);
-                break;
-            case 'task-toggle':
-                state.tasks.forEach(function (t) { if (t.id === id) t.done = !t.done; });
-                save(); render();
-                break;
-            case 'task-assign':
-                state.timer.taskId = state.timer.taskId === id ? null : id;
-                save(); render();
-                toast(state.timer.taskId ? 'المهمة دي بقت مهمة الجلسة الجاية.' : 'شيلناها من الجلسة الجاية.');
-                break;
-            case 'task-up':
-                moveTask(id, -1);
-                break;
-            case 'task-down':
-                moveTask(id, 1);
-                break;
-            case 'task-del':
-                state.tasks = state.tasks.filter(function (t) { return t.id !== id; });
-                if (state.timer.taskId === id) state.timer.taskId = null;
-                save(); render();
-                break;
-            case 'quiz-start':
-                startQuiz();
-                break;
-            case 'quiz-answer':
-                answerQuiz(+el.dataset.i);
-                break;
-            case 'quiz-next':
-                nextQuiz();
-                break;
-            case 'cards-open':
-                state.cards.flipped = false;
-                go('cards');
-                break;
-            case 'cards-flip':
-                state.cards.flipped = !state.cards.flipped;
-                save(); render();
-                break;
-            case 'cards-next':
-                state.cards.index = (state.cards.index + 1) % DATA.questions.length;
-                state.cards.flipped = false;
-                save(); render();
-                break;
-            case 'cards-prev':
-                state.cards.index = (state.cards.index - 1 + DATA.questions.length) % DATA.questions.length;
-                state.cards.flipped = false;
-                save(); render();
-                break;
-            case 'map-node':
-                tapMapNode(id);
-                break;
-            case 'map-child':
-                var child = nodeById(id);
-                if (child) {
-                    closeSheet();
-                    setTimeout(function () { openNodeSheet(child); }, 200);
-                }
-                break;
-            case 'map-fit':
-                fitMap();
-                break;
-            case 'ai-explain':
-                explainNode(id);
-                break;
-            case 'ai-ask':
-                openAskSheet();
-                break;
-            case 'ai-ask-send':
-                sendAsk();
-                break;
-            case 'ai-open-settings':
-                closeSheet();
-                go('settings');
-                break;
-            case 'ai-gen':
-                openGenerateSheet();
-                break;
-            case 'ai-gen-photo':
-                var photo = shell.querySelector('#om-photo');
-                if (photo) photo.click();
-                break;
-            case 'ai-gen-text':
-                var ta = shell.querySelector('#om-geninput');
-                var out = shell.querySelector('#om-aiout');
-                if (!state.ai.key) { aiWrite(out, noKeyNote()); return; }
-                var text = ta ? ta.value.trim() : '';
-                if (text.length < 40) { aiWrite(out, '<p class="om-aierror">الصق نص أطول شوية (٤٠ حرف على الأقل) أو صوّر الصفحة.</p>'); return; }
-                generateFrom([{ text: GEN_PROMPT + '\n\nالنص:\n' + text }], out);
-                break;
-            case 'gen-answer':
-                if (!state.generated) return;
-                var qi = +el.dataset.q;
-                if (state.generated.answers[qi] != null) return;
-                state.generated.answers[qi] = +el.dataset.i;
-                renderGenerated(shell.querySelector('#om-aiout'));
-                break;
-            case 'wall-pick':
-                var wallInput = shell.querySelector('#om-wallfile');
-                if (wallInput) wallInput.click();
-                break;
-            case 'wall-clear':
-                clearWall();
-                break;
-            case 'wall-default':
-                useDefaultWall();
-                break;
-            case 'ai-key-save':
-                var keyInput = shell.querySelector('#om-keyinput');
-                var value = keyInput ? keyInput.value.trim() : '';
-                state.ai.key = value;
-                state.ai.model = '';
-                state.ai.status = value ? 'idle' : '';
-                state.ai.note = '';
-                save();
-                if (value) testKey(true); else render();
-                break;
-            case 'ai-key-test':
-                testKey(false);
-                break;
-            case 'ai-key-clear':
-                state.ai = { key: '', model: '', status: '', note: '' };
-                save(); render();
-                toast('مسحنا المفتاح من الجهاز.');
-                break;
-        }
-    }
-
-    function testKey(silent) {
-        if (!state.ai.key) { toast('مفيش مفتاح لسه.'); return; }
-        state.ai.status = 'idle';
-        state.ai.note = 'بنجرب…';
-        render();
-        aiPickModel(state.ai.key).then(function (model) {
-            if (!model) throw new Error('مفيش موديل');
-            state.ai.model = model;
-            state.ai.status = 'ok';
-            state.ai.note = 'الموديل: ' + model;
-            save(); render();
-            if (!silent) toast('المفتاح شغال.');
-        }).catch(function (err) {
-            state.ai.status = 'bad';
-            state.ai.note = aiErrorText(err);
-            save(); render();
-        });
-    }
-
-    /* ------------------------------------------------------------------ boot */
-
-    function createApp(rootEl, opts) {
-        opts = opts || {};
-        root = rootEl;
-        if (!root) return null;
-        root.classList.add('om-app');
-        root.setAttribute('dir', 'rtl');
-        if (opts.height) {
-            root.classList.add('om-app--fixed');
-            root.style.height = opts.height;
-        }
-        root.innerHTML = shellHTML();
-        shell = root;
-
-        restore();
-        loadWall();
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        var data = cv.toDataURL('image/jpeg', 0.82);
+        S.state.ui.wall = 'custom';
+        S.state.ui.wallSrc = data;
+        S.save();
         applyWall();
-        ensureWallTone();
+        render(true);
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
 
-        if (state.timer.running && state.timer.endsAt && Date.now() >= state.timer.endsAt) {
-            finishInterval(true);
+  /* ---------------- actions ---------------- */
+  function act(name, v, el) {
+    var w = S.state.wizard;
+
+    switch (name) {
+      case 'back': navBack(); return;
+      case 'go': go(v); return;
+      case 'new-plan':
+        S.state.wizard = S.defaults().wizard;
+        S.save();
+        go('wizard');
+        return;
+      case 'plan-edit':
+        if (S.state.plan) {
+          var p = S.state.plan;
+          S.state.wizard = {
+            step: 1, title: p.title, book: p.book, from: p.from, to: p.to,
+            unlearned: false, pace: p.pace, hours: w.hours, start: p.start,
+            len: p.len, style: p.style, brk: p.gap || 10, format: p.format, finalReview: p.finalReview
+          };
+          S.save();
         }
-
-        root.addEventListener('click', function (ev) {
-            var target = ev.target.closest('[data-act]');
-            if (!target || !root.contains(target)) return;
-            if (target.disabled) return;
-            ev.preventDefault();
-            onAction(target.dataset.act, target);
+        go('wizard');
+        return;
+      case 'plan-delete':
+        S.state.plan = null;
+        S.state.timer = null;
+        S.save();
+        go('home');
+        return;
+      case 'pick-book':
+        U.nav.sheet = { type: 'book' };
+        render(true);
+        return;
+      case 'set-book':
+        w.book = v;
+        S.save();
+        U.nav.sheet = null;
+        render(true);
+        return;
+      case 'sheet-close':
+        U.nav.sheet = null;
+        render(true);
+        return;
+      case 'sheet-stop': return;
+      case 'toggle:unlearned':
+        w.unlearned = !w.unlearned;
+        S.save(); render(true); return;
+      case 'toggle:finalReview':
+        w.finalReview = !w.finalReview;
+        S.save(); render(true); return;
+      case 'set-pace': w.pace = +v; S.save(); render(true); return;
+      case 'set-len': w.len = +v; S.save(); render(true); return;
+      case 'set-brk': w.brk = +v; S.save(); render(true); return;
+      case 'set-style': w.style = v; S.save(); render(true); return;
+      case 'set-format': w.format = v; S.save(); render(true); return;
+      case 'hours-inc': w.hours = Math.min(8, w.hours + 1); S.save(); render(true); return;
+      case 'hours-dec': w.hours = Math.max(1, w.hours - 1); S.save(); render(true); return;
+      case 'wiz-next':
+        if (w.step === 1 && !String(w.title || '').trim()) { w.title = 'خطة ' + S.book(w.book).title; }
+        if (w.step === 2 && !S.selectedPages(w).length) { w.unlearned = false; }
+        w.step = Math.min(5, w.step + 1);
+        S.save(); render(); return;
+      case 'wiz-back':
+        w.step = Math.max(1, w.step - 1);
+        S.save(); render(); return;
+      case 'gen-plan':
+        var plan = S.buildPlan(w);
+        if (!plan) return;
+        S.state.plan = plan;
+        S.state.timer = null;
+        S.save();
+        history = [];
+        go('plan');
+        return;
+      case 'start-session':
+        startSession(+v);
+        return;
+      case 'timer-pause':
+        var t = S.state.timer;
+        if (!t) return;
+        if (t.paused) {
+          t.endAt = Date.now() + t.remain;
+          t.paused = false;
+        } else {
+          t.remain = Math.max(0, t.endAt - Date.now());
+          t.paused = true;
+        }
+        S.save(); render(); return;
+      case 'timer-done':
+        var s1 = sessionByIndex(S.state.timer ? S.state.timer.sidx : 0);
+        finishSession(s1);
+        if (s1 && s1.gap && nextAfter(s1.i)) { startBreak(s1); return; }
+        go('plan');
+        return;
+      case 'timer-skip':
+        S.state.timer = null;
+        S.save();
+        go('plan');
+        return;
+      case 'timer-next':
+        var cur = S.state.timer ? sessionByIndex(S.state.timer.sidx) : null;
+        S.state.timer = null;
+        S.save();
+        var nx = cur ? nextAfter(cur.i) : null;
+        if (nx) startSession(nx.i); else go('plan');
+        return;
+      case 'ai-tab': U.aiTab(v); render(); return;
+      case 'ai-sugg':
+        aiAsk(v, S.relevantPages(v, 4), v);
+        return;
+      case 'pick-page':
+        U.nav.sheet = { type: 'page', data: { sel: U.aiPage() } };
+        render(true); return;
+      case 'set-page':
+        U.aiPage(+v);
+        U.nav.sheet = null;
+        render(true); return;
+      case 'ai-explain-page':
+        explainPage(+v); return;
+      case 'ai-summary':
+        summarize(); return;
+      case 'ai-send':
+        var box = app.querySelector('#om-ai-input');
+        var text = box ? box.value.trim() : '';
+        if (!text) return;
+        box.value = '';
+        aiAsk(text, S.relevantPages(text, 4), text);
+        return;
+      case 'weak-tab': U.weakTab(v); render(true); return;
+      case 'quiz-all':
+        U.startQuiz({ mode: 'all' });
+        render(); return;
+      case 'quiz-page':
+        U.startQuiz({ mode: 'page', page: +v });
+        render(); return;
+      case 'learn-page':
+        if (S.isLearned(+v)) S.unlearn(+v); else S.markLearned(+v);
+        S.save(); render(true); return;
+      case 'page-mistakes':
+        U.nav.sheet = { type: 'mistakes', data: { n: +v } };
+        render(true); return;
+      case 'quiz-opt':
+        var q = U.quizState();
+        if (!q || q.checked) return;
+        q.chosen = +v;
+        render(true); return;
+      case 'quiz-check':
+        var q2 = U.quizState();
+        if (!q2 || q2.chosen == null) return;
+        q2.checked = true;
+        var cur2 = q2.list[q2.i];
+        var ok = q2.chosen === cur2.correct;
+        if (ok) q2.right++; else q2.wrong++;
+        S.markPage(cur2.page, ok);
+        S.state.answers[cur2.id] = q2.chosen;
+        S.save();
+        render(true); return;
+      case 'quiz-next':
+        var q3 = U.quizState();
+        if (!q3) return;
+        if (q3.i + 1 >= q3.list.length) {
+          q3.done = true;
+          S.state.scores = (S.state.scores || []).concat([Math.round((q3.right / Math.max(1, q3.right + q3.wrong)) * 100)]);
+          S.save();
+        } else {
+          q3.i++;
+          q3.chosen = null;
+          q3.checked = false;
+        }
+        render(); return;
+      case 'quiz-exit':
+        U.setQuiz(null);
+        go('weak'); return;
+      case 'quiz-again':
+        U.startQuiz({ mode: 'all' });
+        render(); return;
+      case 'quiz-review':
+        U.setQuiz(null);
+        go('weak'); return;
+      case 'map-node':
+        U.nav.sheet = { type: 'node', data: { id: v } };
+        render(true); return;
+      case 'node-child':
+        var page = 1;
+        OM.map.branches.forEach(function (b) {
+          b.children.forEach(function (c) { if (c.id === v) page = c.page; });
         });
-
-        root.addEventListener('keydown', function (ev) {
-            if (ev.key !== 'Enter') return;
-            if (ev.target.id === 'om-taskinput') {
-                ev.preventDefault();
-                addTask(ev.target.value);
-                ev.target.value = '';
-            } else if (ev.target.id === 'om-askinput' && (ev.ctrlKey || ev.metaKey)) {
-                ev.preventDefault();
-                sendAsk();
-            } else if (ev.target.id === 'om-keyinput') {
-                ev.preventDefault();
-                onAction('ai-key-save', ev.target);
-            }
-        });
-
-        root.addEventListener('change', function (ev) {
-            if (ev.target.id === 'om-wallfile') {
-                var picked = ev.target.files && ev.target.files[0];
-                ev.target.value = '';
-                if (picked) setWallFromFile(picked);
-                return;
-            }
-            if (ev.target.id === 'om-photo' && ev.target.files && ev.target.files[0]) {
-                var out = shell.querySelector('#om-aiout');
-                aiLoading(out, 'ببص على الصورة…');
-                shrinkImage(ev.target.files[0]).then(function (img) {
-                    generateFrom([
-                        { text: GEN_PROMPT },
-                        { inlineData: { mimeType: img.mime, data: img.data } }
-                    ], out);
-                }).catch(function (err) {
-                    aiWrite(out, '<p class="om-aierror">' + esc(err.message || 'الصورة مش واضحة.') + '</p>');
-                });
-            }
-        });
-
-        render();
-        setInterval(tick, 500);
-        return {
-            destroy: function () { root.innerHTML = ''; }
-        };
+        U.nav.sheet = { type: 'readpage', data: { n: page } };
+        render(true); return;
+      case 'save-key':
+        var inp = app.querySelector('[data-bind="aikey"]');
+        S.state.ai.key = inp ? inp.value.trim() : S.state.ai.key;
+        S.save();
+        render(true); return;
+      case 'clear-key':
+        S.state.ai.key = '';
+        S.save(); render(true); return;
+      case 'wall-default':
+        S.state.ui.wall = 'default';
+        S.save(); applyWall(); render(true); return;
+      case 'wall-off':
+        S.state.ui.wall = 'off';
+        S.save(); applyWall(); render(true); return;
+      case 'wall-pick':
+        var f = app.querySelector('#om-wallfile');
+        if (f) f.click();
+        return;
+      case 'reset-quiz':
+        S.resetQuiz();
+        render(true); return;
+      default:
+        return;
     }
+  }
 
-    window.Omnia = { createApp: createApp, go: go, render: render, save: save, tapMapNode: tapMapNode, state: state, data: DATA };
+  /* ---------------- binding ---------------- */
+  function onClick(e) {
+    var t = e.target;
+    while (t && t !== app && !(t.getAttribute && t.getAttribute('data-a'))) t = t.parentNode;
+    if (!t || t === app) return;
+    var name = t.getAttribute('data-a');
+    var v = t.getAttribute('data-v');
+    if (name === 'sheet-close' && e.target !== t) return;
+    act(name, v, t);
+  }
 
-    if (!window.__OMNIA_NO_AUTO) {
-        var boot = function () {
-            var el = document.getElementById('omnia-root');
-            if (el) createApp(el);
-        };
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-        else boot();
+  function onInput(e) {
+    var el = e.target;
+    if (!el || !el.getAttribute) return;
+    var bind = el.getAttribute('data-bind');
+    if (!bind) return;
+    var w = S.state.wizard;
+    if (bind === 'title') { w.title = el.value; }
+    else if (bind === 'from') { w.from = Math.max(1, Math.min(24, parseInt(el.value, 10) || 1)); if (w.to < w.from) w.to = w.from; }
+    else if (bind === 'to') { w.to = Math.max(1, Math.min(24, parseInt(el.value, 10) || 1)); if (w.from > w.to) w.from = w.to; }
+    else if (bind === 'start') { w.start = el.value || '18:00'; }
+    else if (bind === 'aikey') { S.state.ai.key = el.value.trim(); }
+    S.save();
+    if (bind === 'title') {
+      var btn = app.querySelector('[data-a="wiz-next"]');
+      if (btn) btn.disabled = !el.value.trim();
     }
+  }
+
+  function onChange(e) {
+    var el = e.target;
+    if (!el || !el.getAttribute) return;
+    var bind = el.getAttribute('data-bind');
+    if (bind === 'from' || bind === 'to') {
+      onInput(e);
+      var sc = app.querySelector('.om-scroll');
+      var pos = sc ? sc.scrollTop : 0;
+      render(true);
+      var ns = app.querySelector('.om-scroll');
+      if (ns) ns.scrollTop = pos;
+      return;
+    }
+    if (el.id === 'om-wallfile') {
+      readWallFile(el.files && el.files[0]);
+      return;
+    }
+    onInput(e);
+  }
+
+  function onKey(e) {
+    if (e.target && e.target.id === 'om-ai-input' && e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      act('ai-send');
+    }
+  }
+
+  /* ---------------- boot ---------------- */
+  function createApp(el, opts) {
+    opts = opts || {};
+    if (opts.assets) window.__OMNIA_ASSETS = opts.assets;
+    rootEl = el;
+    S.load();
+    el.innerHTML = '<div class="om-app" id="om-app" dir="rtl"></div>';
+    app = el.querySelector('.om-app');
+    applyWall();
+    U.nav.page = 'home';
+    render();
+    app.addEventListener('click', onClick);
+    app.addEventListener('input', onInput);
+    app.addEventListener('change', onChange);
+    app.addEventListener('keydown', onKey);
+    if (!ticker) ticker = setInterval(tick, 500);
+    return { render: function () { render(); }, go: go };
+  }
+
+  window.Omnia = { createApp: createApp, render: function () { render(); }, go: go, act: function (n, v) { act(n, v); } };
+  Object.defineProperty(window.Omnia, 'state', { get: function () { return S.state; } });
+
+  function auto() {
+    if (window.__OMNIA_NO_AUTO) return;
+    var el = document.getElementById('omnia-root');
+    if (el) createApp(el, { assets: './assets/' });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto);
+  else auto();
 })();
