@@ -248,6 +248,7 @@
 .om-note--warn { color: #8A5A22; background: #FBF1E1; border-radius: 12px; padding: 10px 12px; }
 .om-empty { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
 
+.om-chipshint { margin: 12px 2px 2px; font-size: 12.5px; color: var(--muted); }
 .om-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .om-chip {
     display: inline-flex; align-items: center; gap: 6px;

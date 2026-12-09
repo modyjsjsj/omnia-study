@@ -813,6 +813,7 @@
         var tasksHTML = open.length
             ? open.slice(0, 4).map(function (t) { return taskRow(t, 'home'); }).join('')
             : '<p class="om-empty">مفيش مهام لسه. اكتب أول حاجة عايز تخلصها النهاردة، وأمنية تعدّ معاك.</p>' +
+              '<p class="om-chipshint">أو دوس على واحدة من الفصل، وهتتضاف كمهمة:</p>' +
               '<div class="om-chips">' +
               ['أراجع أماكن القياس', 'أحل كويز الحرارة', 'بطاقات ١٠ دقايق'].map(function (t) {
                   return '<button type="button" class="om-chip" data-act="task-quick" data-title="' + esc(t) + '">' + icon('plus', 'om-chipico') + esc(t) + '</button>';
