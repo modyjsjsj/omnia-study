@@ -1,5 +1,5 @@
 /* أمنية — offline shell */
-var CACHE = 'omnia-v2-2';
+var CACHE = 'omnia-v2-3';
 var FILES = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ var FILES = [
   './assets/icon.svg',
   './assets/icon-192.png',
   './assets/fonts/cairo-arabic.woff2',
+  './assets/wall-default.webp',
+  './assets/wall-default.jpg',
   './manifest.webmanifest'
 ];
 

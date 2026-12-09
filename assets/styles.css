@@ -18,6 +18,7 @@
     --line-2: #F0E9DC;
     --accent: #0E6B5A;
     --accent-2: #0B5648;
+    --accent-3: #17705F;
     --accent-soft: #E4EFEA;
     --accent-ink: #0B4F42;
     --danger: #B0442E;
@@ -127,7 +128,7 @@
 .om-hello-h { font-size: 26px; font-weight: 700; line-height: 1.4; margin-top: 2px; letter-spacing: 0; }
 
 .om-focus {
-    background: linear-gradient(168deg, #12594C 0%, #0E6B5A 52%, #17705F 100%);
+    background: linear-gradient(168deg, var(--accent-2) 0%, var(--accent) 52%, var(--accent-3) 100%);
     color: #F3EFE5;
     border-radius: 26px;
     padding: 20px;
@@ -614,7 +615,7 @@
 .om-node:active { transform: translate(-50%, -50%) scale(.97); }
 .om-node--root {
     width: 176px;
-    background: linear-gradient(160deg, #12594C, #0E6B5A);
+    background: linear-gradient(160deg, var(--accent-2), var(--accent));
     border-color: transparent;
     color: #F7F2E7;
     padding: 16px 14px;
@@ -890,3 +891,74 @@
     .om-tiles { grid-template-columns: 1fr; }
     .om-navitem { font-size: 9.5px; }
 }
+
+/* ---------------------------------------------------------------- wallpaper */
+
+/* The bundled photo is the default background. Its palette comes from the photo itself:
+   the warm sand mass gives the accent (#64452B, 6.7:1 against cream), the soft tint stays warm. */
+.om-app--wall {
+    --accent: #64452B;
+    --accent-2: #543921;
+    --accent-3: #7A5738;
+    --accent-ink: #4E341D;
+    --accent-soft: #F2EAE4;
+    --ink-2: #3A332C;
+    --muted: #564C43;
+    --line: rgba(233, 223, 207, .8);
+    --line-2: rgba(240, 233, 220, .72);
+    --paper: rgba(255, 253, 248, .95);
+    background-size: cover;
+    background-position: center 28%;
+    background-repeat: no-repeat;
+}
+.om-app--wall-default {
+    background-image: url('./wall-default.jpg');
+    background-image: image-set(url('./wall-default.webp') type('image/webp'), url('./wall-default.jpg') type('image/jpeg'));
+}
+.om-app--wall-custom { background-image: var(--wall); }
+
+/* One soft cream wash over the photo: enough that every label clears 4.5:1 on the
+   darkest shutters and the brightest sky, thin enough that the photo still reads. */
+.om-app--wall::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+        rgba(246, 241, 231, .84) 0%,
+        rgba(246, 241, 231, .80) 38%,
+        rgba(246, 241, 231, .82) 68%,
+        rgba(246, 241, 231, .88) 100%);
+    backdrop-filter: blur(2.5px) saturate(1.08);
+    -webkit-backdrop-filter: blur(2.5px) saturate(1.08);
+}
+.om-app--wall .om-scroll,
+.om-app--wall .om-nav { position: relative; z-index: 1; }
+.om-app--wall .om-map {
+    background: radial-gradient(circle at 50% 45%, rgba(255, 253, 248, .93) 0%, rgba(248, 243, 233, .90) 55%, rgba(241, 233, 218, .88) 100%);
+}
+
+.om-wallprev {
+    position: relative;
+    height: 136px;
+    border-radius: 18px;
+    background-size: cover;
+    background-position: center 30%;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+.om-wallprev--default { background-image: url('./wall-default.jpg'); background-image: image-set(url('./wall-default.webp') type('image/webp'), url('./wall-default.jpg') type('image/jpeg')); }
+.om-wallprev-tag {
+    position: absolute;
+    inset-inline-start: 10px;
+    bottom: 10px;
+    background: rgba(255, 253, 248, .94);
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.om-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

@@ -560,6 +560,209 @@
         pending: null
     };
 
+    /* ------------------------------------------------------------- wallpaper */
+
+    var WALL_KEY = 'omnia.v2.wall';
+    var wall = { on: false, src: '', tone: null };
+
+    function loadWall() {
+        var saved = storage.get(WALL_KEY, null);
+        if (!saved || !saved.mode || saved.mode === 'default') wall = { mode: 'default', src: '', tone: null };
+        else if (saved.mode === 'custom' && saved.src) wall = { mode: 'custom', src: saved.src, tone: saved.tone || null };
+        else wall = { mode: 'off', src: '', tone: null };
+        return wall;
+    }
+
+    function saveWall() {
+        var payload = { mode: wall.mode };
+        if (wall.mode === 'custom') { payload.src = wall.src; payload.tone = wall.tone; }
+        try {
+            window.localStorage.setItem(WALL_KEY, JSON.stringify(payload));
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function applyWall() {
+        if (!root) return;
+        root.classList.remove('om-app--wall', 'om-app--wall-default', 'om-app--wall-custom');
+        root.style.removeProperty('--wall');
+        ['--accent', '--accent-2', '--accent-3', '--accent-soft', '--accent-ink'].forEach(function (k) { root.style.removeProperty(k); });
+        if (wall.mode === 'default') {
+            root.classList.add('om-app--wall', 'om-app--wall-default');
+        } else if (wall.mode === 'custom' && wall.src) {
+            root.classList.add('om-app--wall', 'om-app--wall-custom');
+            root.style.setProperty('--wall', 'url(' + wall.src + ')');
+            if (wall.tone) {
+                root.style.setProperty('--accent', wall.tone.accent);
+                root.style.setProperty('--accent-2', wall.tone.accent2);
+                root.style.setProperty('--accent-soft', wall.tone.accentSoft);
+                root.style.setProperty('--accent-3', wall.tone.accent3);
+                root.style.setProperty('--accent-ink', wall.tone.accentInk);
+            }
+        }
+    }
+
+    function hslToRgb(h, s, l) {
+        var S = s / 100, L = l / 100;
+        var c = (1 - Math.abs(2 * L - 1)) * S;
+        var hp = ((h % 360) + 360) % 360 / 60;
+        var x = c * (1 - Math.abs(hp % 2 - 1));
+        var m = L - c / 2;
+        var r = 0, g = 0, b = 0;
+        if (hp < 1) { r = c; g = x; }
+        else if (hp < 2) { r = x; g = c; }
+        else if (hp < 3) { g = c; b = x; }
+        else if (hp < 4) { g = x; b = c; }
+        else if (hp < 5) { r = x; b = c; }
+        else { r = c; b = x; }
+        return [r + m, g + m, b + m];
+    }
+
+    function relLum(rgb) {
+        var ch = rgb.map(function (v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+    }
+
+    function creamContrast(h, s, l) {
+        var a = relLum(hslToRgb(h, s, l));
+        var b = relLum([1, 0.9922, 0.9725]);
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    }
+
+    function buildTone(hue, sat) {
+        var s = clamp(Math.round(sat), 34, 58);
+        var l = 30;
+        while (l > 14 && creamContrast(hue, s, l) < 4.6) l -= 2;
+        return {
+            hue: hue,
+            accent: 'hsl(' + hue + ' ' + s + '% ' + l + '%)',
+            accent2: 'hsl(' + hue + ' ' + (s + 4) + '% ' + Math.max(12, l - 5) + '%)',
+            accent3: 'hsl(' + hue + ' ' + Math.max(30, s - 4) + '% ' + Math.min(40, l + 6) + '%)',
+            accentInk: 'hsl(' + hue + ' ' + (s + 6) + '% ' + Math.max(10, l - 7) + '%)',
+            accentSoft: 'hsl(' + hue + ' ' + Math.round(s * 0.55) + '% 92%)'
+        };
+    }
+
+    function hueOf(r, g, b, mx, mn, d) {
+        if (!d) return 0;
+        var h;
+        if (mx === r) h = ((g - b) / d) % 6;
+        else if (mx === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        return ((h * 60) + 360) % 360;
+    }
+
+    /* The accent comes from the photo itself: the dominant hue among its saturated pixels,
+       pushed to a deep calm tone, then darkened until cream text on it clears 4.6:1. */
+    function toneFromImage(img) {
+        try {
+            var n = 56;
+            var canvas = document.createElement('canvas');
+            canvas.width = n;
+            canvas.height = n;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return null;
+            ctx.drawImage(img, 0, 0, n, n);
+            var data = ctx.getImageData(0, 0, n, n).data;
+            var bins = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+            var sumS = 0, count = 0;
+            for (var i = 0; i < data.length; i += 4) {
+                var r = data[i] / 255, g = data[i + 1] / 255, b = data[i + 2] / 255;
+                var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+                var l = (mx + mn) / 2;
+                var s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+                if (l < 0.08 || l > 0.94 || s < 0.14) continue;
+                bins[Math.floor(hueOf(r, g, b, mx, mn, d) / 30) % 12] += s * s * (1 - Math.abs(l - 0.5) * 0.7);
+                sumS += s;
+                count++;
+            }
+            if (count < 20) return null;
+            var best = 0;
+            for (var k = 1; k < 12; k++) if (bins[k] > bins[best]) best = k;
+            var total = bins.reduce(function (a, b) { return a + b; }, 0);
+            if (total <= 0 || bins[best] / total < 0.15) return null;
+            return buildTone(best * 30 + 15, (sumS / count) * 100);
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function ensureWallTone() {
+        if (wall.mode !== 'custom' || !wall.src || wall.tone) return;
+        var img = new Image();
+        img.onload = function () {
+            var tone = toneFromImage(img);
+            if (!tone) return;
+            wall.tone = tone;
+            saveWall();
+            applyWall();
+            render();
+        };
+        img.src = wall.src;
+    }
+
+    function readWallFile(file) {
+        return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onerror = function () { reject(new Error('مقدرتش أقرا الصورة.')); };
+            reader.onload = function () {
+                var img = new Image();
+                img.onerror = function () { reject(new Error('الصورة مش واضحة.')); };
+                img.onload = function () {
+                    var steps = [[1280, 0.82], [1280, 0.62], [960, 0.6], [760, 0.55]];
+                    var best = '';
+                    for (var i = 0; i < steps.length; i++) {
+                        var max = steps[i][0];
+                        var scale = Math.min(1, max / Math.max(img.width, img.height));
+                        var canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(img.width * scale));
+                        canvas.height = Math.max(1, Math.round(img.height * scale));
+                        var ctx = canvas.getContext('2d');
+                        if (!ctx) { reject(new Error('المتصفح مش سامح بالخلفية.')); return; }
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        best = canvas.toDataURL('image/jpeg', steps[i][1]);
+                        if (best.length < 2200000) break;
+                    }
+                    resolve({ src: best, img: img });
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function setWallFromFile(file) {
+        if (!file) return;
+        if (file.type && file.type.indexOf('image/') !== 0) { toast('اختار صورة من معرض الصور.'); return; }
+        readWallFile(file).then(function (out) {
+            wall = { mode: 'custom', src: out.src, tone: toneFromImage(out.img) };
+            var saved = saveWall();
+            applyWall();
+            render();
+            toast(saved ? 'الخلفية اتظبطت.' : 'الخلفية اشتغلت، بس مش هتتحفظ بعد ما تقفل الصفحة.');
+        }).catch(function (err) {
+            toast(err && err.message ? err.message : 'مقدرتش أستخدم الصورة دي.');
+        });
+    }
+
+    function clearWall() {
+        wall = { mode: 'off', src: '', tone: null };
+        saveWall();
+        applyWall();
+        render();
+        toast('شيلنا الخلفية. تقدر ترجّعها من هنا في أي وقت.');
+    }
+
+    function useDefaultWall() {
+        wall = { mode: 'default', src: '', tone: null };
+        saveWall();
+        applyWall();
+        render();
+        toast('رجّعنا خلفية أمنية.');
+    }
+
     function save() {
         storage.set(KEY, {
             timer: state.timer,
@@ -1277,6 +1480,7 @@
     /* ----------------------------------------------------------- mind map view */
 
     var MAP = { size: 1400, root: { x: 700, y: 700 }, branchR: 235, childR: 245, spread: 108, scale: 0.78 };
+    var mapR = MAP.branchR;
     var mapCtx = null;
 
     function nodeById(id) {
@@ -1297,8 +1501,8 @@
         var n = branches.length;
         branches.forEach(function (b, i) {
             var a = (-90 + (360 / n) * i) * Math.PI / 180;
-            var bx = MAP.root.x + Math.cos(a) * MAP.branchR;
-            var by = MAP.root.y + Math.sin(a) * MAP.branchR;
+            var bx = MAP.root.x + Math.cos(a) * mapR;
+            var by = MAP.root.y + Math.sin(a) * mapR;
             nodes.push({ id: b.id, label: b.label, kind: 'branch', x: bx, y: by, parent: 'root' });
             if (state.map.open[b.id]) {
                 var kids = b.children;
@@ -1341,6 +1545,7 @@
         var linesEl = shell.querySelector('#om-maplines');
         if (!stage || !mapEl) return;
 
+        mapR = mapEl.clientWidth < 460 ? 160 : MAP.branchR;
         var nodes = mapNodes();
         var nodeHTML = nodes.map(function (n) {
             var isOpen = n.kind === 'branch' && state.map.open[n.id];
@@ -1561,11 +1766,30 @@
 
     /* --------------------------------------------------------- settings view */
 
+    function wallPreviewHTML() {
+        if (wall.mode === 'off') return '<p class="om-note">مفيش خلفية دلوقتي. الخلفية الافتراضية موجودة لو حبيت ترجّعها.</p>';
+        var custom = wall.mode === 'custom' && wall.src;
+        return '<div class="om-wallprev' + (custom ? '" style="background-image:url(' + wall.src + ')' : ' om-wallprev--default') + '">' +
+            '<span class="om-wallprev-tag">' + (custom ? 'صورتك' : 'خلفية أمنية') + '</span></div>';
+    }
+
     function viewSettings() {
         var ai = state.ai;
         var status = ai.key ? (ai.status === 'ok' ? 'المفتاح شغال' : ai.status === 'bad' ? 'المفتاح مش مقبول' : 'المفتاح متسجل، لسه مجربناهوش') : 'مفيش مفتاح';
         return '' +
-            '<header class="om-quizhead"><button type="button" class="om-iconbtn" data-act="nav" data-view="home" aria-label="ارجع للرئيسية">' + icon('back') + '</button><span class="om-quizcount">إعدادات الذكاء</span><span></span></header>' +
+            '<header class="om-quizhead"><button type="button" class="om-iconbtn" data-act="nav" data-view="home" aria-label="ارجع للرئيسية">' + icon('back') + '</button><span class="om-quizcount">الإعدادات</span><span></span></header>' +
+            '<section class="om-block">' +
+                '<h2 class="om-h2">الخلفية</h2>' +
+                '<p class="om-p">خلفية أمنية صورة جوه التطبيق، وألوانه مأخوذة منها. تقدر تحط صورة من عندك، وبتفضل على جهازك ومش بتترفع لأي مكان.</p>' +
+                wallPreviewHTML() +
+                '<div class="om-rowbtns">' +
+                    '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="wall-pick">' + (wall.mode === 'custom' ? 'غيّر الصورة' : 'اختار صورة من جهازك') + '</button>' +
+                    (wall.mode === 'default' ? '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="wall-clear">شيل الخلفية</button>' : '') +
+                    (wall.mode !== 'default' ? '<button type="button" class="om-ghostbtn om-ghostbtn--text" data-act="wall-default">رجّع خلفية أمنية</button>' : '') +
+                '</div>' +
+                '<input id="om-wallfile" class="om-hidden" type="file" accept="image/*">' +
+                '<p class="om-note">' + (storage.persistent ? 'اختيارك محفوظ على الجهاز ده لوحده.' : 'إنت في المعاينة، فالتغيير هيفضل دلوقتي بس ومش هيتحفظ.') + '</p>' +
+            '</section>' +
             '<section class="om-block">' +
                 '<h2 class="om-h2">مفتاح Gemini</h2>' +
                 '<p class="om-p">أمنية بتستخدم مفتاحك إنت، ومش بيتبعت لأي حد غير جوجل. بيتحفظ على جهازك بس.</p>' +
@@ -1984,6 +2208,16 @@
                 state.generated.answers[qi] = +el.dataset.i;
                 renderGenerated(shell.querySelector('#om-aiout'));
                 break;
+            case 'wall-pick':
+                var wallInput = shell.querySelector('#om-wallfile');
+                if (wallInput) wallInput.click();
+                break;
+            case 'wall-clear':
+                clearWall();
+                break;
+            case 'wall-default':
+                useDefaultWall();
+                break;
             case 'ai-key-save':
                 var keyInput = shell.querySelector('#om-keyinput');
                 var value = keyInput ? keyInput.value.trim() : '';
@@ -2040,6 +2274,9 @@
         shell = root;
 
         restore();
+        loadWall();
+        applyWall();
+        ensureWallTone();
 
         if (state.timer.running && state.timer.endsAt && Date.now() >= state.timer.endsAt) {
             finishInterval(true);
@@ -2069,6 +2306,12 @@
         });
 
         root.addEventListener('change', function (ev) {
+            if (ev.target.id === 'om-wallfile') {
+                var picked = ev.target.files && ev.target.files[0];
+                ev.target.value = '';
+                if (picked) setWallFromFile(picked);
+                return;
+            }
             if (ev.target.id === 'om-photo' && ev.target.files && ev.target.files[0]) {
                 var out = shell.querySelector('#om-aiout');
                 aiLoading(out, 'ببص على الصورة…');
